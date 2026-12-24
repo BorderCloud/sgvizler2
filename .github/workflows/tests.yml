@@ -29,6 +29,9 @@ jobs:
       - name: Run unit tests (testyts)
         run: yarn test:testy
 
+      - name: Run Server Web
+        run: yarn dev:httpd
+
       - name: Run WebdriverIO E2E tests
         run: yarn test:e2e
         env:
