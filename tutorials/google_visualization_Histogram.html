@@ -1,196 +1,182 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Histogram">google.visualization.Histogram</h2>-->
+    <p class="text-muted">
+        Histogram powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/histogram">official reference</a>)
+        for visualizing numeric distributions across equal-width bins.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            A histogram is a chart that groups numeric data into bins, displaying the bins as segmented columns. They're used to depict the distribution of a dataset: how often values fall into ranges.
-
-            Google Charts automatically chooses the number of bins for you. All bins are equal width and have a height proportional to the number of data points in the bin. In other respects, histograms are similar to column charts.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/histogram">see the doc of Google</a>)
+            Groups numeric observations into equal-width buckets and renders bar heights proportional
+            to item counts. Options passed via <code>data-sgvizler-chart-options</code> are
+            separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
+        <h4>Data format</h4>
         <p>
-            There are two ways to populate a histogram datatable. When there's only one series:
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td class="left">0</td>
-                <td class="left">string</td>
-                <td class="left">Name</td>
-            </tr>
-            <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">values</td>
-            </tr>
-            </tbody>
-        </table>
-
-            ...and when there are multiple series: (Not tested)
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td class="left">0</td>
-                <td class="left">Number</td>
-                <td class="left">values</td>
-            </tr>
-            <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">values</td>
-            </tr>
-            <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">values</td>
-            </tr>
-            </tbody>
-        </table>
+            For a single series, provide a label/identifier column and a numeric value column.
+            For multiple series, provide numeric columns for each series (multi-series inputs are
+            less commonly tested with SPARQL label bindings).
         </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string (discrete) or
-                    number, date, datetime, or
-                    timeofday (continuous)</td>
-                <td class="left">X-axis group labels (discrete) or  X-axis values (continuous)</td>
+                <td><code>0</code></td>
+                <td>string or number</td>
+                <td>Item name (single series) or numeric values (multi-series).</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Line 1 values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>Numeric values binned into histogram buckets.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">Line N values</td>
+                <td><code>N</code></td>
+                <td>number (optional)</td>
+                <td>Additional numeric series columns.</td>
             </tr>
             </tbody>
         </table>
 
-
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/histogram#configuration-options">See the doc</a></td>
+                <td><code>histogram</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Binning options such as <code>bucketSize</code>, <code>minValue</code>, or <code>maxValue</code>.</td>
+            </tr>
+            <tr>
+                <td><code>legend</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Legend position and styling.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/histogram#configuration-options">Google Charts Histogram options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="
-SELECT  ?Dinosaur ?Length
-WHERE
-{
-  values (?Dinosaur ?Length ) {
-('Acrocanthosaurus (top-spined lizard)' 12.2)
-('Albertosaurus (Alberta lizard)' 9.1)
-('Allosaurus (other lizard)' 12.2)
-('Apatosaurus (deceptive lizard)' 22.9)
-('Archaeopteryx (ancient wing)' 0.9)
-('Argentinosaurus (Argentina lizard)' 36.6)
-('Baryonyx (heavy claws)' 9.1)
-('Brachiosaurus (arm lizard)' 30.5)
-('Ceratosaurus (horned lizard)' 6.1)
-('Coelophysis (hollow form)' 2.7)
-('Compsognathus (elegant jaw)' 0.9)
-('Deinonychus (terrible claw)' 2.7)
-('Diplodocus (double beam)' 27.1)
-('Dromicelomimus (emu mimic)' 3.4)
-('Gallimimus (fowl mimic)' 5.5)
-('Mamenchisaurus (Mamenchi lizard)' 21.0)
-('Megalosaurus (big lizard)' 7.9)
-('Microvenator (small hunter)' 1.2)
-('Ornithomimus (bird mimic)' 4.6)
-('Oviraptor (egg robber)' 1.5)
-('Plateosaurus (flat lizard)' 7.9)
-('Sauronithoides (narrow-clawed lizard)' 2.0)
-('Seismosaurus (tremor lizard)' 45.7)
-('Spinosaurus (spiny lizard)' 12.2)
-('Supersaurus (super lizard)' 30.5)
-('Tyrannosaurus (tyrant lizard)' 15.2)
-('Ultrasaurus (ultra lizard)' 30.5)
-('Velociraptor (swift robber)' 1.8)
-}
-}
-"
-                     data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                     data-sgvizler-chart="google.visualization.Histogram"
-                     data-sgvizler-chart-options="height=500"
-                     data-sgvizler-log="2"
-                ></div>
+    <h4>Dinosaur length distribution (SPARQL VALUES)</h4>
+    <div class="example-box">
+        <div id="result_histogram_dinosaurs"
+             data-sgvizler-query="
+                SELECT ?Dinosaur ?Length
+                WHERE {
+                    VALUES (?Dinosaur ?Length) {
+                        ('Acrocanthosaurus (top-spined lizard)' 12.2)
+                        ('Albertosaurus (Alberta lizard)' 9.1)
+                        ('Allosaurus (other lizard)' 12.2)
+                        ('Apatosaurus (deceptive lizard)' 22.9)
+                        ('Archaeopteryx (ancient wing)' 0.9)
+                        ('Argentinosaurus (Argentina lizard)' 36.6)
+                        ('Baryonyx (heavy claws)' 9.1)
+                        ('Brachiosaurus (arm lizard)' 30.5)
+                        ('Ceratosaurus (horned lizard)' 6.1)
+                        ('Coelophysis (hollow form)' 2.7)
+                        ('Compsognathus (elegant jaw)' 0.9)
+                        ('Deinonychus (terrible claw)' 2.7)
+                        ('Diplodocus (double beam)' 27.1)
+                        ('Dromicelomimus (emu mimic)' 3.4)
+                        ('Gallimimus (fowl mimic)' 5.5)
+                        ('Mamenchisaurus (Mamenchi lizard)' 21.0)
+                        ('Megalosaurus (big lizard)' 7.9)
+                        ('Microvenator (small hunter)' 1.2)
+                        ('Ornithomimus (bird mimic)' 4.6)
+                        ('Oviraptor (egg robber)' 1.5)
+                        ('Plateosaurus (flat lizard)' 7.9)
+                        ('Sauronithoides (narrow-clawed lizard)' 2.0)
+                        ('Seismosaurus (tremor lizard)' 45.7)
+                        ('Spinosaurus (spiny lizard)' 12.2)
+                        ('Supersaurus (super lizard)' 30.5)
+                        ('Tyrannosaurus (tyrant lizard)' 15.2)
+                        ('Ultrasaurus (ultra lizard)' 30.5)
+                        ('Velociraptor (swift robber)' 1.8)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Histogram"
+             data-sgvizler-chart-options="height=500"
+             data-sgvizler-log="2"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_histogram_dinosaurs");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_histogram_empty"
+             data-sgvizler-query="
+                SELECT ?Dinosaur ?Length
+                WHERE {
+                    VALUES (?Dinosaur ?Length) { }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Histogram"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-log="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_histogram_empty");
         </script>
     </div>
 </div>

@@ -8,50 +8,39 @@ import {
 } from '../../sgvizler'
 
 declare let $: any
-declare let google: any
+
 /**
- * This table uses <a href="https://pivottable.js.org/examples/">PivotTable.js</a>.
- *
+ * Interactive pivot table visualization backed by PivotTable.js,
+ * supporting drag-and-drop UI toggling, D3/C3/Plotly/Google renderers,
+ * and JSON option export via `newOptionsRaw`.
  * @class bordercloud.visualization.PivotTable
  * @memberof bordercloud.visualization
  */
 export class PivotTable extends Chart {
-    private static _isInit: boolean = false
-
-    //private _pivotUIOptions:any = null;
 
     public constructor () {
         super()
 
-        // let lang = this.container.lang
-
         this.addCss(Core.path + 'lib/pivottable/dist/pivot.min.css')
-        this.addCss(Core.path + 'lib/jquery-ui/jquery-ui.min.css')
+        this.addCss(Core.path + 'lib/jquery-ui/dist/themes/base/jquery-ui.min.css')
         this.addCss(Core.path + 'lib/c3/c3.min.css')
 
-        let dep = this.addScript(Core.path + 'lib/jquery-ui/jquery-ui.min.js')
-        let touch = this.addScript(Core.path + 'lib/jquery-ui.touch-punch/jquery.ui.touch-punch.min.js',dep)
-        let pivot = this.addScript(Core.path + 'lib/pivottable/dist/pivot.min.js',touch)
+        const dep = this.addScript(Core.path + 'lib/jquery-ui/dist/jquery-ui.min.js')
+        const pivot = this.addScript(Core.path + 'lib/pivottable/dist/pivot.min.js', dep)
 
-        let plotly = this.addScript(Core.path +  'lib/plotly/plotly-latest.min.js',pivot)
-        this.addScript(Core.path + 'lib/pivottable/dist/plotly_renderers.js',plotly)
+        const plotly = this.addScript(Core.path + 'lib/plotly.js/plotly.min.js', pivot)
+        this.addScript(Core.path + 'lib/pivottable/dist/plotly_renderers.js', plotly)
 
+        const d3 = this.addScript(Core.path + 'lib/d3/dist/d3.min.js', pivot)
+        const c3 = this.addScript(Core.path + 'lib/c3/c3.min.js', d3)
+        this.addScript(Core.path + 'lib/pivottable/dist/d3_renderers.js', d3)
+        this.addScript(Core.path + 'lib/pivottable/dist/c3_renderers.js', c3)
 
-        let d3 = this.addScript(Core.path + 'lib/d3/d3.min.js',pivot)
-        let c3 = this.addScript(Core.path + 'lib/c3/c3.min.js',d3)
-        this.addScript(Core.path + 'lib/pivottable/dist/d3_renderers.js',d3)
-        this.addScript(Core.path + 'lib/pivottable/dist/c3_renderers.js',c3)
+        this.addScript(Core.path + 'lib/pivottable/dist/export_renderers.js', pivot)
 
-        this.addScript(Core.path + 'lib/pivottable/dist/export_renderers.js',pivot)
-
-        let gchart = this.addScript('https://www.gstatic.com/charts/loader.js',pivot)
-        this.addScript(Core.path + 'lib/pivottable/dist/gchart_renderers.js',gchart)
-        this.addScript(Core.path + 'lib/pivottable/dist/pivot.fr.min.js',pivot)
-    }
-
-    private static init () {
-        google.load("visualization", "1", {packages:["corechart", "charteditor"]});
-        PivotTable._isInit = true
+        const gchart = this.addScript('https://www.gstatic.com/charts/loader.js', pivot)
+        this.addScript(Core.path + 'lib/pivottable/dist/gchart_renderers.js', gchart)
+        this.addScript(Core.path + 'lib/pivottable/dist/pivot.fr.min.js', pivot)
     }
 
     public get icon (): string {
@@ -75,36 +64,55 @@ export class PivotTable extends Chart {
     }
 
     /**
-     * Draw a chart
-     * Options are interactives
-     *
+     * Draws an interactive PivotTable from SPARQL JSON bindings.
      * @param {SparqlResultInterface} result
-     * @returns {Promise< any >}
+     * @returns {Promise<void>}
      */
-     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
+    public draw (result: SparqlResultInterface): Promise<void> {
+        const currentChart = this
+
+        return new Promise((resolve, reject) => {
             try {
-                let obj = document.getElementById(currentChart.container.id)
-                if (! obj) {
+                const containerNode = document.getElementById(currentChart.container.id)
+                if (!containerNode) {
                     Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART_UNKNOWN, [currentChart.container.id])
                     return resolve()
                 }
-                let lang = currentChart.container.lang
-                let cols = result.head.vars
-                let rows = result.results.bindings
-                let row
-                let datasetRow
-                let noCols = cols.length
-                let noRows = rows.length
-                let idContainer = currentChart.container.id
-                let idChart = currentChart.container.id + '-pivot'
-                let dataset:any = []
-                let idSwith = currentChart.container.id + '-showUI'
-                let divElement = document.createElement('div')
-                let divId = document.createAttribute('id')
-                let defaultOptions =  {
+
+                const lang = currentChart.container.lang || 'en'
+                const cols = result?.head?.vars ?? []
+                const rows = result?.results?.bindings ?? []
+                const idContainer = currentChart.container.id
+                const idChart = `${idContainer}-pivot`
+                const idSwitch = `${idContainer}-showUI`
+
+                const divElement = document.createElement('div')
+                divElement.setAttribute('id', idChart)
+                containerNode.innerHTML = ''
+                containerNode.appendChild(divElement)
+
+                const dataset = rows.map((row: { [x: string]: { value: string | null } }) => {
+                    const record: Record<string, string | null> = {}
+                    for (const col of cols) {
+                        record[col] = row?.[col] !== undefined ? row[col].value : null
+                    }
+                    return record
+                })
+
+                let parsedOptions: Record<string, any> = {}
+                try {
+                    if (currentChart.optionsRaw) {
+                        parsedOptions = JSON.parse(currentChart.optionsRaw)
+                    }
+                } catch (e) {
+                    Logger.logSimple(`PivotTable: invalid JSON optionsRaw (${e})`)
+                    parsedOptions = {}
+                }
+
+                const defaultOptions = {
+                    // Combined PivotTable.js renderers (table, charts, exports).
                     renderers: $.extend(
+                        {},
                         $.pivotUtilities.renderers,
                         $.pivotUtilities.plotly_renderers,
                         $.pivotUtilities.d3_renderers,
@@ -112,74 +120,58 @@ export class PivotTable extends Chart {
                         $.pivotUtilities.gchart_renderers,
                         $.pivotUtilities.export_renderers
                     ),
+                    // Dimensions forwarded to chart-based PivotTable renderers.
                     rendererOptions: {
                         width: Tools.sizeConvertInteger(currentChart.width),
                         height: Tools.sizeConvertInteger(currentChart.height)
-                    }
-                }
-                let pivotUIOptions:any = null;
-
-                divId.value = idChart
-                divElement.setAttributeNode(divId)
-                obj.appendChild(divElement)
-
-                for (let r = 0; r < noRows; r++) {
-                    row = rows[r]
-                    datasetRow = {}
-                    // loop cells
-                    for (let c = 0; c < noCols; c += 1) {
-                        (datasetRow as any)[cols[c]] = row[cols[c]] !== undefined ? row[cols[c]].value : null
-                    }
-                    dataset[r] = datasetRow
+                    },
+                    // Controls whether the drag-and-drop configuration UI is visible.
+                    showUI: true,
+                    // Ordering strategy for row headers (e.g., "key_a_to_z", "value_z_to_a").
+                    rowOrder: 'key_a_to_z',
+                    // Default aggregation function name (e.g., "Count", "Sum", "Average").
+                    aggregatorName: 'Count',
+                    // Default renderer name (e.g., "Table", "Heatmap", "Multiple Pie Chart").
+                    rendererName: 'Table'
                 }
 
+                const config = Object.assign({}, defaultOptions, parsedOptions, {
+                    renderers: defaultOptions.renderers,
+                    rendererOptions: Object.assign({}, defaultOptions.rendererOptions, parsedOptions.rendererOptions)
+                })
 
-                try{
-                    pivotUIOptions = JSON.parse(currentChart.optionsRaw)
-                }catch (e) {
-                    pivotUIOptions = {}
-                }
-                let config =  Object.assign(pivotUIOptions, defaultOptions)
+                $(`#${idChart}`).pivotUI(dataset, config, true, lang)
 
-                $( '#' + idChart).pivotUI(
-                    dataset,
-                    config,
-                    true,
-                    lang
-                    );
-
-                let txtchecked = (config.showUI === true || config.showUI === undefined) ? "checked" : ""
-                $( '#' + idContainer).prepend("<div class=\"custom-control custom-switch float-right\"" +
-                    "style='z-index: 2; right: 0;'>\n" + //position: absolute;
-                    "  <input type=\"checkbox\" class=\"custom-control-input\" id=\""+idSwith+"\" "+txtchecked+">\n" +
-                    "  <label class=\"custom-control-label\" for=\""+idSwith+"\"> </label>\n" +
-                    "</div>");
-
-                $('#' + idSwith).on("change", function() {
-                    let config = $( '#' + idChart).data("pivotUIOptions");
-                    config.showUI = this.checked
-                    $( '#' + idChart).pivotUI(
-                        dataset,
-                        config,
-                        true,
-                        lang
-                    );
-                });
-            }catch (e) {
-                return reject(e)
-            }
-            // finish
-            return resolve()
-        })
-     }
-
-    public get newOptionsRaw (): string {
-        let idChart = this.container.id + '-pivot'
-        var config = $( '#' + idChart).data("pivotUIOptions");
-        return JSON.stringify(
-                config,
-                ['rowOrder', 'rows', 'cols', 'aggregatorName', 'vals', 'rendererName','showUI']
+                const isChecked = config.showUI !== false
+                $(`#${idContainer}`).prepend(
+                    `<div class="custom-control custom-switch float-right" style="z-index: 2; right: 0;">` +
+                    `  <input type="checkbox" class="custom-control-input" id="${idSwitch}" ${isChecked ? 'checked' : ''}>` +
+                    `  <label class="custom-control-label" for="${idSwitch}">UI</label>` +
+                    `</div>`
                 )
+
+                $(`#${idSwitch}`).on('change', function (this: HTMLInputElement) {
+                    const currentConfig = $(`#${idChart}`).data('pivotUIOptions') || {}
+                    currentConfig.showUI = this.checked
+                    $(`#${idChart}`).pivotUI(dataset, currentConfig, true, lang)
+                })
+
+                resolve()
+            } catch (e) {
+                reject(e)
+            }
+        })
     }
 
+    /**
+     * Exports the active PivotTable configuration subset as a JSON string.
+     */
+    public get newOptionsRaw (): string {
+        const idChart = `${this.container.id}-pivot`
+        const config = $(`#${idChart}`).data('pivotUIOptions')
+        return JSON.stringify(
+            config,
+            ['rowOrder', 'rows', 'cols', 'aggregatorName', 'vals', 'rendererName', 'showUI']
+        )
+    }
 }

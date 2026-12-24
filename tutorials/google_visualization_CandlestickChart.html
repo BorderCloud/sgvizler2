@@ -1,136 +1,175 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="CandlestickChart">google.visualization.CandlestickChart</h2>-->
+    <p class="text-muted">
+        Candlestick chart powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/candlestickchart">official reference</a>)
+        for visualizing low/open/close/high ranges and financial series.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            A candlestick chart is used to show an opening and closing value overlaid on top of a total variance. Candlestick charts are often used to show stock value behavior. In this chart, items where the opening value is less than the closing value (a gain) are drawn as filled boxes, and items where the opening value is more than the closing value (a loss) are drawn as hollow boxes.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/candlestickchart">see the doc of Google</a>)
+            Displays opening and closing values overlaid on a min/max range. Rising intervals
+            (close &gt; open) and falling intervals (open &gt; close) can be styled via
+            <code>candlestick</code>. Options passed via <code>data-sgvizler-chart-options</code>
+            are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
+        <h4>Data format</h4>
         <p>
-            Five or more columns, where the first column defines X-axis values or group labels, and each multiple of four data columns after that defines a different series.
-            In order to have more series, it is possible to add additional sets of 4 columns, with a similar structure to columns 1-4. Each such set represents another series of candlesticks. The total number of columns should be 4 times the number of series plus 1 (and any optional tooltip columns).
+            Requires at least five columns: an x-axis column followed by four numeric columns
+            (low, open, close, high). Additional series can be appended as sets of four numeric
+            columns, plus optional role/tooltip columns.
         </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">String (discrete) used as a group label, or number, date, datetime, or timeofday (continuous)</td>
-                <td class="left">X axis</td>
+                <td><code>0</code></td>
+                <td>string, number, date, datetime, or timeofday</td>
+                <td>Category label or continuous x-axis position.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">low/minimum value of this marker</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>Low / minimum value of the marker.</td>
             </tr>
             <tr>
-                <td class="left">2</td>
-                <td class="left">Number</td>
-                <td class="left">opening/initial value of this marker.</td>
+                <td><code>2</code></td>
+                <td>number</td>
+                <td>Opening / initial value of the marker.</td>
             </tr>
             <tr>
-                <td class="left">3</td>
-                <td class="left">Number</td>
-                <td class="left">closing/final value of this marker</td>
+                <td><code>3</code></td>
+                <td>number</td>
+                <td>Closing / final value of the marker.</td>
             </tr>
             <tr>
-                <td class="left">4</td>
-                <td class="left">Number</td>
-                <td class="left">high/maximum value of this marker</td>
+                <td><code>4</code></td>
+                <td>number</td>
+                <td>High / maximum value of the marker.</td>
             </tr>
             <tr>
-                <td class="left">5</td>
-                <td class="left">Number (Optional)</td>
-                <td class="left">A tooltip or style column for the candlestick.</td>
+                <td><code>5+</code></td>
+                <td>number or string (optional)</td>
+                <td>Additional series sets or tooltip/style role columns.</td>
             </tr>
             </tbody>
         </table>
 
-
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/candlestickchart#configuration-options">See the doc</a></td>
+                <td><code>candlestick</code></td>
+                <td>object</td>
+                <td>rising/falling palette</td>
+                <td>Fill, stroke, and width styling for rising and falling candles.</td>
+            </tr>
+            <tr>
+                <td><code>legend</code></td>
+                <td>object</td>
+                <td><code>{ position: "none" }</code></td>
+                <td>Legend position and formatting options.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/candlestickchart#configuration-options">Google Charts CandlestickChart options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="
-SELECT  ?time ?low ?initial ?final ?maximum
-WHERE
-{
-  values (?time ?low ?initial ?final ?maximum)  {
-      ('Mon' 20 28 38 45)
-      ('Tue' 31 38 55 66)
-      ('Wed' 50 55 77 80)
-      ('Thu' 77 77 66 50)
-      ('Fri' 68 66 22 15)
-	}
-}
-"
-                     data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                     data-sgvizler-chart="google.visualization.CandlestickChart"
-                     data-sgvizler-chart-options="height=500"
-                     data-sgvizler-log="2"
-                ></div>
+    <h4>Weekly OHLC values (SPARQL VALUES)</h4>
+    <div class="example-box">
+        <div id="result_candlestick_week"
+             data-sgvizler-query="
+                SELECT ?time ?low ?initial ?final ?maximum
+                WHERE {
+                    VALUES (?time ?low ?initial ?final ?maximum) {
+                        ('Mon' 20 28 38 45)
+                        ('Tue' 31 38 55 66)
+                        ('Wed' 50 55 77 80)
+                        ('Thu' 77 77 66 50)
+                        ('Fri' 68 66 22 15)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.CandlestickChart"
+             data-sgvizler-chart-options="height=500"
+             data-sgvizler-loglevel="2"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_candlestick_week");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_candlestick_empty"
+             data-sgvizler-query="
+                SELECT ?time ?low ?initial ?final ?maximum
+                WHERE {
+                    VALUES (?time ?low ?initial ?final ?maximum) { }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.CandlestickChart"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_candlestick_empty");
         </script>
     </div>
 </div>

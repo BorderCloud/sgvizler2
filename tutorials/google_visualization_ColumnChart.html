@@ -1,160 +1,194 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="ColumnChart">google.visualization.ColumnChart</h2>-->
+    <p class="text-muted">
+        Vertical column chart powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/columnchart">official reference</a>).
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Google column chart.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/columnchart">see the doc of Google</a>)
+            Each row represents a group of vertical columns sharing an x-axis category or value.
+            Options passed via <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
+            (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a group of bars.
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string (discrete) or
-                    number, date, datetime or
-                    timeofday (continuous)</td>
-                <td class="left">X-axis group labels or values</td>
+                <td><code>0</code></td>
+                <td>string, number, date, datetime, or timeofday</td>
+                <td>Category labels or continuous x-axis values.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Bar 1 values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>First series numeric values.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">Bar N values</td>
+                <td><code>N</code></td>
+                <td>number</td>
+                <td>Additional series numeric values.</td>
             </tr>
             </tbody>
         </table>
-        </p>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>
-        Each option is separated by a '|'  or '!' (for Mediawiki).
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/columnchart#configuration-options">See the doc</a></td>
+                <td><code>reverseCategories</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Reverses the order of x-axis categories when <code>true</code>.</td>
+            </tr>
+            <tr>
+                <td><code>isStacked</code></td>
+                <td>boolean / string</td>
+                <td><code>false</code></td>
+                <td>Stacks multiple series when <code>true</code> or <code>"percent"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/columnchart#configuration-options">Google Charts ColumnChart options</a>.</td>
             </tr>
             </tbody>
         </table>
-        </p>
-    <h3>
-        Examples
-    </h3>
+    </div>
 
-        <h4>
-           Without options
-        </h4>
-        <div id="result" data-sgvizler-query="
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    prefix pq: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    prefix ps: &lt;http://www.wikidata.org/prop/statement/&gt;
+    <h3 id="Examples">Examples</h3>
 
-                    select (YEAR(?date) as ?year) ?Population
-                    where {
-                           wd:Q61816 p:P1082 ?statement .
-                            ?statement ps:P1082 ?Population ;
-                                        pq:P585 ?date .
-                          }
-                    ORDER BY ?year
-"
+    <h4>Without options (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_column_default"
+             style="width:100%; height:450px;"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
 
- data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-  data-sgvizler-chart="google.visualization.ColumnChart"
-  data-sgvizler-loglevel='2'
-  style='width:100%; height:450px;'
-   data-sgvizler-log="0"></div>
+                SELECT (YEAR(?date) AS ?year) ?Population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?Population ;
+                               pq:P585 ?date .
+                }
+                ORDER BY ?year"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.ColumnChart"
+             data-sgvizler-loglevel="2"
+             data-sgvizler-log="0"></div>
 
-        <h4>
-           With options
-        </h4>
-        <p>With option "reverseCategories=true"</p>
-        <div id="result_2" data-sgvizler-query="
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    prefix pq: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    prefix ps: &lt;http://www.wikidata.org/prop/statement/&gt;
-
-                    select (YEAR(?date) as ?year) ?Population
-                    where {
-                           wd:Q61816 p:P1082 ?statement .
-                            ?statement ps:P1082 ?Population ;
-                                        pq:P585 ?date .
-                          }
-                    ORDER BY ?year"
-                    data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                    data-sgvizler-chart="google.visualization.ColumnChart"
-                    data-sgvizler-chart-options="reverseCategories=true"
-                    data-sgvizler-loglevel='2'
-                    style='width:100%; height:450px;'
-                    data-sgvizler-log="0"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result_2");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_column_default");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>With <code>reverseCategories=true</code> (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_column_reversed"
+             style="width:100%; height:450px;"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+
+                SELECT (YEAR(?date) AS ?year) ?Population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?Population ;
+                               pq:P585 ?date .
+                }
+                ORDER BY ?year"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.ColumnChart"
+             data-sgvizler-chart-options="reverseCategories=true"
+             data-sgvizler-loglevel="2"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_column_reversed");
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_column_empty"
+             style="width:100%; height:280px;"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+
+                SELECT (YEAR(?date) AS ?year) ?Population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?Population ;
+                               pq:P585 ?date .
+                    FILTER(YEAR(?date) > 9999)
+                }
+                ORDER BY ?year"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.ColumnChart"
+             data-sgvizler-loglevel="1"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_column_empty");
         </script>
     </div>
 </div>

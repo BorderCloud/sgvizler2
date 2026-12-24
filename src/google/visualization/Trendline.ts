@@ -5,12 +5,12 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo Trendline
+ * Trendline visualization powered by Google Charts (`corechart` package),
+ * rendering a ScatterChart with linear, polynomial, or exponential regression overlays.
  * @class google.visualization.Trendline
  * @tutorial google_visualization_Trendline
  * @memberof google.visualization
@@ -20,11 +20,11 @@ export class Trendline extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current',{ 'packages': ['corechart'] })
+        google.charts.load('current', { packages: ['corechart'] })
         Trendline._isInit = true
     }
 
@@ -49,53 +49,55 @@ export class Trendline extends Chart {
     }
 
     /**
-     * Make a standard simple html Trendline.
-     * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
+     * Renders a Google Charts ScatterChart with trendlines from SPARQL bindings.
      * @memberOf Trendline
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                trendlines: { 0: {} }
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Series trendline definitions keyed by index (e.g., { 0: { type: "linear" } }).
+                trendlines: { 0: {} },
+                // Horizontal axis configuration (e.g., { title: "Year" }).
+                hAxis: {},
+                // Vertical axis configuration (e.g., { title: "Population" }).
+                vAxis: {},
+                // Legend placement options (e.g., { position: "top" }).
+                legend: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! Trendline._isInit) {
+            if (!Trendline._isInit) {
                 Trendline.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let chart = new google.visualization.ScatterChart(document.getElementById(currentChart.container.id))
-                        chart.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const chart = new google.visualization.ScatterChart(containerNode)
+                    chart.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

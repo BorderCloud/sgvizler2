@@ -7,8 +7,18 @@ import {
 
 declare let d3: any
 
+interface LinePoint {
+    rawLabel: string
+    xValue: number | Date
+    yValue: number
+    isDate: boolean
+    series: string
+}
+
 /**
- * Todo Line
+ * Line chart built with D3 v7 supporting time/year or numeric x-axes,
+ * optional multi-series grouping, subtle gridlines, hover tooltips,
+ * and responsive resizing.
  * @class d3.visualization.Line
  * @tutorial d3_visualization_Line
  * @memberof d3.visualization
@@ -37,109 +47,306 @@ export class Line extends Chart {
 
     public constructor () {
         super()
-        //this.addCss(Core.path + '/lib/d3/d3.css')
-        let dep = this.addScript(Core.path + 'lib/d3/d3.min.js')
+        this.addScript(Core.path + 'lib/d3/dist/d3.min.js')
     }
 
-    /**
-     * Make a simple line.
-     * Available options:
-     * -
-     * @memberOf Line
-     * @returns {Promise<void>}
-     * @param result
-     */
+    private static parseXValue (raw: string): { value: number | Date; isDate: boolean } {
+        const trimmed = raw.trim()
+
+        // Four-digit year (e.g., "2020" from SPARQL YEAR(?date))
+        if (/^-?\d{4}$/.test(trimmed)) {
+            const year = Number(trimmed)
+            return { value: new Date(Date.UTC(year, 0, 1)), isDate: true }
+        }
+
+        // ISO date or datetime string
+        const parsedTime = Date.parse(trimmed)
+        if (!Number.isNaN(parsedTime) && /[-T:]/.test(trimmed)) {
+            return { value: new Date(parsedTime), isDate: true }
+        }
+
+        // Numeric value
+        const num = Number(trimmed)
+        if (!Number.isNaN(num)) {
+            return { value: num, isDate: false }
+        }
+
+        return { value: NaN, isDate: false }
+    }
+
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
-            //console.log('test')
-            let heightOpt = '100%'
-            if (currentChart.height !== '') {
-                heightOpt = currentChart.height
-            }
+        const currentChart = this
 
-            let opt = Object.assign({
-                showRowNumber: true,
-                width: currentChart.width,
-                height: heightOpt
-               // hAxisscaleType: true
-            }, currentChart.options)
-
-            // build the datatable
-            let cols = result.head.vars
-            let rows = result.results.bindings
-            let noCols = cols.length
-            let noRows = rows.length
-            let dataset: Array<any> = []
-            let label
-            let count
-            for (let row of rows) {
-                label = row[cols[0]].value
-                count = Number(row[cols[1]].value)
-                if ( label === undefined || count === undefined) {
-                    Logger.logSimple('Erreur ? D3JS:pie label ' + label + ' count ' + count)
-                } else {
-                    dataset.push({ label: label , count: count })
+        return new Promise((resolve, reject) => {
+            try {
+                const container = d3.select('#' + currentChart.container.id)
+                const containerNode = container.node() as HTMLElement | null
+                if (!containerNode) {
+                    return resolve()
                 }
+
+                const cols = result?.head?.vars ?? []
+                const rows = result?.results?.bindings ?? []
+
+                if (cols.length < 2 || rows.length === 0) {
+                    container.html('<div class="text-muted p-3">No SPARQL data to display.</div>')
+                    return resolve()
+                }
+
+                const xCol = cols[0]
+                const yCol = cols[1]
+                const seriesCol = cols[2]
+
+                const points: LinePoint[] = []
+                for (const row of rows) {
+                    const xRaw = row[xCol]?.value
+                    const yRaw = row[yCol]?.value
+                    const yNum = Number(yRaw)
+
+                    if (xRaw === undefined || yRaw === undefined || Number.isNaN(yNum)) {
+                        Logger.logSimple(`Line: skipped row (${xCol}=${xRaw}, ${yCol}=${yRaw})`)
+                        continue
+                    }
+
+                    const parsedX = Line.parseXValue(xRaw)
+                    if (typeof parsedX.value === 'number' && Number.isNaN(parsedX.value)) {
+                        Logger.logSimple(`Line: non-numeric/date x value (${xRaw})`)
+                        continue
+                    }
+
+                    points.push({
+                        rawLabel: xRaw,
+                        xValue: parsedX.value,
+                        yValue: yNum,
+                        isDate: parsedX.isDate,
+                        series: seriesCol ? (row[seriesCol]?.value ?? yCol) : yCol
+                    })
+                }
+
+                if (points.length === 0) {
+                    container.html('<div class="text-muted p-3">SPARQL result is not compatible with Line.</div>')
+                    return resolve()
+                }
+
+                const opt = Object.assign({
+                    // CSS width applied to the chart container (e.g., "100%").
+                    width: currentChart.width || '100%',
+                    // Total SVG height (CSS pixel length such as "440px"); falls back to currentChart.height or "440px".
+                    height: currentChart.height !== '' ? currentChart.height : '440px',
+                    // Chart title rendered above the plot area.
+                    title: `${yCol} over ${xCol}`,
+                    // Default stroke color for single-series lines (CSS color / hex).
+                    strokeColor: '#1d4ed8',
+                    // Stroke width in pixels for each line path.
+                    strokeWidth: 2.25,
+                    // Whether to smooth lines using d3.curveMonotoneX (false for straight segments).
+                    smooth: true,
+                    // Whether to draw circular markers on each data point.
+                    showMarkers: true,
+                    // Categorical D3 palette name used when a 3rd series column is provided.
+                    colorScheme: 'schemeTableau10'
+                }, currentChart.options)
+
+                const useTimeScale = points.every(p => p.isDate)
+                const seriesNames = Array.from(new Set(points.map(p => p.series)))
+                const isMultiSeries = Boolean(seriesCol) && seriesNames.length > 1
+
+                const grouped = Array.from(d3.group(points, (d: LinePoint) => d.series))
+                    .map(([name, vals]: [string, LinePoint[]]) => {
+                        const sorted = [...vals].sort((a, b) => useTimeScale
+                            ? (a.xValue as Date).getTime() - (b.xValue as Date).getTime()
+                            : Number(a.xValue) - Number(b.xValue))
+                        return { name, values: sorted }
+                    })
+
+                container.style('position', 'relative')
+                container.style('width', opt.width)
+                container.selectAll('*').remove()
+
+                const render = () => {
+                    container.selectAll('svg, .sgv-d3-tooltip').remove()
+
+                    const totalWidth = Math.max(containerNode.clientWidth || 720, 320)
+                    const parsedHeight = Number.parseFloat(String(opt.height))
+                    const totalHeight = Number.isFinite(parsedHeight) && String(opt.height).includes('px')
+                        ? parsedHeight
+                        : Math.max(containerNode.clientHeight || 380, 260)
+
+                    const legendHeight = isMultiSeries ? 26 : 0
+                    const margin = { top: 38 + legendHeight, right: 28, bottom: 44, left: 72 }
+                    const innerWidth = Math.max(totalWidth - margin.left - margin.right, 120)
+                    const innerHeight = Math.max(totalHeight - margin.top - margin.bottom, 120)
+
+                    const svg = container.append('svg')
+                        .attr('width', totalWidth)
+                        .attr('height', totalHeight)
+                        .attr('viewBox', `0 0 ${totalWidth} ${totalHeight}`)
+                        .style('display', 'block')
+                        .style('font-family', 'system-ui, -apple-system, sans-serif')
+
+                    svg.append('text')
+                        .attr('x', margin.left)
+                        .attr('y', 22)
+                        .attr('fill', '#0f172a')
+                        .attr('font-size', '14px')
+                        .attr('font-weight', '600')
+                        .text(opt.title)
+
+                    const palette = d3[opt.colorScheme] || d3.schemeTableau10
+                    const colorScale = d3.scaleOrdinal().domain(seriesNames).range(palette)
+                    const getSeriesColor = (name: string) => isMultiSeries ? colorScale(name) : opt.strokeColor
+
+                    if (isMultiSeries) {
+                        const legend = svg.append('g')
+                            .attr('transform', `translate(${margin.left}, 40)`)
+
+                        let cursorX = 0
+                        grouped.forEach((s) => {
+                            const item = legend.append('g').attr('transform', `translate(${cursorX}, 0)`)
+                            item.append('line')
+                                .attr('x1', 0).attr('y1', 0)
+                                .attr('x2', 16).attr('y2', 0)
+                                .attr('stroke', getSeriesColor(s.name))
+                                .attr('stroke-width', 2.5)
+                            const txt = item.append('text')
+                                .attr('x', 22).attr('y', 4)
+                                .attr('fill', '#334155')
+                                .attr('font-size', '11px')
+                                .text(s.name)
+                            const bbox = (txt.node() as SVGTextElement | null)?.getBBox()
+                            cursorX += (bbox ? bbox.width + 38 : 110)
+                        })
+                    }
+
+                    const g = svg.append('g')
+                        .attr('transform', `translate(${margin.left},${margin.top})`)
+
+                    const xScale = useTimeScale
+                        ? d3.scaleUtc()
+                            .domain(d3.extent(points, (d: LinePoint) => d.xValue as Date))
+                            .range([0, innerWidth])
+                        : d3.scaleLinear()
+                            .domain(d3.extent(points, (d: LinePoint) => Number(d.xValue)))
+                            .nice()
+                            .range([0, innerWidth])
+
+                    const yMax = d3.max(points, (d: LinePoint) => d.yValue) ?? 0
+                    const yMin = d3.min(points, (d: LinePoint) => d.yValue) ?? 0
+                    const yPad = (yMax - yMin) * 0.08 || 1
+
+                    const yScale = d3.scaleLinear()
+                        .domain([Math.min(0, yMin - yPad * 0.2), yMax + yPad])
+                        .nice()
+                        .range([innerHeight, 0])
+
+                    g.append('g')
+                        .attr('class', 'grid')
+                        .call(
+                            d3.axisLeft(yScale)
+                                .ticks(5)
+                                .tickSize(-innerWidth)
+                                .tickFormat(() => '')
+                        )
+                        .selectAll('line')
+                        .attr('stroke', '#e2e8f0')
+                        .attr('stroke-dasharray', '3,3')
+
+                    g.selectAll('.grid .domain').remove()
+
+                    const curve = opt.smooth ? d3.curveMonotoneX : d3.curveLinear
+                    const lineGen = d3.line()
+                        .curve(curve)
+                        .x((d: LinePoint) => xScale(d.xValue))
+                        .y((d: LinePoint) => yScale(d.yValue))
+
+                    grouped.forEach((s) => {
+                        g.append('path')
+                            .datum(s.values)
+                            .attr('fill', 'none')
+                            .attr('stroke', getSeriesColor(s.name))
+                            .attr('stroke-width', Number(opt.strokeWidth) || 2.25)
+                            .attr('stroke-linejoin', 'round')
+                            .attr('stroke-linecap', 'round')
+                            .attr('d', lineGen)
+                    })
+
+                    const xAxis = useTimeScale
+                        ? d3.axisBottom(xScale).ticks(Math.min(points.length, 8)).tickFormat(d3.utcFormat('%Y'))
+                        : d3.axisBottom(xScale).ticks(6)
+
+                    g.append('g')
+                        .attr('transform', `translate(0,${innerHeight})`)
+                        .call(xAxis)
+                        .selectAll('text')
+                        .attr('fill', '#475569')
+                        .attr('font-size', '11px')
+
+                    g.append('g')
+                        .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('~s')))
+                        .selectAll('text')
+                        .attr('fill', '#475569')
+                        .attr('font-size', '11px')
+
+                    const tooltip = container.append('div')
+                        .attr('class', 'sgv-d3-tooltip')
+                        .style('position', 'absolute')
+                        .style('pointer-events', 'none')
+                        .style('opacity', '0')
+                        .style('background', 'rgba(15, 23, 42, 0.95)')
+                        .style('color', '#f8fafc')
+                        .style('padding', '7px 10px')
+                        .style('border-radius', '6px')
+                        .style('font-size', '12px')
+                        .style('line-height', '1.45')
+                        .style('box-shadow', '0 6px 16px rgba(0,0,0,0.18)')
+                        .style('transition', 'opacity 120ms ease')
+
+                    if (opt.showMarkers) {
+                        g.selectAll('circle.sgv-line-pt')
+                            .data(points)
+                            .enter()
+                            .append('circle')
+                            .attr('class', 'sgv-line-pt')
+                            .attr('cx', (d: LinePoint) => xScale(d.xValue))
+                            .attr('cy', (d: LinePoint) => yScale(d.yValue))
+                            .attr('r', 3.5)
+                            .attr('fill', '#ffffff')
+                            .attr('stroke', (d: LinePoint) => getSeriesColor(d.series))
+                            .attr('stroke-width', 2)
+                            .on('mouseenter', function (event: MouseEvent, d: LinePoint) {
+                                d3.select(this).attr('r', 5.5)
+                                const [mx, my] = d3.pointer(event, containerNode)
+                                const lines = [
+                                    `<strong>${d.rawLabel}</strong>`,
+                                    `${yCol}: ${d.yValue.toLocaleString('en-US')}`
+                                ]
+                                if (isMultiSeries) {
+                                    lines.splice(1, 0, `Series: ${d.series}`)
+                                }
+                                tooltip
+                                    .style('opacity', '1')
+                                    .style('left', `${Math.min(mx + 14, totalWidth - 190)}px`)
+                                    .style('top', `${Math.max(my - 42, 8)}px`)
+                                    .html(lines.join('<br/>'))
+                            })
+                            .on('mouseleave', function () {
+                                d3.select(this).attr('r', 3.5)
+                                tooltip.style('opacity', '0')
+                            })
+                    }
+                }
+
+                render()
+
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => render())
+                    ro.observe(containerNode)
+                }
+
+                resolve()
+            } catch (err) {
+                reject(err)
             }
-
-            console.log(dataset)
-            let margin = {
-                top: 30,
-                right: 20 * 3,
-                bottom: 30,
-                left: 70
-            }
-            let width = 800 - margin.left - margin.right
-            let height = 570 - margin.top - margin.bottom
-            // x axis
-            let x = d3.scalePoint()
-            .domain(dataset.map(function (entry) {
-                return entry.label
-            }))
-            .rangeRound([0, 800])
-            .padding(0.5)
-            let xAxis = d3.axisBottom().scale(x).ticks(15)
-            // y axis
-            let y = d3.scaleLinear().range([height, 0])
-            y.domain([0, d3.max(dataset, function (d: any) {
-            return d.count
-            })])
-            let yAxis = d3.axisLeft().scale(y).ticks(17)
-
-            let valueline = d3.line()
-                .x(function (d: any) {
-                  return x(d.label)
-                })
-                .y(function (d: any) {
-                  return y(d.count)
-                })
-            let svg = d3.select( '#' + currentChart.container.id)
-                .append('svg')
-                .attr('width', width + margin.left + margin.right)
-                .attr('height', height + margin.top + margin.bottom)
-                .append('g')
-                .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')')
-
-            svg.append('path') // Add the valueline path.
-            .attr('fill', 'none')
-            .attr('stroke', 'steelblue')
-            .attr('stroke-linejoin', 'round')
-            .attr('stroke-linecap', 'round')
-            .attr('stroke-width', 1.5)
-            .attr('d', valueline(dataset))
-            svg.append('g') // Add the X Axis
-            .attr('class', 'x axis')
-                .attr('transform', 'translate(0,' + height + ')')
-                .call(xAxis)
-            svg.append('g') // Add the Y Axis
-                .attr('class', 'y axis')
-                .call(yAxis)
-            // finish
-            return resolve()
         })
     }
-
 }

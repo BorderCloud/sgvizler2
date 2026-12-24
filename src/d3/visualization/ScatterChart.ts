@@ -7,8 +7,16 @@ import {
 
 declare let d3: any
 
+interface ScatterDatum {
+    label: string
+    x: number
+    y: number
+    group?: string
+}
+
 /**
- * Todo ScatterChart
+ * Scatter plot built with D3 v7 supporting linear or logarithmic axes,
+ * optional group coloring, hover tooltips, point labels, and responsive resizing.
  * @class d3.visualization.ScatterChart
  * @tutorial d3_visualization_ScatterChart
  * @memberof d3.visualization
@@ -16,7 +24,7 @@ declare let d3: any
 export class ScatterChart extends Chart {
 
     public get icon (): string {
-        return 'fa fa-ScatterChart-chart'
+        return 'fas fa-braille'
     }
 
     public get label (): string {
@@ -37,204 +45,300 @@ export class ScatterChart extends Chart {
 
     public constructor () {
         super()
-        //this.addCss(Core.path + '/lib/d3/d3.css')
-        let dep = this.addScript(Core.path + 'lib/d3/d3.min.js')
+        this.addScript(Core.path + 'lib/d3/dist/d3.min.js')
     }
 
-    /**
-     * Make a simple ScatterChart.
-     * Available options:
-     * -
-     * @memberOf ScatterChart
-     * @returns {Promise<void>}
-     * @param result
-     */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            let heightOpt = '500'
-            if (currentChart.height !== '') {
-                heightOpt = currentChart.height
-            }
-
-            let opt = Object.assign({
-                showRowNumber: false,
-                width: currentChart.width,
-                height: heightOpt
-            }, currentChart.options)
-
-            // build the datatable
-            let cols = result.head.lets
-            let rows = result.results.bindings
-            let noCols = cols.length
-            let noRows = rows.length
-            let dataset: Array<any> = []
-            let label
-            let counter
-            for (let row of rows) {
-                label = row[cols[0]].value
-                counter = Number(row[cols[1]].value)
-                if ( label === undefined || counter === undefined) {
-                    Logger.logSimple('Erreur ? D3JS:ScatterChart label ' + label + ' count ' + counter)
-                } else {
-                    dataset.push({ label: label , count: counter })
+        return new Promise((resolve, reject) => {
+            try {
+                const container = d3.select('#' + currentChart.container.id)
+                const containerNode = container.node() as HTMLElement | null
+                if (!containerNode) {
+                    return resolve()
                 }
-            }
 
-            console.log(dataset)
-            // let containerElement = d3.select('#' + currentChart.container.id)
-          //  let containerElementNode = containerElement.node() as any
-            /*if (containerElementNode) {
-                let width = containerElementNode.clientWidth !== 0 ? containerElementNode.clientWidth : 300
-                let height = containerElementNode.clientHeight !== 0 ? containerElementNode.clientHeight : 150
-                let svg = containerElement.append('svg') // associate our data with the document
-                    .attr('width', width)
-                    .attr('height', height)
-                    .attr('id', 'idtest')
+                const cols = result?.head?.vars ?? []
+                const rows = result?.results?.bindings ?? []
 
-                let radius = Math.min(width, height) / 2
-
-                svg = svg.append('g') // make a group to hold our ScatterChart chart
-                    .attr('transform', 'translate(' + (width / 2) + ',' + (height / 2) + ')')
-
-                // let donutWidth = 75;
-                let legendRectSize = 18
-                let legendSpacing = 4
-                let color = d3.scaleOrdinal(d3.schemeCategory10)
-
-                let arc = d3.arc()
-                   // .innerRadius(radius - donutWidth)
-                    .innerRadius(0)
-                    .outerRadius(radius)
-                let ScatterChart = d3.ScatterChart()
-                    .value(function (d: any) { return d.count })
-                    .sort(null)
-                let path = svg.selectAll('path')
-                    .data(ScatterChart(dataset))
-                    .enter()
-                    .append('path')
-                    .attr('d', arc)
-                    .attr('fill', function (d: any, i: any) {
-                        return color(d.data.label)
-                    })
-
-                // Todo limit nb (look ScatterChart chart of Google)
-                let legend = svg.selectAll('.legend')
-                    .data(color.domain())
-                    .enter()
-                    .append('g')
-                    .attr('class', 'legend')
-                    .attr('transform', function (d: any, i: any) {
-                        let height = legendRectSize + legendSpacing
-                        let offset = height * color.domain().length / 2
-                        let horz = -2 * legendRectSize
-                        let vert = i * height - offset
-                        return 'translate(' + (horz + radius * 2 + 20 ) + ',' + vert + ')'
-                    })
-                legend.append('rect')
-                    .attr('width', legendRectSize)
-                    .attr('height', legendRectSize)
-                    .style('fill', color)
-                    .style('stroke', color)
-                legend.append('text')
-                    .attr('x', legendRectSize + legendSpacing)
-                    .attr('y', legendRectSize - legendSpacing)
-                    .text(function (d: any) { return d })*/
-/*
-                    let width = 500
-                    let height = 300
-                    let padding = 30
-                    let numDataPoints = 50
-                    let xRange = Math.random() * 1000
-                    let yRange = Math.random() * 1000
-                for (let i = 0; i < numDataPoints; i++) {
-                  let newNumber1 = Math.floor(Math.random() * xRange)
-                  let newNumber2 = Math.floor(Math.random() * yRange)
-                   dataset.push([newNumber1, newNumber2])
+                if (cols.length < 3 || rows.length === 0) {
+                    container.html('<div class="text-muted p-3">No SPARQL data to display.</div>')
+                    return resolve()
                 }
-                // Create scale functions
-                let xScale = d3.scale.linear()
-                               .domain([0, d3.max(dataset, function (d: any) {
-                                 return d[0]
-                               }) ])
-                               .range([padding, width - padding * 2])
-                let yScale = d3.scale.linear()
-                               .domain([0, d3.max(dataset, function (d: any) {
-                                 return d[1]
-                               })])
-                               .range([height - padding, padding])
-                let rScale = d3.scale.linear()
-                               .domain([0, d3.max(dataset, function (d: any) {
-                                 return d[1]
-                               })])
-                                            .range([2, 5])
-                let formatAsPercentage = d3.tickFormat('.1%')
-               // Define X axis
-                let xAxis = d3.svg.axis()
-                              .scale(xScale)
-                              .orient('bottom')
-                              .ticks(5)
-                              .tickFormat(formatAsPercentage)
-                // Define Y axis
-                let yAxis = d3.svg.axis()
-                              .scale(yScale)
-                                .orient('left')
-                                .ticks(5)
-                                .tickFormat(formatAsPercentage)
-                // Create SVG element
-                let svg = d3.select('#' + currentChart.container.id)
-                                        .append('svg')
-                                        .attr('width', width)
-                                        .attr('height', height)
-                                        .append('g')
-                // Create circles
-                svg.selectAll('circle')
-                     .data(dataset)
-                   .enter()
-                     .append('circle')
-                     .attr('cx', function (d: any) {
-                       return xScale(d[0])
-                     })
-                     .attr('cy', function (d: any) {
-                       return yScale(d[1])
-                     })
-                     .attr('r', function (d: any) {
-                       return rScale(d[1])
-                     })
-                // Create labels
-                svg.selectAll('text')
-                   .data(dataset)
-                   .enter()
-                   .append('text')
-                   .text(function (d: any) {
-                           return d[0] + ',' + d[1]
-                   })
-                   .attr('x', function (d: any) {
-                           return xScale(d[0])
-                   })
-                   .attr('y', function (d: any) {
-                           return yScale(d[1])
-                   })
-                   .attr('font-family', 'sans-serif')
-                   .attr('font-size', '11px')
-                   .attr('fill', 'red')
-                // Create X axis
-                svg.append('g')
-                   .attr('class', 'axis')
-                   .attr('transform', 'translate(0,' + (height - padding) + ')')
-                   .call(xAxis)
-                // Create Y axis
-                svg.append('g')
-                   .attr('class', 'axis')
-                   .attr('transform', 'translate(' + padding + ',0)')
-                   .call(yAxis)
-                   */
-            // finish
-            return resolve()
+
+                const labelCol = cols[0]
+                const xCol = cols[1]
+                const yCol = cols[2]
+                const groupCol = cols[3]
+
+                const opt = Object.assign({
+                    // CSS width applied to the chart container (e.g., "100%").
+                    width: currentChart.width || '100%',
+                    // Total SVG height (CSS pixel length such as "500px"); falls back to currentChart.height or "500px".
+                    height: currentChart.height !== '' ? currentChart.height : '500px',
+                    // Chart title rendered above the plotting area.
+                    title: `${yCol} vs. ${xCol}`,
+                    // Scale type for the x-axis: "linear" or "log" (positive values required for log).
+                    xScaleType: 'linear',
+                    // Scale type for the y-axis: "linear" or "log" (positive values required for log).
+                    yScaleType: 'linear',
+                    // Circle radius in pixels for each plotted point.
+                    pointRadius: 5.5,
+                    // Categorical D3 palette name used when a 4th grouping column is provided.
+                    colorScheme: 'schemeTableau10',
+                    // Fallback fill color when no grouping column is present.
+                    defaultColor: '#2563eb',
+                    // Whether to display short text labels next to each point.
+                    showLabels: false
+                }, currentChart.options)
+
+                const useLogX = String(opt.xScaleType).toLowerCase() === 'log'
+                const useLogY = String(opt.yScaleType).toLowerCase() === 'log'
+
+                const dataset: ScatterDatum[] = []
+                for (const row of rows) {
+                    const label = row[labelCol]?.value ?? ''
+                    const xVal = Number(row[xCol]?.value)
+                    const yVal = Number(row[yCol]?.value)
+
+                    if (Number.isNaN(xVal) || Number.isNaN(yVal)) {
+                        Logger.logSimple(`ScatterChart: skipped row (${labelCol}=${label}, ${xCol}=${row[xCol]?.value}, ${yCol}=${row[yCol]?.value})`)
+                        continue
+                    }
+
+                    if ((useLogX && xVal <= 0) || (useLogY && yVal <= 0)) {
+                        continue
+                    }
+
+                    dataset.push({
+                        label,
+                        x: xVal,
+                        y: yVal,
+                        group: groupCol ? row[groupCol]?.value : undefined
+                    })
+                }
+
+                if (dataset.length === 0) {
+                    container.html('<div class="text-muted p-3">SPARQL result is not compatible with ScatterChart.</div>')
+                    return resolve()
+                }
+
+                container.style('position', 'relative')
+                container.style('width', opt.width)
+                container.selectAll('*').remove()
+
+                const render = () => {
+                    container.selectAll('svg, .sgv-d3-tooltip').remove()
+
+                    const totalWidth = Math.max(containerNode.clientWidth || 720, 320)
+                    const parsedHeight = Number.parseFloat(String(opt.height))
+                    const totalHeight = Number.isFinite(parsedHeight) && String(opt.height).includes('px')
+                        ? parsedHeight
+                        : Math.max(containerNode.clientHeight || 460, 280)
+
+                    const groups = Array.from(new Set(dataset.map(d => d.group).filter(Boolean))) as string[]
+                    const hasLegend = groups.length > 0 && totalWidth >= 600
+                    const rightMargin = hasLegend ? 170 : 28
+
+                    // Margins around the plot area (in pixels) for title, axes, and optional legend.
+                    const margin = { top: 40, right: rightMargin, bottom: 52, left: 76 }
+                    const innerWidth = Math.max(totalWidth - margin.left - margin.right, 120)
+                    const innerHeight = Math.max(totalHeight - margin.top - margin.bottom, 120)
+
+                    const svg = container.append('svg')
+                        .attr('width', totalWidth)
+                        .attr('height', totalHeight)
+                        .attr('viewBox', `0 0 ${totalWidth} ${totalHeight}`)
+                        .style('display', 'block')
+                        .style('font-family', 'system-ui, -apple-system, sans-serif')
+
+                    svg.append('text')
+                        .attr('x', margin.left)
+                        .attr('y', 22)
+                        .attr('fill', '#0f172a')
+                        .attr('font-size', '14px')
+                        .attr('font-weight', '600')
+                        .text(opt.title)
+
+                    const g = svg.append('g')
+                        .attr('transform', `translate(${margin.left},${margin.top})`)
+
+                    const xExtent = d3.extent(dataset, (d: ScatterDatum) => d.x) as [number, number]
+                    const yExtent = d3.extent(dataset, (d: ScatterDatum) => d.y) as [number, number]
+
+                    const xScale = useLogX
+                        ? d3.scaleLog().domain([xExtent[0] * 0.9, xExtent[1] * 1.1]).range([0, innerWidth])
+                        : d3.scaleLinear().domain(xExtent).nice().range([0, innerWidth])
+
+                    const yScale = useLogY
+                        ? d3.scaleLog().domain([yExtent[0] * 0.9, yExtent[1] * 1.1]).range([innerHeight, 0])
+                        : d3.scaleLinear().domain(yExtent).nice().range([innerHeight, 0])
+
+                    const palette = d3[opt.colorScheme] || d3.schemeTableau10
+                    const colorScale = d3.scaleOrdinal().domain(groups).range(palette)
+
+                    // Subtle gridlines
+                    g.append('g')
+                        .attr('class', 'grid-y')
+                        .call(d3.axisLeft(yScale).ticks(5).tickSize(-innerWidth).tickFormat(() => ''))
+                        .selectAll('line')
+                        .attr('stroke', '#e2e8f0')
+                        .attr('stroke-dasharray', '3,3')
+                    g.selectAll('.grid-y .domain').remove()
+
+                    g.append('g')
+                        .attr('class', 'grid-x')
+                        .attr('transform', `translate(0,${innerHeight})`)
+                        .call(d3.axisBottom(xScale).ticks(5).tickSize(-innerHeight).tickFormat(() => ''))
+                        .selectAll('line')
+                        .attr('stroke', '#f1f5f9')
+                        .attr('stroke-dasharray', '3,3')
+                    g.selectAll('.grid-x .domain').remove()
+
+                    const tooltip = container.append('div')
+                        .attr('class', 'sgv-d3-tooltip')
+                        .style('position', 'absolute')
+                        .style('pointer-events', 'none')
+                        .style('opacity', '0')
+                        .style('background', 'rgba(15, 23, 42, 0.95)')
+                        .style('color', '#f8fafc')
+                        .style('padding', '8px 11px')
+                        .style('border-radius', '6px')
+                        .style('font-size', '12px')
+                        .style('line-height', '1.45')
+                        .style('box-shadow', '0 6px 16px rgba(0,0,0,0.18)')
+                        .style('transition', 'opacity 120ms ease')
+
+                    const radius = Number(opt.pointRadius) || 5.5
+
+                    const dots = g.selectAll('circle.sgv-dot')
+                        .data(dataset)
+                        .enter()
+                        .append('circle')
+                        .attr('class', 'sgv-dot')
+                        .attr('cx', (d: ScatterDatum) => xScale(d.x))
+                        .attr('cy', (d: ScatterDatum) => yScale(d.y))
+                        .attr('r', radius)
+                        .attr('fill', (d: ScatterDatum) => d.group ? colorScale(d.group) : opt.defaultColor)
+                        .attr('fill-opacity', 0.82)
+                        .attr('stroke', '#ffffff')
+                        .attr('stroke-width', 1.5)
+                        .style('cursor', 'pointer')
+
+                    dots
+                        .on('mouseenter', function (event: MouseEvent, d: ScatterDatum) {
+                            d3.select(this)
+                                .attr('r', radius + 2.5)
+                                .attr('fill-opacity', 1)
+                                .attr('stroke', '#0f172a')
+
+                            const [mx, my] = d3.pointer(event, containerNode)
+                            const lines = [
+                                `<strong>${d.label || 'Point'}</strong>`,
+                                `${xCol}: ${d.x.toLocaleString('en-US')}`,
+                                `${yCol}: ${d.y.toLocaleString('en-US')}`
+                            ]
+                            if (d.group) {
+                                lines.push(`${groupCol}: ${d.group}`)
+                            }
+
+                            tooltip
+                                .style('opacity', '1')
+                                .style('left', `${Math.min(mx + 14, totalWidth - 205)}px`)
+                                .style('top', `${Math.max(my - 48, 8)}px`)
+                                .html(lines.join('<br/>'))
+                        })
+                        .on('mouseleave', function () {
+                            d3.select(this)
+                                .attr('r', radius)
+                                .attr('fill-opacity', 0.82)
+                                .attr('stroke', '#ffffff')
+                            tooltip.style('opacity', '0')
+                        })
+
+                    if (opt.showLabels) {
+                        g.selectAll('text.sgv-dot-label')
+                            .data(dataset)
+                            .enter()
+                            .append('text')
+                            .attr('class', 'sgv-dot-label')
+                            .attr('x', (d: ScatterDatum) => xScale(d.x) + radius + 4)
+                            .attr('y', (d: ScatterDatum) => yScale(d.y) + 3.5)
+                            .attr('fill', '#334155')
+                            .attr('font-size', '10px')
+                            .style('pointer-events', 'none')
+                            .text((d: ScatterDatum) => d.label)
+                    }
+
+                    const xAxis = useLogX
+                        ? d3.axisBottom(xScale).ticks(5, '~s')
+                        : d3.axisBottom(xScale).ticks(6).tickFormat(d3.format('~s'))
+                    const yAxis = useLogY
+                        ? d3.axisLeft(yScale).ticks(5, '~s')
+                        : d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('~s'))
+
+                    g.append('g')
+                        .attr('transform', `translate(0,${innerHeight})`)
+                        .call(xAxis)
+                        .selectAll('text')
+                        .attr('fill', '#475569')
+                        .attr('font-size', '11px')
+
+                    g.append('g')
+                        .call(yAxis)
+                        .selectAll('text')
+                        .attr('fill', '#475569')
+                        .attr('font-size', '11px')
+
+                    // Axis titles
+                    svg.append('text')
+                        .attr('x', margin.left + innerWidth / 2)
+                        .attr('y', totalHeight - 10)
+                        .attr('text-anchor', 'middle')
+                        .attr('fill', '#334155')
+                        .attr('font-size', '12px')
+                        .text(xCol)
+
+                    svg.append('text')
+                        .attr('transform', `translate(16,${margin.top + innerHeight / 2}) rotate(-90)`)
+                        .attr('text-anchor', 'middle')
+                        .attr('fill', '#334155')
+                        .attr('font-size', '12px')
+                        .text(yCol)
+
+                    if (hasLegend) {
+                        const legend = svg.append('g')
+                            .attr('transform', `translate(${totalWidth - rightMargin + 16},${margin.top + 8})`)
+
+                        groups.slice(0, 10).forEach((grp, idx) => {
+                            const row = legend.append('g').attr('transform', `translate(0, ${idx * 22})`)
+                            row.append('circle')
+                                .attr('r', 5)
+                                .attr('cx', 5)
+                                .attr('cy', 0)
+                                .attr('fill', colorScale(grp))
+                            row.append('text')
+                                .attr('x', 16)
+                                .attr('y', 4)
+                                .attr('fill', '#334155')
+                                .attr('font-size', '11px')
+                                .text(grp.length > 16 ? `${grp.slice(0, 15)}…` : grp)
+                        })
+                    }
+                }
+
+                render()
+
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => render())
+                    ro.observe(containerNode)
+                }
+
+                resolve()
+            } catch (err) {
+                reject(err)
+            }
         })
     }
-
 }

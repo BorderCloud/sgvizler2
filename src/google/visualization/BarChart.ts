@@ -5,12 +5,11 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo BarChart
+ * Horizontal bar chart visualization powered by Google Charts (`corechart` / `bar` packages).
  * @class google.visualization.BarChart
  * @tutorial google_visualization_BarChart
  * @memberof google.visualization
@@ -20,11 +19,11 @@ export class BarChart extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['corechart', 'bar']})
+        google.charts.load('current', { packages: ['corechart', 'bar'] })
         BarChart._isInit = true
     }
 
@@ -49,52 +48,57 @@ export class BarChart extends Chart {
     }
 
     /**
-     * Make a standard simple html table.
-     * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
+     * Renders a Google Charts BarChart from SPARQL bindings.
      * @memberOf BarChart
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Stacks bars within each group when true (e.g., true, "percent", or false).
+                isStacked: false,
+                // Plot area layout options (e.g., { left: 140, width: "60%" }).
+                chartArea: {},
+                // Horizontal axis configuration (e.g., { title: "Total Population", minValue: 0 }).
+                hAxis: {},
+                // Vertical axis configuration (e.g., { title: "City" }).
+                vAxis: {},
+                // Legend placement options (e.g., { position: "top" }).
+                legend: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! BarChart._isInit) {
+            if (!BarChart._isInit) {
                 BarChart.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let chart = new google.visualization.BarChart(document.getElementById(currentChart.container.id))
-                        chart.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
-                })
-            // finish
-            return resolve()
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const chart = new google.visualization.BarChart(containerNode)
+                    chart.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
+                }
+            })
         })
     }
 }

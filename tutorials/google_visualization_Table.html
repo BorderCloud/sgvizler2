@@ -1,104 +1,150 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Table">google.visualization.Table</h2>-->
+    <p class="text-muted">
+        Sortable, optionally paginated table powered by Google Charts
+        (<a href="https://developers.google.com/chart/interactive/docs/gallery/table">official reference</a>).
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Google table of results.(<a href="https://developers.google.com/chart/interactive/docs/gallery/table">see the doc of Google</a>)
+            Renders SPARQL result bindings in an interactive Google Charts data table.
+            Options passed via <code>data-sgvizler-chart-options</code> are separated by
+            <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Table options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Table options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Table width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>100%</code></td>
+                <td>Table height.</td>
             </tr>
             <tr>
-                <td class="left"><code>showRowNumber</code></td>
-                <td class="left">false</td>
-                <td class="left">true/false Print number.</td>
+                <td><code>showRowNumber</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Displays a leading row number column when <code>true</code>.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/table#configuration-options">See the doc</a></td>
+                <td><code>page</code></td>
+                <td>string</td>
+                <td><code>"disable"</code></td>
+                <td>Pagination mode (<code>enable</code>, <code>event</code>, or <code>disable</code>).</td>
+            </tr>
+            <tr>
+                <td><code>allowHtml</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Interprets cell contents as HTML when <code>true</code>.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/table#configuration-options">Google Charts Table options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Table example 1 :
-        </h4>
-        <div id="result" data-sgvizler-query="
-SELECT  *
-WHERE {
-        ?object ?property ?valueOrObject .
-}
-LIMIT 4"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="google.visualization.Table"
-data-sgvizler-log="2"></div>
+    <h4>Default table (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_table_g_default"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Table"
+             data-sgvizler-loglevel="2"
+             data-sgvizler-query="
+                SELECT *
+                WHERE {
+                    ?object ?property ?valueOrObject .
+                }
+                LIMIT 4"></div>
 
-        <h4>
-            Table example 2
-        </h4>
-        <p>With option "showRowNumber=true"</p>
-        <div id="result_2" data-sgvizler-query="
-SELECT  *
-WHERE {
-        ?object ?property ?valueOrObject .
-}
-LIMIT 4" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Table" data-sgvizler-chart-options="showRowNumber=true" data-sgvizler-log="2"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result_2");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_table_g_default");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Table with row numbers</h4>
+    <p>Options: <code>showRowNumber=true</code></p>
+    <div class="example-box">
+        <div id="result_table_g_rownum"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Table"
+             data-sgvizler-chart-options="showRowNumber=true"
+             data-sgvizler-loglevel="2"
+             data-sgvizler-query="
+                SELECT *
+                WHERE {
+                    ?object ?property ?valueOrObject .
+                }
+                LIMIT 4"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_table_g_rownum");
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_table_g_empty"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Table"
+             data-sgvizler-chart-options="showRowNumber=true"
+             data-sgvizler-loglevel="1"
+             data-sgvizler-query="
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?item ?label
+                WHERE {
+                    ?item wdt:P31 wd:Q1 ;
+                          wdt:P31 wd:Q2 .
+                }"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_table_g_empty");
         </script>
     </div>
 </div>

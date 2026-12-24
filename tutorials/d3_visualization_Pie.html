@@ -1,97 +1,178 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Pie">d3.visualization.Pie</h2>-->
+    <p class="text-muted">
+        Pie and donut chart built with D3 v7 featuring responsive layout, hover slice expansion,
+        tooltips, percentage labels, and an adaptive legend.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Pie of results.
-            Each option is separated by a '|'  or '!' (for Mediawiki).
+            Expects two SPARQL columns: a category label (first column) and a non-negative numeric
+            value (second column). Options passed via <code>data-sgvizler-chart-options</code> are
+            separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Pie options
-        </h4>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Container and chart width.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>string</td>
+                <td><code>420px</code></td>
+                <td>SVG height (for example, <code>380px</code> or <code>420px</code>).</td>
             </tr>
-
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td><code>&lt;valueCol&gt; by &lt;labelCol&gt;</code></td>
+                <td>Chart title rendered above the chart.</td>
+            </tr>
+            <tr>
+                <td><code>donutRatio</code></td>
+                <td>number</td>
+                <td><code>0</code></td>
+                <td>Inner radius ratio (<code>0</code> for pie, <code>0.55</code> for donut).</td>
+            </tr>
+            <tr>
+                <td><code>padAngle</code></td>
+                <td>number</td>
+                <td><code>0.015</code></td>
+                <td>Spacing in radians between slices.</td>
+            </tr>
+            <tr>
+                <td><code>colorScheme</code></td>
+                <td>string</td>
+                <td><code>schemeTableau10</code></td>
+                <td>D3 categorical palette name.</td>
+            </tr>
+            <tr>
+                <td><code>showLegend</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Displays a responsive legend with percentages.</td>
+            </tr>
+            <tr>
+                <td><code>showPercentages</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Renders percentage labels inside sufficiently large slices.</td>
+            </tr>
+            <tr>
+                <td><code>minLabelAngle</code></td>
+                <td>number</td>
+                <td><code>0.35</code></td>
+                <td>Minimum slice angle in radians required for inner percentage text.</td>
+            </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Table example 1 :
-        </h4>
-        <div id="result" data-sgvizler-query="
-PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+    <h4>Asteroid discoverers by country (Wikidata, pie)</h4>
+    <p>
+        Options: <code>title=Asteroids by Discoverer Country | colorScheme=schemeTableau10 | height=420px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_pie_asteroids"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 7"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.Pie"
+             data-sgvizler-chart-options="title=Asteroids by Discoverer Country | colorScheme=schemeTableau10 | height=420px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
 
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 7"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="d3.visualization.Pie"
-data-sgvizler-log="0"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_pie_asteroids");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Donut variant (Wikidata)</h4>
+    <p>
+        Options: <code>title=Donut Breakdown | donutRatio=0.58 | colorScheme=schemeSet2 | height=380px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_pie_donut"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 6"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.Pie"
+             data-sgvizler-chart-options="title=Donut Breakdown | donutRatio=0.58 | colorScheme=schemeSet2 | height=380px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_donut");
         </script>
     </div>
 </div>

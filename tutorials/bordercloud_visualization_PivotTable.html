@@ -1,101 +1,143 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="PivotTable">bordercloud.visualization.PivotTable</h2>-->
+    <p class="text-muted">
+        Interactive pivot table and cross-tabulation component powered by
+        <a href="https://github.com/nicolaskruchten/pivottable">PivotTable.js</a>,
+        with optional drag-and-drop UI and multiple chart/export renderers.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            With <a href="https://github.com/nicolaskruchten/pivottable">PivotTable.js</a>, you can explore data and analysis by turning a data set into a summary table and then optionally adding a true 2-d drag'n'drop UI to allow a user to manipulate this summary table, turning it into a pivot table.
+            Turns SPARQL result bindings into a summary or pivot table. Unlike key/value options
+            used by other visualizations, <code>data-sgvizler-chart-options</code> expects a JSON
+            object matching PivotTable.js UI options. You can toggle the UI at runtime with the
+            switch at the top right of each container.
         </p>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>
-            You can change all the options directly and you can hide all buttons via the switch at the top right. Use the SPARQL editor to create and export options in a new chart.
-        </p>
-    <h3>
-        Examples
-    </h3>
-
-        <h4>
-            Example 1 : PivotTable without UI by default
-        </h4>
-        <p></p>
-        <div id="result" data-sgvizler-query="
-PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-
-select   ?countryLabel ?asteroid
-where {
-        ?asteroid wdt:P31 wd:Q3863 ;
-                  wdt:P61 ?discoverer .
-     ?discoverer wdt:P27 ?country .
-
-       SERVICE wikibase:label {
-        bd:serviceParam wikibase:language &quot;en&quot; .
-       } .
-}
-"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="bordercloud.visualization.PivotTable"
-data-sgvizler-chart-options="{&quot;rowOrder&quot;:&quot;key_a_to_z&quot;,&quot;rows&quot;:[&quot;countryLabel&quot;],&quot;cols&quot;:[],&quot;aggregatorName&quot;:&quot;Count&quot;,&quot;vals&quot;:[],&quot;rendererName&quot;:&quot;Multiple Pie Chart&quot;,&quot;showUI&quot;:false}"
-data-sgvizler-output-format="width:100%; height:auto;"
-data-sgvizler-log="2"
-                ></div>
-
-        <h4>
-            Example 2 : PivotTable with UI by default
-        </h4>
-        <p>In this example, the showUI option is true.</p>
-        <div id="result2" data-sgvizler-query="
-PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-
-select   ?countryLabel ?asteroid
-where {
-        ?asteroid wdt:P31 wd:Q3863 ;
-                  wdt:P61 ?discoverer .
-     ?discoverer wdt:P27 ?country .
-
-       SERVICE wikibase:label {
-        bd:serviceParam wikibase:language &quot;en&quot; .
-       } .
-}
-"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="bordercloud.visualization.PivotTable"
-data-sgvizler-chart-options="{&quot;rowOrder&quot;:&quot;key_a_to_z&quot;,&quot;rows&quot;:[&quot;countryLabel&quot;],&quot;cols&quot;:[],&quot;aggregatorName&quot;:&quot;Count&quot;,&quot;vals&quot;:[],&quot;rendererName&quot;:&quot;Multiple Pie Chart&quot;,&quot;showUI&quot;:true}"
-data-sgvizler-output-format="width:100%; height:auto;"
-data-sgvizler-log="2"
-                ></div>
-
-        <!--SCRIPT-->
-        <script>
-
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result2");
-
-            $(function() {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
+        <h4>Chart options (JSON)</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+            <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>rows</code></td>
+                <td>string[]</td>
+                <td><code>[]</code></td>
+                <td>SPARQL variable names placed on the row axis.</td>
+            </tr>
+            <tr>
+                <td><code>cols</code></td>
+                <td>string[]</td>
+                <td><code>[]</code></td>
+                <td>SPARQL variable names placed on the column axis.</td>
+            </tr>
+            <tr>
+                <td><code>aggregatorName</code></td>
+                <td>string</td>
+                <td><code>"Count"</code></td>
+                <td>Aggregation function (for example, <code>Count</code>, <code>Sum</code>, <code>Average</code>).</td>
+            </tr>
+            <tr>
+                <td><code>vals</code></td>
+                <td>string[]</td>
+                <td><code>[]</code></td>
+                <td>Numeric variable names used by value-based aggregators.</td>
+            </tr>
+            <tr>
+                <td><code>rendererName</code></td>
+                <td>string</td>
+                <td><code>"Table"</code></td>
+                <td>Active renderer (for example, <code>Table</code>, <code>Heatmap</code>, <code>Multiple Pie Chart</code>).</td>
+            </tr>
+            <tr>
+                <td><code>rowOrder</code></td>
+                <td>string</td>
+                <td><code>"key_a_to_z"</code></td>
+                <td>Sorting order for row labels.</td>
+            </tr>
+            <tr>
+                <td><code>showUI</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Shows or hides the interactive drag-and-drop controls by default.</td>
+            </tr>
+            </tbody>
+        </table>
     </div>
+
+    <h3 id="Examples">Examples</h3>
+
+    <h4>Example 1: PivotTable without UI by default</h4>
+    <div id="result"
+         data-sgvizler-query="
+            PREFIX bd: <http://www.bigdata.com/rdf#>
+            PREFIX wikibase: <http://wikiba.se/ontology#>
+            PREFIX wd: <http://www.wikidata.org/entity/>
+            PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+            SELECT ?countryLabel ?asteroid
+            WHERE {
+                ?asteroid wdt:P31 wd:Q3863 ;
+                          wdt:P61 ?discoverer .
+                ?discoverer wdt:P27 ?country .
+                SERVICE wikibase:label {
+                    bd:serviceParam wikibase:language 'en' .
+                }
+            }"
+         data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+         data-sgvizler-chart="bordercloud.visualization.PivotTable"
+         data-sgvizler-chart-options='{"rowOrder":"key_a_to_z","rows":["countryLabel"],"cols":[],"aggregatorName":"Count","vals":[],"rendererName":"Multiple Pie Chart","showUI":false}'
+         data-sgvizler-output-format="width:100%; height:auto;"
+         data-sgvizler-log="2"></div>
+
+    <h4>Example 2: PivotTable with UI by default</h4>
+    <p>In this example, <code>showUI</code> is set to <code>true</code>.</p>
+    <div id="result2"
+         data-sgvizler-query="
+            PREFIX bd: <http://www.bigdata.com/rdf#>
+            PREFIX wikibase: <http://wikiba.se/ontology#>
+            PREFIX wd: <http://www.wikidata.org/entity/>
+            PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+            SELECT ?countryLabel ?asteroid
+            WHERE {
+                ?asteroid wdt:P31 wd:Q3863 ;
+                          wdt:P61 ?discoverer .
+                ?discoverer wdt:P27 ?country .
+                SERVICE wikibase:label {
+                    bd:serviceParam wikibase:language 'en' .
+                }
+            }"
+         data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+         data-sgvizler-chart="bordercloud.visualization.PivotTable"
+         data-sgvizler-chart-options='{"rowOrder":"key_a_to_z","rows":["countryLabel"],"cols":[],"aggregatorName":"Count","vals":[],"rendererName":"Multiple Pie Chart","showUI":true}'
+         data-sgvizler-output-format="width:100%; height:auto;"
+         data-sgvizler-log="2"></div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result");
+        sgvizler2.showTabHtmlAndScript("result2");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>
-
-
-

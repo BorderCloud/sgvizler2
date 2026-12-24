@@ -1,150 +1,179 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="BarChart">google.visualization.BarChart</h2>-->
+    <p class="text-muted">
+        Horizontal bar chart powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/barchart">official reference</a>).
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Google bar chart.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/barchart">see the doc of Google</a>)
+            Each row represents a group of horizontal bars sharing a category label. Options passed
+            via <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
+            (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a group of bars.
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string</td>
-                <td class="left">X-axis group labels</td>
+                <td><code>0</code></td>
+                <td>string</td>
+                <td>Category labels displayed along the vertical axis.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Bar 1 values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>First series numeric values.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">Bar N values</td>
+                <td><code>N</code></td>
+                <td>number</td>
+                <td>Additional series numeric values.</td>
             </tr>
             </tbody>
         </table>
-        </p>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>
-        Each option is separated by a '|'  or '!' (for Mediawiki).
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/barchart#configuration-options">See the doc</a></td>
+                <td><code>isStacked</code></td>
+                <td>boolean / string</td>
+                <td><code>false</code></td>
+                <td>Stacks bars within each row when <code>true</code> or <code>"percent"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>chartArea</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Plot area positioning and sizing options.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/barchart#configuration-options">Google Charts BarChart options</a>.</td>
             </tr>
             </tbody>
         </table>
-        </p>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            By default
-        </h4>
-        <p></p>
-        <div id="result"
-                     data-sgvizler-query="
-                    SELECT ?City ?2010_Population ?2000_Population WHERE {
-                        values  (?City ?2010_Population ?2000_Population){
-                             ('New York City NY' 8175000 8008000)
-                             ('Los Angeles CA' 3792000 3694000)
-                             ('Chicago IL' 2695000 2896000)
-                             ('Houston TX' 2099000 1953000)
-                             ('Philadelphia PA' 1526000 1517000)
-                             }
-                       }"
-                data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                data-sgvizler-chart="google.visualization.BarChart"
-                data-sgvizler-log="2"></div>
+    <h4>Default configuration</h4>
+    <div class="example-box">
+        <div id="result_bar_default"
+             data-sgvizler-query="
+                SELECT ?City ?2010_Population ?2000_Population
+                WHERE {
+                    VALUES (?City ?2010_Population ?2000_Population) {
+                        ('New York City NY' 8175000 8008000)
+                        ('Los Angeles CA' 3792000 3694000)
+                        ('Chicago IL' 2695000 2896000)
+                        ('Houston TX' 2099000 1953000)
+                        ('Philadelphia PA' 1526000 1517000)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.BarChart"
+             data-sgvizler-loglevel="2"></div>
 
-        <h4>
-            With options
-        </h4>
-        <p>With options "isStacked=true|title=Population of Largest U.S. Cities|chartArea.width=50%|hAxis.title=Total Population|hAxis.minValue=0|vAxis.title=City"</p>
-        <div id="result_2"
-                         data-sgvizler-query="
-                    SELECT ?City ?2010_Population ?2000_Population WHERE {
-                        values  (?City ?2010_Population ?2000_Population){
-                             ('New York City NY' 8175000 8008000)
-                             ('Los Angeles CA' 3792000 3694000)
-                             ('Chicago IL' 2695000 2896000)
-                             ('Houston TX' 2099000 1953000)
-                             ('Philadelphia PA' 1526000 1517000)
-                             }
-                       }"
-                data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                data-sgvizler-chart="google.visualization.BarChart"
-                data-sgvizler-chart-options="isStacked=true|title=Population of Largest U.S. Cities|chartArea.width=50%|hAxis.title=Total Population|hAxis.minValue=0|vAxis.title=City"
-                data-sgvizler-log="2"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result_2");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_bar_default");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Stacked bars with custom title and axes</h4>
+    <p>
+        Options: <code>isStacked=true|title=Population of Largest U.S. Cities|chartArea.width=50%|hAxis.title=Total Population|hAxis.minValue=0|vAxis.title=City</code>
+    </p>
+    <div class="example-box">
+        <div id="result_bar_options"
+             data-sgvizler-query="
+                SELECT ?City ?2010_Population ?2000_Population
+                WHERE {
+                    VALUES (?City ?2010_Population ?2000_Population) {
+                        ('New York City NY' 8175000 8008000)
+                        ('Los Angeles CA' 3792000 3694000)
+                        ('Chicago IL' 2695000 2896000)
+                        ('Houston TX' 2099000 1953000)
+                        ('Philadelphia PA' 1526000 1517000)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.BarChart"
+             data-sgvizler-chart-options="isStacked=true|title=Population of Largest U.S. Cities|chartArea.width=50%|hAxis.title=Total Population|hAxis.minValue=0|vAxis.title=City"
+             data-sgvizler-loglevel="2"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_bar_options");
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_bar_empty"
+             data-sgvizler-query="
+                SELECT ?City ?2010_Population ?2000_Population
+                WHERE {
+                    VALUES (?City ?2010_Population ?2000_Population) { }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.BarChart"
+             data-sgvizler-chart-options="title=Empty Result Test|height=260"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_bar_empty");
         </script>
     </div>
 </div>

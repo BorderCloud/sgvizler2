@@ -1,219 +1,266 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="GeoChart">google.visualization.GeoChart</h2>-->
+    <p class="text-muted">
+        Geographic map powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/geochart">official reference</a>)
+        with <code>regions</code>, <code>markers</code>, and <code>text</code> display modes.
+    </p>
+
+    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
         <p>
-            A geochart is a map of a country, a continent, or a region with areas identified in one of three ways:
-            <ul>
-                <li>The region mode colors whole regions, such as countries, provinces, or states.</li>
-                <li>The markers mode uses circles to designate regions that are scaled according to a value that you specify.</li>
-                <li>The text mode labels the regions with identifiers (e.g., "Russia" or "Asia").</li>
-            </ul>
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/geochart">see the doc of Google</a>)
+            Displays country, regional, or point metrics on a GeoChart. Options passed via
+            <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
+            (or <code>!</code> for MediaWiki). Configure your API key through sgvizler2 options rather
+            than embedding a secret key directly in HTML.
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            The format of the DataTable varies depending on which display mode that you use: regions, markers, or text. <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#data-format">see details</a>
-        </p>
-        <h5>
-            Regions mode format
-        </h5>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <h5>Regions mode</h5>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">String, Required</td>
-                <td class="left">Region location. <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#data-format">See details.</a></td>
+                <td><code>0</code></td>
+                <td>string (required)</td>
+                <td>Region name or ISO code.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Region color. An optional numeric column used to assign a color to this region, based on the scale specified in the colorAxis.colors property. If this column is not present, all regions will be the same color. If the column is present, null values are not allowed. Values are scaled relative to the sizeAxis.minValue/sizeAxis.maxValue values, or to the values specified in the colorAxis.values property, if provided.</td>
+                <td><code>1</code></td>
+                <td>number (optional)</td>
+                <td>Numeric value mapped to <code>colorAxis</code> (no nulls when present).</td>
             </tr>
             </tbody>
         </table>
-        <p></p>
 
-        <h5>
-            Markers mode format : address
-        </h5>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h5>Markers mode (address)</h5>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">String, Required</td>
-                <td class="left">Marker location (for example, "1600 Pennsylvania Ave").</td>
+                <td><code>0</code></td>
+                <td>string (required)</td>
+                <td>Address or place label (for example, <code>"1600 Pennsylvania Ave"</code>).</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Marker color</td>
+                <td><code>1</code></td>
+                <td>number (optional)</td>
+                <td>Marker color value.</td>
             </tr>
             <tr>
-                <td class="left">2</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Marker size</td>
+                <td><code>2</code></td>
+                <td>number (optional)</td>
+                <td>Marker size value.</td>
             </tr>
             </tbody>
         </table>
-        <p></p>
 
-        <h5>
-            Markers mode format : latitude & longitude
-        </h5>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h5>Markers mode (latitude &amp; longitude)</h5>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">Number, Required</td>
-                <td class="left">Latitude</td>
+                <td><code>0</code></td>
+                <td>number (required)</td>
+                <td>Latitude.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number, Required</td>
-                <td class="left">Longitude</td>
+                <td><code>1</code></td>
+                <td>number (required)</td>
+                <td>Longitude.</td>
             </tr>
             <tr>
-                <td class="left">2</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Marker color</td>
+                <td><code>2</code></td>
+                <td>number (optional)</td>
+                <td>Marker color value.</td>
             </tr>
             <tr>
-                <td class="left">3</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Marker size</td>
+                <td><code>3</code></td>
+                <td>number (optional)</td>
+                <td>Marker size value.</td>
             </tr>
             </tbody>
         </table>
-        <p></p>
 
-        <h5>
-            Text mode format
-        </h5>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h5>Text mode</h5>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">String, Required</td>
-                <td class="left">Text label</td>
+                <td><code>0</code></td>
+                <td>string (required)</td>
+                <td>Text label.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number, Optional</td>
-                <td class="left">Text size</td>
+                <td><code>1</code></td>
+                <td>number (optional)</td>
+                <td>Text size value.</td>
             </tr>
             </tbody>
         </table>
-        <p></p>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#configuration-options">See the doc</a></td>
+                <td><code>displayMode</code></td>
+                <td>string</td>
+                <td><code>"regions"</code></td>
+                <td>Rendering mode: <code>regions</code>, <code>markers</code>, or <code>text</code>.</td>
+            </tr>
+            <tr>
+                <td><code>region</code></td>
+                <td>string</td>
+                <td><code>"world"</code></td>
+                <td>Map region or continent code.</td>
+            </tr>
+            <tr>
+                <td><code>datalessRegionColor</code></td>
+                <td>string</td>
+                <td><code>"#e2e8f0"</code></td>
+                <td>Fill color for regions with no matching rows.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#configuration-options">Google Charts GeoChart options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h3>
-           Example
-        </h3>
-        <h4>
-        List of countries ordered by the number of their cities with female mayor
-    </h4>
-        <div id="result" data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                    data-sgvizler-query="PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-                    PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX q: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    PREFIX v: &lt;http://www.wikidata.org/prop/statement/&gt;
+    <h4>Countries ordered by number of cities with a current female mayor (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_geo_mayors"
+             style="width:100%; height:400px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX q: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX v: <http://www.wikidata.org/prop/statement/>
 
-                    SELECT ?countryLabel (count(*) as ?count) WHERE {
-                        ?city wdt:P31/wdt:P279* wd:Q515 .
-                        ?city p:P6 ?statement .
-                        ?statement v:P6 ?mayor .
-                        ?mayor wdt:P21 wd:Q6581072 .
-                        FILTER NOT EXISTS { ?statement q:P582 ?x }
-                        ?city wdt:P17 ?country  .
-                        SERVICE wikibase:label {
-                        bd:serviceParam wikibase:language &quot;en&quot; .
-                        }
-                        } GROUP BY ?country ?countryLabel ORDER BY DESC(?count) LIMIT 100"
-                        data-sgvizler-chart='google.visualization.GeoChart'
-                        data-sgvizler-chart-options=''
-                        data-sgvizler-endpoint_output_format='json'
-                        data-sgvizler-loglevel='2'
-                        style='width:100%; height:400px;'></div>
+                SELECT ?countryLabel (COUNT(*) AS ?count)
+                WHERE {
+                    ?city wdt:P31/wdt:P279* wd:Q515 ;
+                          p:P6 ?statement ;
+                          wdt:P17 ?country .
+                    ?statement v:P6 ?mayor .
+                    ?mayor wdt:P21 wd:Q6581072 .
+                    FILTER NOT EXISTS { ?statement q:P582 ?x }
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en' .
+                    }
+                }
+                GROUP BY ?country ?countryLabel
+                ORDER BY DESC(?count)
+                LIMIT 100"
+             data-sgvizler-chart="google.visualization.GeoChart"
+             data-sgvizler-chart-options=""
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
 
         <script>
-            var options = {
-                googleApiKey : "AIzaSyBro_IlWgOb5o4C80IWZhq0YHhemlRta3Q"
+            var sgvizlerOptions = {
+                googleApiKey: window.SGVIZLER_GOOGLE_API_KEY || ""
             };
-            sgvizler2.showTabHtmlAndScript("result",options);
+            sgvizler2.showTabHtmlAndScript("result_geo_mayors", sgvizlerOptions);
 
-            $(function() {
-                sgvizler2.containerDrawAll(options);
+            $(function () {
+                sgvizler2.containerDrawAll(sgvizlerOptions);
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_geo_empty"
+             style="width:100%; height:260px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?city) AS ?count)
+                WHERE {
+                    ?city wdt:P31 wd:Q1 ;
+                          wdt:P17 ?country .
+                }
+                GROUP BY ?countryLabel"
+             data-sgvizler-chart="google.visualization.GeoChart"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_geo_empty", sgvizlerOptions);
         </script>
     </div>
 </div>

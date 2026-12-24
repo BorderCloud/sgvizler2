@@ -4,13 +4,12 @@ import {
 } from '../../sgvizler'
 
 import { Tools } from '../Tools'
-import { Data } from '../Data'
 import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo Table
+ * Google Charts map visualization (deprecated in favor of leaflet.visualization.Map).
  * @class google.visualization.Map
  * @tutorial google_visualization_Map
  * @memberof google.visualization
@@ -20,11 +19,12 @@ export class Map extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['map'] , mapsApiKey: API.key })
+        // Google Maps package requires an API key configured in sgvizler2 (not a user's Google account).
+        google.charts.load('current', { packages: ['map'], mapsApiKey: API.key })
         Map._isInit = true
     }
 
@@ -49,34 +49,40 @@ export class Map extends Chart {
     }
 
     /**
-     * Make a Google map
-     * todo
+     * Renders a Google Maps visualization from SPARQL coordinates.
+     * Expected columns: latitude, longitude, optional title, description, link, image.
      * @memberOf Map
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        const currentChart = this
+
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            let opt: any = Object.assign({
+                // Shows a plain tooltip on marker hover.
                 showTooltip: false,
+                // Opens an HTML info window when clicking a marker.
                 showInfoWindow: true,
-                enableScrollWheel: true
+                // Allows zooming with the mouse wheel.
+                enableScrollWheel: true,
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            // fix bug in local
-            if (location.origin.startsWith('file:')) {
+            // Fallback marker icons when opening HTML files from file:// protocol.
+            if (typeof location !== 'undefined' && location.origin.startsWith('file:')) {
                 opt = Object.assign({
                     icons: {
                         default: {
@@ -87,121 +93,81 @@ export class Map extends Chart {
                 }, opt)
             }
 
-            // init only one time
-            if (! Map._isInit) {
+            if (!Map._isInit) {
                 Map.init()
             }
 
-             google.charts.setOnLoadCallback(
-                 () => {
-                     try {
-                         let messageError = ''
-                         let cols = result.head.vars
-                         let rows = result.results.bindings
-                         let noCols = cols.length
-                         let noRows = rows.length
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const cols = result?.head?.vars ?? []
+                    const rows = result?.results?.bindings ?? []
 
-                         let lat
-                         let long
-                         let description
-
-                         let data = new google.visualization.DataTable()
-
-                         if (noCols <= 2) {
-                             messageError = 'Parameters : latitude(xsd:Decimal) longitude(xsd:Decimal) title(xsd:string' +
-                                 ' optional) introduction(xsd:string optional) link(IRI optional)'
-                         } else {
-                             let latitudeCol = 0
-                             let longitudeCol = 1
-                             let descriptionCol = 2
-                             data.addColumn('number', latitudeCol)
-                             data.addColumn('number', longitudeCol)
-
-                             if (noCols > 2) {
-                                 data.addColumn('string', descriptionCol)
-                             }
-
-                             data.addRows(noRows)
-
-                             for (let x = 0; x < noRows; x++) {
-                                 lat = parseFloat(rows[x][cols[latitudeCol]].value)
-                                 long = parseFloat(rows[x][cols[longitudeCol]].value)
-                                 description = ''
-                                 if (isNaN(lat) || isNaN(long)) {
-                                     messageError = 'Latitude or longitude is not a decimal. Parameters of chart :' +
-                                         ' latitude(xsd:Decimal)' +
-                                         ' longitude(xsd:Decimal) title(xsd:string' +
-                                         ' optional) introduction(xsd:string optional) link(IRI optional). '
-                                     break
-                                 }
-                                 if (noCols >= 6) {
-                                     // latitude longitude title text link
-                                     let title = rows[x][cols[2]] !== undefined ? rows[x][cols[2]].value : ''
-                                     let text = rows[x][cols[3]] !== undefined ? "<p style='margin: 0px'>" + rows[x][cols[3]].value + '</p>' : ''
-                                     let link = rows[x][cols[4]] !== undefined ? "<a style='font-size: large;font-style: medium;' href='" + rows[x][cols[4]].value + "' target='_blank'>" + title + '</a>' : title
-                                     let img = rows[x][cols[5]] !== undefined ? "<img src='" + rows[x][cols[5]].value + "' style='margin-left:5px;margin-bottom:5px;width:150px;float:right;'/>" : ''
-
-                                     if (rows[x][cols[3]] === undefined || rows[x][cols[3]].value.length === 0) {
-                                         description = '<div style="display: flow-root;min-width: 150px;min-height:150px;">' + link + '<div>' + img + '</div></div>'
-                                     } else {
-                                         description = '<div style="display: flow-root;width: 350px;min-height:150px;">' + link + '<div>' + img + text + '</div></div>'
-                                     }
-
-                                     data.setCell(x, latitudeCol, lat)
-                                     data.setCell(x, longitudeCol, long)
-                                     data.setCell(x, descriptionCol, description)
-                                 } else if (noCols === 5) {
-                                     // latitude longitude title introduction link
-                                     let title = rows[x][cols[2]] !== undefined ? rows[x][cols[2]].value : ''
-                                     let text = rows[x][cols[3]] !== undefined ? rows[x][cols[3]].value : ''
-                                     let link = rows[x][cols[4]] !== undefined ? "<a href='" + rows[x][cols[4]].value + "'>" + title + '</a>' : title
-
-                                     description = '<b>' + link + '</b><br/>' + text
-
-                                     data.setCell(x, latitudeCol, lat)
-                                     data.setCell(x, longitudeCol, long)
-                                     data.setCell(x, descriptionCol, description)
-                                 } else if (noCols === 4) {
-                                     // latitude longitude title introduction
-                                     let title = rows[x][cols[2]] !== undefined ? rows[x][cols[2]].value : ''
-                                     let text = rows[x][cols[3]] !== undefined ? rows[x][cols[3]].value : ''
-
-                                     description = '<b>' + title + '</b><br/>' + text
-
-                                     data.setCell(x, latitudeCol, lat)
-                                     data.setCell(x, longitudeCol, long)
-                                     data.setCell(x, descriptionCol, description)
-                                 } else if (noCols === 3) {
-                                     // latitude longitude title
-                                     let title = rows[x][cols[2]] !== undefined ? rows[x][cols[2]].value : ''
-
-                                     description = '<b>' + title + '</br>'
-
-                                     data.setCell(x, latitudeCol, lat)
-                                     data.setCell(x, longitudeCol, long)
-                                     data.setCell(x, descriptionCol, description)
-                                 } else if (noCols === 2) {
-                                     // latitude longitude
-
-                                     data.setCell(x, latitudeCol, lat)
-                                     data.setCell(x, longitudeCol, long)
-                                 }
-                             }
-                         }
-                         if (messageError !== '') {
-                             return reject(Error(messageError))
-                         }
-                        let table = new google.visualization.Map(document.getElementById(currentChart.container.id))
-                        table.draw(data, opt)
-                     } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
+                    if (cols.length < 2) {
+                        return reject(new Error(
+                            'Parameters: latitude(xsd:decimal) longitude(xsd:decimal) [title] [description] [link] [image]'
+                        ))
                     }
+
+                    const data = new google.visualization.DataTable()
+                    data.addColumn('number', 'Latitude')
+                    data.addColumn('number', 'Longitude')
+                    if (cols.length > 2) {
+                        data.addColumn('string', 'Description')
+                    }
+
+                    const validRows: Array<[number, number, string?]> = []
+
+                    for (const row of rows) {
+                        const lat = Number.parseFloat(row[cols[0]]?.value ?? '')
+                        const lon = Number.parseFloat(row[cols[1]]?.value ?? '')
+
+                        if (Number.isNaN(lat) || Number.isNaN(lon)) {
+                            Logger.logSimple(`Map: skipped invalid coordinates (${row[cols[0]]?.value}, ${row[cols[1]]?.value})`)
+                            continue
+                        }
+
+                        if (cols.length === 2) {
+                            validRows.push([lat, lon])
+                            continue
+                        }
+
+                        const title = row[cols[2]]?.value ?? ''
+                        const text = row[cols[3]]?.value ?? ''
+                        const linkUrl = row[cols[4]]?.value ?? ''
+                        const imgUrl = row[cols[5]]?.value ?? ''
+
+                        const titleHtml = linkUrl
+                            ? `<a href="${linkUrl}" target="_blank" rel="noopener noreferrer" style="font-size:large;font-weight:600;">${title || linkUrl}</a>`
+                            : `<strong>${title}</strong>`
+
+                        const imgHtml = imgUrl
+                            ? `<img src="${imgUrl}" alt="${title}" style="float:right;margin:0 0 6px 8px;width:150px;border-radius:4px;"/>`
+                            : ''
+
+                        const textHtml = text
+                            ? `<p style="margin:6px 0 0 0;">${text}</p>`
+                            : ''
+
+                        const description = `<div style="display:flow-root;min-width:180px;max-width:350px;">${titleHtml}${imgHtml}${textHtml}</div>`
+                        validRows.push([lat, lon, description])
+                    }
+
+                    if (validRows.length === 0) {
+                        containerNode.innerHTML = '<div class="text-muted p-3">No geographic results to display.</div>'
+                        return resolve()
+                    }
+
+                    data.addRows(validRows)
+
+                    const map = new google.visualization.Map(containerNode)
+                    map.draw(data, opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

@@ -1,91 +1,176 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="ScatterChart">d3.visualization.ScatterChart</h2>-->
+    <p class="text-muted">
+        Scatter plot built with D3 v7 featuring linear or logarithmic axes, optional group coloring,
+        hover tooltips, point labels, and responsive resizing.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            In construction
-            Each option is separated by a '|'  or '!' (for Mediawiki).
+            Expects a label column (first), a numeric x-axis column (second), and a numeric y-axis
+            column (third). An optional fourth column groups points by color. Options passed via
+            <code>data-sgvizler-chart-options</code> are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-             options
-        </h4>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Container and chart width.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>string</td>
+                <td><code>500px</code></td>
+                <td>SVG height (for example, <code>460px</code> or <code>540px</code>).</td>
+            </tr>
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td><code>&lt;yCol&gt; vs. &lt;xCol&gt;</code></td>
+                <td>Chart title rendered above the plot area.</td>
+            </tr>
+            <tr>
+                <td><code>xScaleType</code></td>
+                <td>string</td>
+                <td><code>linear</code></td>
+                <td>X-axis scale: <code>linear</code> or <code>log</code>.</td>
+            </tr>
+            <tr>
+                <td><code>yScaleType</code></td>
+                <td>string</td>
+                <td><code>linear</code></td>
+                <td>Y-axis scale: <code>linear</code> or <code>log</code>.</td>
+            </tr>
+            <tr>
+                <td><code>pointRadius</code></td>
+                <td>number</td>
+                <td><code>5.5</code></td>
+                <td>Radius of each plotted point in pixels.</td>
+            </tr>
+            <tr>
+                <td><code>colorScheme</code></td>
+                <td>string</td>
+                <td><code>schemeTableau10</code></td>
+                <td>D3 categorical palette name when a 4th grouping column is present.</td>
+            </tr>
+            <tr>
+                <td><code>defaultColor</code></td>
+                <td>string</td>
+                <td><code>#2563eb</code></td>
+                <td>Fallback point color when no grouping column is provided.</td>
+            </tr>
+            <tr>
+                <td><code>showLabels</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Displays text labels next to each plotted point.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Table example 1 :
-        </h4>
-        <div id="result" data-sgvizler-query="
-                    PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-                    PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-                    select  DISTINCT ?paysLabel ?pib ?population ?continentLabel
-                    WHERE {
-                              ?pays wdt:P31 wd:Q6256.
-                              ?pays wdt:P2132 ?pib .
-                              ?pays wdt:P1082 ?population .
-                              ?pays wdt:P30 ?continent .
+    <h4>Countries: GDP vs. population colored by continent (Wikidata, log scales)</h4>
+    <p>
+        Options: <code>title=GDP vs. Population | xScaleType=log | yScaleType=log | height=540px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_scatter_countries"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?paysLabel ?pib ?population ?continentLabel
+                WHERE {
+                    ?pays wdt:P31 wd:Q6256 ;
+                          wdt:P2132 ?pib ;
+                          wdt:P1082 ?population ;
+                          wdt:P30 ?continent .
                     SERVICE wikibase:label {
-                         bd:serviceParam wikibase:language 'en' .
+                        bd:serviceParam wikibase:language 'en' .
                     }
+                }
+                LIMIT 120"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.ScatterChart"
+             data-sgvizler-chart-options="title=GDP vs. Population | xScaleType=log | yScaleType=log | height=540px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
 
-                          }
-                    LIMIT 10000" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="d3.visualization.ScatterChart"
-                                                              data-sgvizler-log="0"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_scatter_countries");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Labeled subset with linear scales</h4>
+    <p>
+        Options: <code>title=Countries Sample | showLabels=true | pointRadius=6 | height=460px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_scatter_labeled"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?paysLabel ?pib ?population ?continentLabel
+                WHERE {
+                    ?pays wdt:P31 wd:Q6256 ;
+                          wdt:P2132 ?pib ;
+                          wdt:P1082 ?population ;
+                          wdt:P30 ?continent .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en' .
+                    }
+                }
+                LIMIT 25"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.ScatterChart"
+             data-sgvizler-chart-options="title=Countries Sample | showLabels=true | pointRadius=6 | height=460px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_scatter_labeled");
         </script>
     </div>
 </div>

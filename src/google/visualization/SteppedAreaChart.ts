@@ -5,12 +5,12 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo SteppedAreaChart
+ * Stepped area chart visualization powered by Google Charts (`corechart` package),
+ * displaying discrete horizontal transitions with shaded fill beneath each series.
  * @class google.visualization.SteppedAreaChart
  * @tutorial google_visualization_SteppedAreaChart
  * @memberof google.visualization
@@ -20,11 +20,11 @@ export class SteppedAreaChart extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['corechart']})
+        google.charts.load('current', { packages: ['corechart'] })
         SteppedAreaChart._isInit = true
     }
 
@@ -49,53 +49,59 @@ export class SteppedAreaChart extends Chart {
     }
 
     /**
-     * Make a standard simple html table.
-     * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
-     * @memberOf Table
+     * Renders a Google Charts SteppedAreaChart from SPARQL bindings.
+     * @memberOf SteppedAreaChart
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Stacks series vertically when true (e.g., true, "percent", or false).
+                isStacked: false,
+                // Fill opacity under each stepped series (0.0 to 1.0).
+                areaOpacity: 0.35,
+                // Connects step edges across missing or null values when true.
+                connectSteps: true,
+                // Legend placement options (e.g., { position: "bottom" }).
+                legend: { position: 'bottom' },
+                // Horizontal axis configuration (e.g., { title: "Category" }).
+                hAxis: {},
+                // Vertical axis configuration (e.g., { minValue: 0 }).
+                vAxis: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! SteppedAreaChart._isInit) {
+            if (!SteppedAreaChart._isInit) {
                 SteppedAreaChart.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let steppedAreaChart = new google.visualization.SteppedAreaChart(document.getElementById(currentChart.container.id))
-                        steppedAreaChart.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const steppedAreaChart = new google.visualization.SteppedAreaChart(containerNode)
+                    steppedAreaChart.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

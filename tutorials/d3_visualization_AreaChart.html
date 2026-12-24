@@ -1,97 +1,153 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="AreaChart">d3.visualization.AreaChart</h2>-->
+    <p class="text-muted">
+        Area chart built with D3 v7 featuring a vertical linear gradient, smooth spline
+        (<code>curveMonotoneX</code>), horizontal gridlines, hover tooltip, and responsive resizing.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-           In construction
-
-
-            Each option is separated by a '|'  or '!' (for Mediawiki).
+            Expects at least two SPARQL columns: an x-axis value (four-digit year <code>YYYY</code>,
+            ISO date/datetime, or numeric value) and a numeric y-axis value. Options passed via
+            <code>data-sgvizler-chart-options</code> are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-
-        </h4>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Container and chart width.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>string</td>
+                <td><code>420px</code></td>
+                <td>SVG height (for example, <code>360px</code> or <code>420px</code>).</td>
             </tr>
-
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td><code>&lt;yCol&gt; selon &lt;xCol&gt;</code></td>
+                <td>Chart title rendered above the plot area.</td>
+            </tr>
+            <tr>
+                <td><code>strokeColor</code></td>
+                <td>string</td>
+                <td><code>#0f766e</code></td>
+                <td>Stroke color of the top line and point markers.</td>
+            </tr>
+            <tr>
+                <td><code>gradientTop</code></td>
+                <td>string</td>
+                <td><code>#14b8a6</code></td>
+                <td>Top stop color of the vertical gradient beneath the area.</td>
+            </tr>
+            <tr>
+                <td><code>gradientBottom</code></td>
+                <td>string</td>
+                <td><code>#ccfbf1</code></td>
+                <td>Bottom stop color of the vertical gradient beneath the area.</td>
+            </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            With title and legend
-        </h4>
-        <p>Options : title= Population | hAxis.title= Year | titleTextStyle.color= red | vAxis.minValue= 0</p>
-        <div id="example" style="padding: 25px;"><div id="result"
-                  data-sgvizler-query="
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    prefix pq: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    prefix ps: &lt;http://www.wikidata.org/prop/statement/&gt;
+    <h4>Population history (Wikidata, custom options)</h4>
+    <p>
+        Options: <code>title=Population of Nancy | strokeColor=#0f766e | gradientTop=#14b8a6 | gradientBottom=#ccfbf1 | height=400px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_area_wikidata"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-                    select (YEAR(?date) as ?year) ?population
-                    where {
-                           wd:Q61816 p:P1082 ?statement .
-                            ?statement ps:P1082 ?population ;
-                                        pq:P585 ?date .
-                          }
-                    ORDER BY ?year"
-                    data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                    data-sgvizler-chart="d3.visualization.AreaChart"
-                    data-sgvizler-chart-options='title=Population| hAxis.title=Year|titleTextStyle.color=red | vAxis.minValue=0'
-                    data-sgvizler-endpoint_output_format='json'
-                     data-sgvizler-loglevel='2'
-                    ></div>
+                SELECT ?year (SAMPLE(?population) AS ?population)
+                WHERE {
+                    wd:Q40898 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                    BIND(YEAR(xsd:dateTime(?date)) AS ?year)
+                }
+                GROUP BY ?year
+                ORDER BY ?year"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.AreaChart"
+             data-sgvizler-chart-options="title=Population of Nancy | strokeColor=#0f766e | gradientTop=#14b8a6 | gradientBottom=#ccfbf1 | height=400px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_area_wikidata");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Alternative theme (compact height)</h4>
+    <p>
+        Options: <code>title=Compact Series | strokeColor=#1d4ed8 | gradientTop=#3b82f6 | gradientBottom=#dbeafe | height=280px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_area_compact"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+
+                SELECT (YEAR(?date) AS ?year) ?population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                }
+                ORDER BY ?year"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.AreaChart"
+             data-sgvizler-chart-options="title=Compact Series | strokeColor=#1d4ed8 | gradientTop=#3b82f6 | gradientBottom=#dbeafe | height=280px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_area_compact");
         </script>
     </div>
 </div>

@@ -1,152 +1,207 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="AnnotationChart">google.visualization.AnnotationChart</h2>-->
+    <p class="text-muted">
+        Interactive time-series line charts with range selection and point annotations,
+        powered by Google Charts (<code>annotationchart</code> package).
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Annotation charts are interactive time series line charts that support annotations. Note that the annotated
-            timeline now automatically uses the Annotation Chart. (<a href="https://developers.google.com/chart/interactive/docs/gallery/annotationchart">see the doc</a>)
+            Annotation charts render one or more time series with optional annotations. See the
+            <a href="https://developers.google.com/chart/interactive/docs/gallery/annotationchart">Google Charts AnnotationChart documentation</a>
+            for full details. Options passed via <code>data-sgvizler-chart-options</code> are
+            separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
+        <h4>Data format</h4>
         <p>
-            You can display one or more lines on your chart. Each row represents an X position on the chart—that is, a specific time; each line is described by a set of one to three columns.
+            Each row represents a timestamp on the x-axis. Each series can include a numeric value,
+            an optional annotation title, and an optional annotation description.
         </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">Date or datetime</td>
-                <td class="left">X value of the point on the chart. If this column is of type date (and not datetime) then the smallest time resolution on the X axis will be one day.</td>
+                <td><code>0</code></td>
+                <td>date / datetime</td>
+                <td>X-axis timestamp (day resolution when using <code>xsd:date</code>).</td>
             </tr>
             <tr>
-                <td class="left">1.1</td>
-                <td class="left">Number</td>
-                <td class="left">Y value - The first column in each set describes the value of the line at the corresponding time from the first column. The column label is displayed on the chart as the title of that line.</td>
+                <td><code>1.1</code></td>
+                <td>number</td>
+                <td>First series value; its label becomes the series name.</td>
             </tr>
             <tr>
-                <td class="left">1.2</td>
-                <td class="left">String (Optional)</td>
-                <td class="left">Annotation title - If a string column follows the value column, and the displayAnnotations option is true, this column holds a short title describing this point.
-                </td>
+                <td><code>1.2</code></td>
+                <td>string (optional)</td>
+                <td>Short annotation title when <code>displayAnnotations=true</code>.</td>
             </tr>
             <tr>
-                <td class="left">1.3</td>
-                <td class="left">String (Optional)</td>
-                <td class="left">Annotation text - If a second string column exists for this series, the cell value will be used as additional descriptive text for this point. You must set the option displayAnnotations to true to use this column. You can use HTML tags, if you set allowHtml to true; there is essentially no size limit, but note that excessively long entries might overflow the display section. You are not required to have this column even if you have an annotation title column for this point. </td>
+                <td><code>1.3</code></td>
+                <td>string (optional)</td>
+                <td>Detailed annotation text (HTML allowed when <code>allowHtml=true</code>).</td>
             </tr>
             <tr>
-                <td class="left">2.1</td>
-                <td class="left">Number</td>
-                <td class="left">Y value... of second lines</td>
-            </tr>
-            <tr>
-                <td class="left">2.2.</td>
-                <td class="left">...</td>
-                <td class="left">Annotation title</td>
-            </tr>
-            <tr>
-                <td class="left">2.3.</td>
-                <td class="left">...</td>
-                <td class="left">Annotation text</td>
-            </tr>
-            <tr>
-                <td class="left">3.1</td>
-                <td class="left">Number</td>
-                <td class="left">Y value...</td>
-            </tr>
-            <tr>
-                <td class="left">...</td>
-                <td class="left">...</td>
-                <td class="left">...</td>
+                <td><code>2.1+</code></td>
+                <td>number / string</td>
+                <td>Additional series value, annotation title, and annotation text columns.</td>
             </tr>
             </tbody>
         </table>
 
-
-        <h4>
-            Table options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/annotationchart#configuration-options">See the doc</a></td>
+                <td><code>displayAnnotations</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Displays annotation markers and text.</td>
+            </tr>
+            <tr>
+                <td><code>allowHtml</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Enables HTML markup inside annotation text.</td>
+            </tr>
+            <tr>
+                <td><code>displayRangeSelector</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Shows the bottom range selector and zoom controls.</td>
+            </tr>
+            <tr>
+                <td><code>displayLegendValues</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Shows series values in the legend bar.</td>
+            </tr>
+            <tr>
+                <td><code>dateFormat</code></td>
+                <td>string</td>
+                <td><code>MMM dd, yyyy</code></td>
+                <td>Date formatting pattern for tooltips.</td>
+            </tr>
+            <tr>
+                <td><code>scaleType</code></td>
+                <td>string</td>
+                <td><code>fixed</code></td>
+                <td>Y-axis scaling mode (<code>fixed</code> or <code>maximized</code>).</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/annotationchart#configuration-options">Google Charts AnnotationChart options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+    <h4>Population history of France with annotations (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_annotation_france"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-select (xsd:date(?date) as ?day) ?population
-(CONCAT(xsd:string(YEAR(?date)),' ',xsd:string(?population)) as ?title)
-                where {
-                wd:Q142 p:P1082 ?statement .
-                ?statement ps:P1082 ?population ;
-                pq:P585 ?date .
+                SELECT (xsd:date(?date) AS ?day) ?population (CONCAT(xsd:string(YEAR(?date)), ' ', xsd:string(?population)) AS ?title)
+                WHERE {
+                    wd:Q142 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
                 }
-                ORDER BY ?date
-"
-                     data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                     data-sgvizler-chart="google.visualization.AnnotationChart"
-                     data-sgvizler-chart-options="height=500"
-                     data-sgvizler-log="0"
-                ></div>
+                ORDER BY ?date"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.AnnotationChart"
+             data-sgvizler-chart-options="height=500 | displayAnnotations=true"
+             data-sgvizler-loglevel="0"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_annotation_france");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_annotation_empty"
+             data-sgvizler-query="
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+                SELECT (xsd:date(?date) AS ?day) ?population
+                WHERE {
+                    wd:Q142 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                    FILTER(YEAR(?date) > 9999)
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.AnnotationChart"
+             data-sgvizler-chart-options="height=320 | displayRangeSelector=false"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_annotation_empty");
         </script>
     </div>
 </div>

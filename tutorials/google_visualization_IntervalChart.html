@@ -1,125 +1,165 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="IntervalChart">google.visualization.IntervalChart</h2>-->
+    <p class="text-muted">
+        Interval chart built on Google Charts <code>LineChart</code>
+        (<a href="https://developers.google.com/chart/interactive/docs/gallery/intervals">official reference</a>)
+        for confidence bands, percentiles, or min/max bounds.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Google Charts can display intervals around a series. They might be used to portray confidence intervals, minimum and maximum values around a value, percentile sampling, or anything else that requires a varying margin around a series.</p>
-        <p>
-            There are six styles of interval: line, bar, box, stick, point, and area. (<a href="https://developers.google.com/chart/interactive/docs/gallery/intervals#combining-interval-styles">see the doc of Google</a>)
+            Displays interval columns with the <code>interval</code> role around a primary numeric series.
+            Supports six styles: <code>line</code>, <code>bar</code>, <code>box</code>, <code>stick</code>,
+            <code>point</code>, and <code>area</code>. Options passed via <code>data-sgvizler-chart-options</code>
+            are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a set of data points with the same x-axis location. <a href="https://developers.google.com/chart/interactive/docs/gallery/linechart#data-format">see details</a>
-        </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string (discrete) or
-                    number, date, datetime, or
-                    timeofday (continuous)</td>
-                <td class="left">X-axis group labels (discrete) or  X-axis values (continuous)</td>
+                <td><code>0</code></td>
+                <td>string, number, date, datetime, or timeofday</td>
+                <td>X-axis labels or continuous values.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Line 1 values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>Primary series numeric values.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">Line N values</td>
+                <td><code>2..N</code></td>
+                <td>number</td>
+                <td>Interval bounds assigned the <code>interval</code> role automatically.</td>
             </tr>
             </tbody>
         </table>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/linechart#configuration-options">See the doc</a></td>
+                <td><code>curveType</code></td>
+                <td>string</td>
+                <td><code>"none"</code></td>
+                <td>Line smoothing mode (<code>none</code> or <code>function</code>).</td>
+            </tr>
+            <tr>
+                <td><code>lineWidth</code></td>
+                <td>number</td>
+                <td><code>2</code></td>
+                <td>Main line stroke thickness in pixels.</td>
+            </tr>
+            <tr>
+                <td><code>intervals.style</code></td>
+                <td>string</td>
+                <td><code>"line"</code></td>
+                <td>Interval rendering style (<code>line</code>, <code>bar</code>, <code>box</code>, <code>stick</code>, <code>point</code>, <code>area</code>).</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/linechart#configuration-options">Google Charts LineChart options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="
-SELECT ?x ?values ?i0 ?i1 ?i2 ?i3 ?i4 ?i5
-WHERE
-{
-  values (?x ?values ?i0 ?i1 ?i2 ?i3 ?i4 ?i5) {
-(1 100 90 110 85 96 104 120)
-(2 120 95 130 90 113 124 140)
-(3 130 105 140 100 117 133 139)
-(4 90 85 95 85 88 92 95)
-(5 70 74 63 67 69 70 72)
-(6 30 39 22 21 28 34 40)
-(7 80 77 83 70 77 85 90)
-(8 100 90 110 85 95 102 110)
-}
-}
-"
- data-sgvizler-endpoint="https://query.wikidata.org/sparql"
- data-sgvizler-chart="google.visualization.IntervalChart"
- data-sgvizler-chart-options="height=500|title=Line intervals, default|curveType=function|lineWidth=4|intervals.style=line|legend=none"
- data-sgvizler-log="2"
-                ></div>
+    <h4>Line intervals with smooth curve (SPARQL VALUES)</h4>
+    <div class="example-box">
+        <div id="result_interval_lines"
+             data-sgvizler-query="
+                SELECT ?x ?values ?i0 ?i1 ?i2 ?i3 ?i4 ?i5
+                WHERE {
+                    VALUES (?x ?values ?i0 ?i1 ?i2 ?i3 ?i4 ?i5) {
+                        (1 100 90 110 85 96 104 120)
+                        (2 120 95 130 90 113 124 140)
+                        (3 130 105 140 100 117 133 139)
+                        (4 90 85 95 85 88 92 95)
+                        (5 70 74 63 67 69 70 72)
+                        (6 30 39 22 21 28 34 40)
+                        (7 80 77 83 70 77 85 90)
+                        (8 100 90 110 85 95 102 110)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.IntervalChart"
+             data-sgvizler-chart-options="height=500|title=Line intervals, default|curveType=function|lineWidth=4|intervals.style=line|legend=none"
+             data-sgvizler-log="2"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_interval_lines");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_interval_empty"
+             data-sgvizler-query="
+                SELECT ?x ?values ?i0 ?i1
+                WHERE {
+                    VALUES (?x ?values ?i0 ?i1) { }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.IntervalChart"
+             data-sgvizler-chart-options="height=260|title=Empty Result Test|legend=none"
+             data-sgvizler-log="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_interval_empty");
         </script>
     </div>
 </div>

@@ -3,6 +3,8 @@
   "compilerOptions": {
     "outDir": "../../build/module",
     "rootDir": "../../src",
-    "declaration": false
+    "declaration": false,
+    "inlineSourceMap": true,
+    "inlineSources": true
   }
 }

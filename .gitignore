@@ -3,7 +3,7 @@ node_modules/
 src/**.js
 examples/
 oldjs/
-
+libold/
 
 coverage
 .nyc_output

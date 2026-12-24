@@ -5,12 +5,11 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo LineChart
+ * Line chart visualization powered by Google Charts (`corechart` / `line` packages).
  * @class google.visualization.LineChart
  * @tutorial google_visualization_LineChart
  * @memberof google.visualization
@@ -20,11 +19,11 @@ export class LineChart extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['corechart','line']})
+        google.charts.load('current', { packages: ['corechart', 'line'] })
         LineChart._isInit = true
     }
 
@@ -49,49 +48,59 @@ export class LineChart extends Chart {
     }
 
     /**
-     * Draw a LineChart
+     * Renders a Google Charts LineChart from SPARQL bindings.
      * @memberOf LineChart
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
+        const currentChart = this
 
-            let height = '500'
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Line smoothing mode: "none" (straight segments) or "function" (curved).
+                curveType: 'none',
+                // Stroke width of each series line in pixels.
+                lineWidth: 2,
+                // Marker diameter on data points (0 hides markers).
+                pointSize: 0,
+                // Legend placement options (e.g., { position: "top" }).
+                legend: { position: 'top' },
+                // Horizontal axis configuration.
+                hAxis: {},
+                // Vertical axis configuration.
+                vAxis: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! LineChart._isInit) {
+            if (!LineChart._isInit) {
                 LineChart.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let line = new google.visualization.LineChart(document.getElementById(currentChart.container.id))
-                        line.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const line = new google.visualization.LineChart(containerNode)
+                    line.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

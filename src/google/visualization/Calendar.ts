@@ -5,12 +5,11 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo Calendar
+ * Calendar heatmap visualization powered by Google Charts (`calendar` package).
  * @class google.visualization.Calendar
  * @tutorial google_visualization_Calendar
  * @memberof google.visualization
@@ -20,11 +19,11 @@ export class Calendar extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['calendar']})
+        google.charts.load('current', { packages: ['calendar'] })
         Calendar._isInit = true
     }
 
@@ -49,53 +48,56 @@ export class Calendar extends Chart {
     }
 
     /**
-     * Make a standard simple html Calendar.
-     * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
+     * Renders a Google Charts Calendar from SPARQL bindings.
+     * Expected columns: date/datetime, numeric value, optional tooltip role.
      * @memberOf Calendar
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Calendar cell styling options (e.g., { cellSize: 16, underYearSpace: 10 }).
+                calendar: {},
+                // Color scale configuration for numeric values (e.g., { minValue: 0, colors: ["#e0f2fe", "#0369a1"] }).
+                colorAxis: {},
+                // Styling for days without data (e.g., { backgroundColor: "#f8fafc", color: "#94a3b8" }).
+                noDataPattern: {},
+                // Tooltip rendering options (e.g., { isHtml: false }).
+                tooltip: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! Calendar._isInit) {
+            if (!Calendar._isInit) {
                 Calendar.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let calendar = new google.visualization.Calendar(document.getElementById(currentChart.container.id))
-                       calendar.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const calendar = new google.visualization.Calendar(containerNode)
+                    calendar.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

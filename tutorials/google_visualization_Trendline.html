@@ -1,156 +1,189 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+    <h2 id="Trendline">google.visualization.Trendline</h2>
+    <p class="text-muted">
+        Regression trendlines on a Google Charts <code>ScatterChart</code>
+        (<a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines">official reference</a>)
+        supporting linear, polynomial, and exponential fits.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Linear and exponential trendlines.(<a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines">see the doc of Google</a>)
+            Plots data points along a horizontal axis and overlays a computed trendline on series
+            <code>0</code> by default. Options passed via <code>data-sgvizler-chart-options</code>
+            are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a set of data points with the same x-axis location. <a href="https://developers.google.com/chart/interactive/docs/gallery/linechart#data-format">See details</a>
-        </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string (discrete) or
-                    number, date, datetime, or
-                    timeofday (continuous)</td>
-                <td class="left">X-axis group labels (discrete) or  X-axis values (continuous)</td>
+                <td><code>0</code></td>
+                <td>string, number, date, datetime, or timeofday</td>
+                <td>Discrete labels or continuous x-axis values.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Line 1 values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>First series numeric values.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">Number</td>
-                <td class="left">Line N values</td>
+                <td><code>N</code></td>
+                <td>number</td>
+                <td>Additional series numeric values.</td>
             </tr>
             </tbody>
         </table>
 
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>trendlines.0.type</code></td>
-                <td class="left">linear</td>
-                <td class="left">Google Charts supports three types of trendlines: <b>linear, polynomial, and exponential</b>.</td>
+                <td><code>trendlines.0.type</code></td>
+                <td>string</td>
+                <td><code>linear</code></td>
+                <td>Regression model: <code>linear</code>, <code>polynomial</code>, or <code>exponential</code>.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines">See the doc</a></td>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/trendlines">Google Charts Trendlines options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-           Linear trendline (by default)
-        </h4>
-        <p>Without options</p>
-        <div id="result_2" data-sgvizler-query="
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    prefix pq: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    prefix ps: &lt;http://www.wikidata.org/prop/statement/&gt;
+    <h4>Linear trendline (default, Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_trendline_linear"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Trendline"
+             data-sgvizler-chart-options=""
+             data-sgvizler-log="0"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
 
-                    select (YEAR(?date) as ?year) ?population
-                    where {
-                           wd:Q61816 p:P1082 ?statement .
-                            ?statement ps:P1082 ?population ;
-                                        pq:P585 ?date .
-                          }
-                    ORDER BY ?year"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="google.visualization.Trendline"
-data-sgvizler-chart-options=""
-data-sgvizler-log="0"></div>
+                SELECT (YEAR(?date) AS ?year) ?population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                }
+                ORDER BY ?year"></div>
 
-        <h4>
-            Exponential trendlines
-        </h4>
-        <p>Example with options : "trendlines.0.type=exponential|trendlines.0.visibleInLegend=true|trendlines.0.color=red"</p>
-        <div id="result_3" data-sgvizler-query="
-                    PREFIX p: &lt;http://www.wikidata.org/prop/&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    prefix pq: &lt;http://www.wikidata.org/prop/qualifier/&gt;
-                    prefix ps: &lt;http://www.wikidata.org/prop/statement/&gt;
-
-                    select (YEAR(?date) as ?year) ?population
-                    where {
-                           wd:Q61816 p:P1082 ?statement .
-                            ?statement ps:P1082 ?population ;
-                                        pq:P585 ?date .
-                          }
-                    ORDER BY ?year"
-data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-data-sgvizler-chart="google.visualization.Trendline"
-data-sgvizler-chart-options="trendlines.0.type=exponential|trendlines.0.visibleInLegend=true|trendlines.0.color=red"
-data-sgvizler-log="0"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result_2");
-            sgvizler2.showTabHtmlAndScript("result_3");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_trendline_linear");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Exponential trendline (Wikidata)</h4>
+    <p>
+        Options: <code>trendlines.0.type=exponential|trendlines.0.visibleInLegend=true|trendlines.0.color=red</code>
+    </p>
+    <div class="example-box">
+        <div id="result_trendline_exponential"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Trendline"
+             data-sgvizler-chart-options="trendlines.0.type=exponential|trendlines.0.visibleInLegend=true|trendlines.0.color=red"
+             data-sgvizler-log="0"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+
+                SELECT (YEAR(?date) AS ?year) ?population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                }
+                ORDER BY ?year"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_trendline_exponential");
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_trendline_empty"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Trendline"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-log="1"
+             data-sgvizler-query="
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+                PREFIX ps: <http://www.wikidata.org/prop/statement/>
+
+                SELECT (YEAR(?date) AS ?year) ?population
+                WHERE {
+                    wd:Q61816 p:P1082 ?statement .
+                    ?statement ps:P1082 ?population ;
+                               pq:P585 ?date .
+                    FILTER(YEAR(?date) > 9999)
+                }
+                ORDER BY ?year"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_trendline_empty");
         </script>
     </div>
 </div>

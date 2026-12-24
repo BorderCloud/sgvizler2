@@ -1,15 +1,13 @@
 import { Chart } from '../Chart'
-import { SparqlTools } from '../SparqlTools'
 import { SparqlResultInterface } from '../SparqlResultInterface'
 
 /**
- * Todo Table
+ * Simple HTML table visualization for SPARQL result sets.
  * @class sgvizler.visualization.Table
  * @tutorial sgvizler_visualization_Table
  * @memberof sgvizler.visualization
  */
 export class Table extends Chart {
-
     public get icon (): string {
         return 'fa fa-table'
     }
@@ -32,55 +30,75 @@ export class Table extends Chart {
 
     public constructor () {
         super()
-      //  addDependence(SparqlResult)
     }
 
     /**
-     * Make a standard simple html table.
+     * Renders a standard HTML table from SPARQL bindings.
      * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
+     * - `headings`: boolean or `"true"` / `"false"` (default: `true`)
      * @memberOf Table
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // transform query
-            // console.log(noCols + " x " + noRows)
-            let opt = Object.assign({ headings: 'true' }, currentChart.options)
+        const currentChart = this
 
-            let cols = result.head.vars
-            let rows = result.results.bindings
-            let noCols = cols.length
-            let noRows = rows.length
+        return new Promise((resolve, reject) => {
+            try {
+                // Controls whether column headers (`<th>`) are rendered at the top of the table.
+                const opt = Object.assign({
+                    headings: true
+                }, currentChart.options)
 
-            // console.log(opt)
-            let html = '<table ' + currentChart.getHTMLStyleOrClass() + ' >'
-            if (opt.headings === 'true') {
-                html += '<tr>'
-                for (let col of cols) {
-                    html += '<th>' + col + '</th>'
+                const cols = result?.head?.vars ?? []
+                const rows = result?.results?.bindings ?? []
+                const showHeadings = opt.headings === true || opt.headings === 'true'
+
+                const styleOrClass = currentChart.getHTMLStyleOrClass()
+                let html = `<table ${styleOrClass}>`
+
+                if (showHeadings && cols.length > 0) {
+                    html += '<thead><tr>'
+                    for (const col of cols) {
+                        html += `<th>${Table.escapeHtml(col)}</th>`
+                    }
+                    html += '</tr></thead>'
                 }
-                html += '</tr>'
-            }
 
-            for (let row of rows) {
-                html += '<tr>'
-                for (let col of cols) {
-                    html += '<td>' + row[col].value + '</td>'
+                html += '<tbody>'
+                if (rows.length === 0) {
+                    const colSpan = Math.max(cols.length, 1)
+                    html += `<tr><td colspan="${colSpan}">No results</td></tr>`
+                } else {
+                    for (const row of rows) {
+                        html += '<tr>'
+                        for (const col of cols) {
+                            const cellValue = row?.[col]?.value ?? ''
+                            html += `<td>${Table.escapeHtml(String(cellValue))}</td>`
+                        }
+                        html += '</tr>'
+                    }
                 }
-                html += '</tr>'
-            }
+                html += '</tbody></table>'
 
-            html += '</table>'
+                const container = document.getElementById(currentChart.container.id)
+                if (container) {
+                    container.innerHTML = html
+                }
 
-            let obj = document.getElementById(currentChart.container.id)
-            if (obj) {
-                obj.innerHTML = html
+                return resolve()
+            } catch (error) {
+                return reject(error)
             }
-            // finish
-            resolve()
         })
+    }
+
+    private static escapeHtml (value: string): string {
+        return value
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
     }
 }

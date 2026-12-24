@@ -1,128 +1,161 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Timeline">google.visualization.Timeline</h2>-->
+    <p class="text-muted">
+        Timeline chart powered by Google Charts
+        (<a href="https://developers.google.com/chart/interactive/docs/gallery/timeline">official reference</a>)
+        for visualizing durations and overlapping schedules.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            A timeline is a chart that depicts how a set of resources are used over time.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/timeline">see the doc of Google</a>)
+            Each row represents a timeline bar with a start and end timestamp or numeric value.
+            Options passed via <code>data-sgvizler-chart-options</code> are separated by
+            <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a timeline bar. <a href="https://developers.google.com/chart/interactive/docs/gallery/timeline#data-format">see details</a>
-        </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string</td>
-                <td class="left">Row label</td>
+                <td><code>0</code></td>
+                <td>string</td>
+                <td>Row label.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">string, optional</td>
-                <td class="left">Bar label</td>
+                <td><code>1</code></td>
+                <td>string (optional)</td>
+                <td>Bar label.</td>
             </tr>
             <tr>
-                <td class="left">2</td>
-                <td class="left">string, optional</td>
-                <td class="left">Tooltip</td>
+                <td><code>2</code></td>
+                <td>string (optional)</td>
+                <td>Tooltip text.</td>
             </tr>
             <tr>
-                <td class="left">3</td>
-                <td class="left">number or date</td>
-                <td class="left">Start</td>
+                <td><code>3</code></td>
+                <td>number or date</td>
+                <td>Start value.</td>
             </tr>
             <tr>
-                <td class="left">4</td>
-                <td class="left">number or date</td>
-                <td class="left">End</td>
+                <td><code>4</code></td>
+                <td>number or date</td>
+                <td>End value.</td>
             </tr>
             </tbody>
         </table>
 
-
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/timeline#configuration-options">See the doc</a></td>
+                <td><code>avoidOverlappingGridLines</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Prevents overlapping grid lines when <code>true</code>.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/timeline#configuration-options">Google Charts Timeline options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="
-SELECT ?President ?Start ?End
-WHERE
-{
-  values (?President ?Start ?End ) {
-         ( 'Washington'  '1789-03-30 '^^xsd:date  '1797-02-04 '^^xsd:date )
-          ( 'Adams'      '1797-02-04 '^^xsd:date  '1801-02-04 '^^xsd:date )
-          ( 'Jefferson'  '1801-02-04 '^^xsd:date  '1809-02-04 '^^xsd:date )
-	}
-}
-"
-                     data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                     data-sgvizler-chart="google.visualization.Timeline"
-                     data-sgvizler-chart-options="height=500"
-                     data-sgvizler-log="2"
-                ></div>
+    <h4>Presidential terms (SPARQL VALUES)</h4>
+    <div class="example-box">
+        <div id="result_timeline_presidents"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        <!--SCRIPT-->
+                SELECT ?President ?Start ?End
+                WHERE {
+                    VALUES (?President ?Start ?End) {
+                        ('Washington' '1789-03-30'^^xsd:date '1797-02-04'^^xsd:date)
+                        ('Adams'      '1797-02-04'^^xsd:date '1801-02-04'^^xsd:date)
+                        ('Jefferson'  '1801-02-04'^^xsd:date '1809-02-04'^^xsd:date)
+                    }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Timeline"
+             data-sgvizler-chart-options="height=500"
+             data-sgvizler-log="2"></div>
+
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_timeline_presidents");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_timeline_empty"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+                SELECT ?President ?Start ?End
+                WHERE {
+                    VALUES (?President ?Start ?End) { }
+                }"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Timeline"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-log="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_timeline_empty");
         </script>
     </div>
 </div>

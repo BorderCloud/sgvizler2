@@ -5,12 +5,12 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo IntervalChart
+ * Interval line chart visualization powered by Google Charts (`corechart` / `line` packages),
+ * rendering confidence intervals or min/max margins around series.
  * @class google.visualization.IntervalChart
  * @tutorial google_visualization_IntervalChart
  * @memberof google.visualization
@@ -20,11 +20,11 @@ export class IntervalChart extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['corechart','line']})
+        google.charts.load('current', { packages: ['corechart', 'line'] })
         IntervalChart._isInit = true
     }
 
@@ -49,56 +49,66 @@ export class IntervalChart extends Chart {
     }
 
     /**
-     * Draw a IntervalChart
+     * Renders an interval line chart from SPARQL bindings.
+     * Columns from index 2 onward are assigned the Google Charts `interval` role.
      * @memberOf IntervalChart
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
+        const currentChart = this
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+        return new Promise((resolve, reject) => {
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Line smoothing mode: "none" or "function".
+                curveType: 'none',
+                // Main series stroke width in pixels.
+                lineWidth: 2,
+                // Interval rendering style: "line", "bar", "box", "stick", "point", or "area".
+                intervals: { style: 'line' },
+                // Legend placement: "top", "bottom", "right", "none".
+                legend: { position: 'top' },
+                // Horizontal axis configuration.
+                hAxis: {},
+                // Vertical axis configuration.
+                vAxis: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! IntervalChart._isInit) {
+            if (!IntervalChart._isInit) {
                 IntervalChart.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let cols = result.head.vars
-                        let noCols = cols.length
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const cols = result?.head?.vars ?? []
 
-                        for (let y = 2; y < noCols; y++) {
-                            data.setRole(y,'interval')
-                        }
-
-                        let line = new google.visualization.LineChart(document.getElementById(currentChart.container.id))
-                        line.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
+                    for (let y = 2; y < cols.length; y++) {
+                        data.setRole(y, 'interval')
                     }
+
+                    const line = new google.visualization.LineChart(containerNode)
+                    line.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

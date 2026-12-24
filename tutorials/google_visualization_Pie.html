@@ -1,301 +1,344 @@
 <style>
-    h3, h4 {
-       margin-top: 0px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 20px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Pie">google.visualization.Pie</h2>-->
+    <p class="text-muted">
+        Pie and donut chart powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/piechart">official reference</a>).
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            Google pie chart.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/piechart">see the doc of Google</a>)
+            Each row represents a slice of the pie. Options passed via
+            <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
+            (or <code>!</code> for MediaWiki).
         </p>
-        <h4>
-            Data format
-        </h4>
-        <p>
-            Each row in the table represents a slice. <a href="https://developers.google.com/chart/interactive/docs/gallery/piechart#data-format">see details</a>
-        </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">string</td>
-                <td class="left">Slice labels</td>
+                <td><code>0</code></td>
+                <td>string</td>
+                <td>Slice labels.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Slice values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>Slice values.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left"></td>
-                <td class="left">Optional roles. <a href="https://developers.google.com/chart/interactive/docs/roles">see details</a></td>
+                <td><code>N</code></td>
+                <td>various (optional)</td>
+                <td>Optional <a href="https://developers.google.com/chart/interactive/docs/roles">role columns</a>.</td>
             </tr>
             </tbody>
         </table>
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>showRowNumber</code></td>
-                <td class="left">false</td>
-                <td class="left">True/false Print number.</td>
+                <td><code>is3D</code></td>
+                <td>boolean</td>
+                <td><code>false</code></td>
+                <td>Renders the chart in 3D when <code>true</code>.</td>
             </tr>
             <tr>
-                <td class="left"><code>is3D</code></td>
-                <td class="left">true</td>
-                <td class="left">True affiche le graphe en 3D.</td>
+                <td><code>pieHole</code></td>
+                <td>number</td>
+                <td><code>0</code></td>
+                <td>Cutout radius ratio (between <code>0</code> and <code>1</code>) for a donut chart.</td>
             </tr>
             <tr>
-                <td class="left"><code>pieHole</code></td>
-                <td class="left">0.3</td>
-                <td class="left">Nombre pour la grosseur du trou central.</td>
+                <td><code>pieStartAngle</code></td>
+                <td>number</td>
+                <td><code>0</code></td>
+                <td>Starting angle in degrees for the first slice.</td>
             </tr>
             <tr>
-                <td class="left"><code>pieStartAngle</code></td>
-                <td class="left">100</td>
-                <td class="left">Nombre pour choisir l'inclinaison du graphe.</td>
+                <td><code>sliceVisibilityThreshold</code></td>
+                <td>number</td>
+                <td>-</td>
+                <td>Minimum share before grouping small slices into <code>Other</code>.</td>
             </tr>
             <tr>
-                <td class="left"><code>sliceVisibilityThreshold</code></td>
-                <td class="left">0.3</td>
-                <td class="left">Nombre pour afficher un certain nombres de pays.</td>
+                <td><code>pieSliceText</code></td>
+                <td>string</td>
+                <td><code>"percentage"</code></td>
+                <td>Text drawn on slices: <code>percentage</code>, <code>value</code>, <code>label</code>, or <code>none</code>.</td>
             </tr>
             <tr>
-                <td class="left"><code>pieSliceText</code></td>
-                <td class="left">label</td>
-                <td class="left">Label pour afficher le nom des pays.</td>
-            </tr>
-            <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/piechart#configuration-options">See the doc</a></td>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/piechart#configuration-options">Google Charts PieChart options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Examples
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            With options width and height
-        </h4>
-        <div id="result" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+    <h4>Custom width and height</h4>
+    <div class="example-box">
+        <div id="result_pie_size"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="width=400|height=300"
+             data-sgvizler-log="0"></div>
 
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql"data-sgvizler-chart="google.visualization.Pie"
- data-sgvizler-chart-options="width:400|height:300"
-                                                              data-sgvizler-log="0"></div>
-
-
-        <h4>
-            Pie 3D
-        </h4>
-        <p>With option "is3D=true"</p>
-        <div id="result_2" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
-
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Pie"
-data-sgvizler-chart-options="is3D=true"
-                                                              data-sgvizler-log="0"></div>
-
-        <h4>
-            Donut
-        </h4>
-        <p>With option "pieHole=0.3"</p>
-        <div id="result_3" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
-
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Pie" data-sgvizler-chart-options="pieHole=0.3"
-                                                              data-sgvizler-log="0"></div>
-
-
-        <h4>
-            Rotating
-        </h4>
-        <p>With option "pieStartAngle= 100"</p>
-        <div id="result_4" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
-
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Pie" data-sgvizler-chart-options="pieStartAngle=100"
-                                                              data-sgvizler-log="0"></div>
-
-        <h4>
-            Slice Visibility Threshold
-        </h4>
-        <p>With option "sliceVisibilityThreshold= .3"</p>
-        <div id="result_5" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
-
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Pie" data-sgvizler-chart-options="sliceVisibilityThreshold= 0.2"
-                                                              data-sgvizler-log="0"></div>
-
-        <h4>
-            Slice label
-        </h4>
-        <p>With option "pieSliceText=label"</p>
-        <div id="result_6" data-sgvizler-query="
-PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX wikibase: <http://wikiba.se/ontology#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-select   ?countryLabel (COUNT(?asteroid) as ?nb)
-where {
-?asteroid wdt:P31 wd:Q3863 ;
-wdt:P61 ?discoverer .
-?discoverer wdt:P27 ?country .
-
-SERVICE wikibase:label {
-bd:serviceParam wikibase:language 'en,fr' .
-} .
-
-}
-GROUP BY  ?countryLabel
-ORDER BY DESC(?nb)
-limit 100" data-sgvizler-endpoint="https://query.wikidata.org/sparql" data-sgvizler-chart="google.visualization.Pie" data-sgvizler-chart-options="pieSliceText=label"
-                                                              data-sgvizler-log="0"></div>
-
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            sgvizler2.showTabHtmlAndScript("result_2");
-            sgvizler2.showTabHtmlAndScript("result_3");
-            sgvizler2.showTabHtmlAndScript("result_4");
-            sgvizler2.showTabHtmlAndScript("result_5");
-            sgvizler2.showTabHtmlAndScript("result_6");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_pie_size");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>3D Pie chart</h4>
+    <p>Options: <code>is3D=true</code></p>
+    <div class="example-box">
+        <div id="result_pie_3d"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="is3D=true"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_3d");
+        </script>
+    </div>
+
+    <h4>Donut chart</h4>
+    <p>Options: <code>pieHole=0.3</code></p>
+    <div class="example-box">
+        <div id="result_pie_donut"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="pieHole=0.3"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_donut");
+        </script>
+    </div>
+
+    <h4>Rotated start angle</h4>
+    <p>Options: <code>pieStartAngle=100</code></p>
+    <div class="example-box">
+        <div id="result_pie_angle"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="pieStartAngle=100"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_angle");
+        </script>
+    </div>
+
+    <h4>Slice visibility threshold</h4>
+    <p>Options: <code>sliceVisibilityThreshold=0.2</code></p>
+    <div class="example-box">
+        <div id="result_pie_threshold"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="sliceVisibilityThreshold=0.2"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_threshold");
+        </script>
+    </div>
+
+    <h4>Slice labels</h4>
+    <p>Options: <code>pieSliceText=label</code></p>
+    <div class="example-box">
+        <div id="result_pie_label"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q3863 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                GROUP BY ?countryLabel
+                ORDER BY DESC(?nb)
+                LIMIT 100"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="pieSliceText=label"
+             data-sgvizler-log="0"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_label");
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_pie_empty"
+             data-sgvizler-query="
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?countryLabel (COUNT(?asteroid) AS ?nb)
+                WHERE {
+                    ?asteroid wdt:P31 wd:Q1 ;
+                              wdt:P61 ?discoverer .
+                    ?discoverer wdt:P27 ?country .
+                }
+                GROUP BY ?countryLabel"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Pie"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-log="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_pie_empty");
         </script>
     </div>
 </div>

@@ -1,6 +1,9 @@
 name: Tests
 
-on: [push]
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
 
 jobs:
   check:
@@ -8,28 +11,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install sgvizler2
-        run: |
-          ls -al
-          npm install
-          sudo chown -R $USER:$USER .
-          mkdir -p build
-          npm run docs:all
-      - name: Start Selenium Hub
-        working-directory: ./selenium/selenium3
-        run: docker compose -f docker-compose.yaml up -d
+          cache: 'yarn'
 
-      - name: Install selenium-side-runner & drivers
+      - name: Install dependencies
+        run: yarn install --immutable || yarn install
+
+      - name: Build and generate docs
         run: |
-          sudo npm install -g selenium-side-runner
-      - name: Install sgvizler2
-        run: |
-          npm run test:testy
-      - name: Check Selenium
-        run: |
-          selenium-side-runner  --server http://localhost:4444/wd/hub -c "browserName=chrome" ./selenium/tests.side
-          selenium-side-runner  --server http://localhost:4444/wd/hub -c "browserName=firefox" ./selenium/tests.side
-          selenium-side-runner  --server http://localhost:4444/wd/hub -c "browserName=operablink" ./selenium/tests.side
+          mkdir -p build
+          yarn docs:all
+
+      - name: Run unit tests (testyts)
+        run: yarn test:testy
+
+      - name: Run WebdriverIO E2E tests
+        run: yarn test:e2e
+        env:
+          CI: 'true'
+
+      - name: Upload E2E artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wdio-artifacts
+          path: |
+            build/docs
+            tests/e2e
+          if-no-files-found: ignore

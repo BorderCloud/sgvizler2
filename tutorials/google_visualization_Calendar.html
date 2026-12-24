@@ -1,123 +1,164 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
+    }
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="Calendar">google.visualization.Calendar</h2>-->
+    <p class="text-muted">
+        Calendar heatmap powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/calendar">official reference</a>)
+        for visualizing activity across months or years.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            A calendar chart is a visualization used to show activity over the course of a long span of time, such as months or years.
-            (<a href="https://developers.google.com/chart/interactive/docs/gallery/calendar">see the doc of Google</a>)
+            Displays daily or time-based counts as a color-coded calendar grid. Options passed via
+            <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
+            (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Data format
-        </h4>
-        <p>
-            You can display one or more lines on your chart. Each row represents an X position on the chart—that is, a specific time; each line is described by a set of one to three columns.
-
-
-
-
-        </p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Data format</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Column</th>
-                <th scope="col" class="left">Type</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Column</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left">0</td>
-                <td class="left">date, datetime, or timeofday</td>
-                <td class="left">Dates</td>
+                <td><code>0</code></td>
+                <td>date, datetime, or timeofday</td>
+                <td>Event date for each cell.</td>
             </tr>
             <tr>
-                <td class="left">1</td>
-                <td class="left">Number</td>
-                <td class="left">Values</td>
+                <td><code>1</code></td>
+                <td>number</td>
+                <td>Numeric magnitude mapped to the color scale.</td>
             </tr>
             <tr>
-                <td class="left">N</td>
-                <td class="left">string</td>
-                <td class="left">Optional roles - tooltip
-                </td>
+                <td><code>2+</code></td>
+                <td>string (optional)</td>
+                <td>Optional role columns such as custom tooltips.</td>
             </tr>
             </tbody>
         </table>
 
-
-        <h4>
-            Chart options
-        </h4>
-        <p>Each option is separated by a '|'  or '!' (for Mediawiki).</p>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+        <h4>Chart options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Chart width decoded by sgvizler2.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>number / string</td>
+                <td><code>500</code></td>
+                <td>Chart height.</td>
             </tr>
             <tr>
-                <td class="left"><code>Others... </code></td>
-                <td class="left"></td>
-                <td class="left">You can use the configuration options of Google. <a href="https://developers.google.com/chart/interactive/docs/gallery/calendar#configuration-options">See the doc</a></td>
+                <td><code>calendar</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Cell size, spacing, and year label styling.</td>
+            </tr>
+            <tr>
+                <td><code>colorAxis</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Color gradient range and bounds.</td>
+            </tr>
+            <tr>
+                <td><code>noDataPattern</code></td>
+                <td>object</td>
+                <td><code>{}</code></td>
+                <td>Appearance of dates with no bound rows.</td>
+            </tr>
+            <tr>
+                <td><code>Others...</code></td>
+                <td>various</td>
+                <td>-</td>
+                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/calendar#configuration-options">Google Charts Calendar options</a>.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            Exemple
-        </h4>
-        <div id="result"
-                     data-sgvizler-query="
-PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+    <h4>Dated events in 2017 (Wikidata)</h4>
+    <div class="example-box">
+        <div id="result_calendar_2017"
+             data-sgvizler-query="
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
-select ?date (count(?event) as ?nb)
-where {
-    ?event wdt:P585 ?date .
-  FILTER(YEAR(?date) >= 2017 && YEAR(?date) < 2018)
-}
-GROUP BY ?date
-ORDER BY ?date
-"
-                     data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                     data-sgvizler-chart="google.visualization.Calendar"
-                     data-sgvizler-chart-options="height=500"
-                     data-sgvizler-log="0"
-                ></div>
+                SELECT ?date (COUNT(?event) AS ?nb)
+                WHERE {
+                    ?event wdt:P585 ?date .
+                    FILTER(YEAR(?date) >= 2017 && YEAR(?date) < 2018)
+                }
+                GROUP BY ?date
+                ORDER BY ?date"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Calendar"
+             data-sgvizler-chart-options="height=500"
+             data-sgvizler-log="0"></div>
 
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_calendar_2017");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Edge case: empty result set</h4>
+    <div class="example-box">
+        <div id="result_calendar_empty"
+             data-sgvizler-query="
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT ?date (COUNT(?event) AS ?nb)
+                WHERE {
+                    ?event wdt:P585 ?date .
+                    FILTER(YEAR(?date) > 9999)
+                }
+                GROUP BY ?date
+                ORDER BY ?date"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="google.visualization.Calendar"
+             data-sgvizler-chart-options="height=260"
+             data-sgvizler-log="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_calendar_empty");
         </script>
     </div>
 </div>

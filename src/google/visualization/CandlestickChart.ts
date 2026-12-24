@@ -8,12 +8,11 @@ import {
 
 import { Tools } from '../Tools'
 import { Data } from '../Data'
-import { API } from '../API'
 
 declare let google: any
 
 /**
- * Todo CandlestickChart
+ * Candlestick chart visualization powered by Google Charts (`corechart` package).
  * @class google.visualization.CandlestickChart
  * @tutorial google_visualization_CandlestickChart
  * @memberof google.visualization
@@ -23,11 +22,11 @@ export class CandlestickChart extends Chart {
 
     public constructor () {
         super()
-        let dep = this.addScript('https://www.gstatic.com/charts/loader.js')
+        this.addScript('https://www.gstatic.com/charts/loader.js')
     }
 
     private static init () {
-        google.charts.load('current', {'packages': ['corechart']})
+        google.charts.load('current', { packages: ['corechart'] })
         CandlestickChart._isInit = true
     }
 
@@ -52,56 +51,65 @@ export class CandlestickChart extends Chart {
     }
 
     /**
-     * Make a standard simple html CandlestickChart.
-     * Available options:
-     * - 'headings'   :  "true" / "false"  (default: "true")
+     * Renders a Google Charts CandlestickChart from SPARQL bindings.
+     * Expected columns: x-axis label/value, low, open, close, high, optional role/tooltip.
      * @memberOf CandlestickChart
      * @returns {Promise<void>}
      * @param result
      */
     public draw (result: SparqlResultInterface): Promise<void> {
-        let currentChart = this
-        return new Promise(function (resolve, reject) {
-            // console.log(noCols + " x " + noRows)
+        const currentChart = this
 
-            if (result.results.bindings.length === 0 ) {
+        return new Promise((resolve, reject) => {
+            if (!result?.results?.bindings || result.results.bindings.length === 0) {
                 return reject(Messages.get(MESSAGES.ERROR_DATA_NOROW))
             }
 
-            let height = 500
-            if (currentChart.height !== '') {
-                height = Tools.decodeFormatSize(currentChart.height)
+            const containerNode = document.getElementById(currentChart.container.id)
+            if (!containerNode) {
+                return resolve()
             }
 
-            let opt = Object.assign({
-                // Default options
+            const height = currentChart.height !== ''
+                ? Tools.decodeFormatSize(currentChart.height)
+                : 500
+
+            const opt = Object.assign({
+                // Styling for falling (hollow) and rising (filled) candlesticks.
+                candlestick: {
+                    fallingColor: { strokeWidth: 1, fill: '#ffffff', stroke: '#dc2626' },
+                    risingColor: { strokeWidth: 1, fill: '#16a34a', stroke: '#15803d' }
+                },
+                // Bar group width options (e.g., { groupWidth: "70%" }).
+                bar: {},
+                // Legend placement options (e.g., { position: "none" }).
+                legend: { position: 'none' },
+                // Horizontal axis configuration.
+                hAxis: {},
+                // Vertical axis configuration.
+                vAxis: {},
+                // Container width decoded from sgvizler2 sizing rules.
+                width: Tools.decodeFormatSize(currentChart.width),
+                // Container height decoded from sgvizler2 sizing rules (defaults to 500).
+                height
             }, currentChart.options)
 
-            // fix the size
-            opt = Object.assign(opt, {
-                width: Tools.decodeFormatSize(currentChart.width),
-                height: height
-            })
-
-            if (! CandlestickChart._isInit) {
+            if (!CandlestickChart._isInit) {
                 CandlestickChart.init()
             }
 
-            google.charts.setOnLoadCallback(
-                () => {
-                    try {
-                        let data = new Data(result)
-                        let candlestickChart = new google.visualization.CandlestickChart(document.getElementById(currentChart.container.id))
-                       candlestickChart.draw(data.getDataTable(), opt)
-                    } catch (error) {
-                        console.log(error)
-                        Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
-                        Logger.log(currentChart.container,'Chart finished with error : ' + currentChart.container.id)
-                    }
+            google.charts.setOnLoadCallback(() => {
+                try {
+                    const data = new Data(result)
+                    const candlestickChart = new google.visualization.CandlestickChart(containerNode)
+                    candlestickChart.draw(data.getDataTable(), opt)
+                    resolve()
+                } catch (error) {
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
+                    reject(error)
                 }
-            )
-            // finish
-            return resolve()
+            })
         })
     }
 }

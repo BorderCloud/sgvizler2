@@ -1,99 +1,170 @@
 <style>
-    h3, h4 {
-       margin-top: 25px !important;
+    .sgv-doc h3,
+    .sgv-doc h4 {
+        margin-top: 25px !important;
     }
-    .axis path,
-    .axis line {
-        fill: none;
-        stroke: #000;
-        shape-rendering: crispEdges;
+
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .example-box {
+        padding: 20px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        margin-bottom: 24px;
     }
 </style>
-<div class="container" >
+
+<div class="container sgv-doc">
+<!--    <h2 id="BubbleChart">d3.visualization.BubbleChart</h2>-->
+    <p class="text-muted">
+        Packed bubble chart built with D3 v7 (<code>d3.pack</code>) supporting optional group coloring,
+        secondary metrics in tooltips, automatic labels, and responsive resizing.
+    </p>
+
     <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
     <div class="outline-text-4" id="text-DefinitionList">
-
-
-        <!--div class="figure">
-            <p><img src="./image/sDefList.png" alt="sDefList.png">
-            </p>
-            <p><span class="figure-number">Figure 16:</span> Definition list</p>
-        </div-->
-
         <p>
-            In construction...
-            Each option is separated by a '|'  or '!' (for Mediawiki).
+            Expects a label column (first) and a positive numeric column for bubble area (second).
+            An optional third numeric column is shown in the hover tooltip, and an optional fourth
+            column groups bubbles by color. Options passed via <code>data-sgvizler-chart-options</code>
+            are separated by <code>|</code> (or <code>!</code> for MediaWiki).
         </p>
 
-        <h4>
-            Table options
-        </h4>
-        <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-            <colgroup>
-                <col class="left">
-
-                <col class="left">
-
-                <col class="left">
-            </colgroup>
+        <h4>Options</h4>
+        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
             <thead>
             <tr>
-                <th scope="col" class="left">Name</th>
-                <th scope="col" class="left">Default</th>
-                <th scope="col" class="left">Description</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <td class="left"><code>width</code></td>
-                <td class="left">100%</td>
-                <td class="left">Chart width</td>
+                <td><code>width</code></td>
+                <td>string</td>
+                <td><code>100%</code></td>
+                <td>Container and chart width.</td>
             </tr>
             <tr>
-                <td class="left"><code>height</code></td>
-                <td class="left"></td>
-                <td class="left">Chart height</td>
+                <td><code>height</code></td>
+                <td>string</td>
+                <td><code>520px</code></td>
+                <td>SVG height (for example, <code>460px</code> or <code>520px</code>).</td>
             </tr>
-
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td><code>&lt;col2&gt; by &lt;col1&gt;</code></td>
+                <td>Chart title rendered above the packed bubbles.</td>
+            </tr>
+            <tr>
+                <td><code>bubblePadding</code></td>
+                <td>number</td>
+                <td><code>4</code></td>
+                <td>Spacing in pixels between adjacent bubbles.</td>
+            </tr>
+            <tr>
+                <td><code>showLabels</code></td>
+                <td>boolean</td>
+                <td><code>true</code></td>
+                <td>Displays labels inside bubbles that meet <code>minLabelRadius</code>.</td>
+            </tr>
+            <tr>
+                <td><code>minLabelRadius</code></td>
+                <td>number</td>
+                <td><code>24</code></td>
+                <td>Minimum bubble radius in pixels required to draw a text label.</td>
+            </tr>
+            <tr>
+                <td><code>colorScheme</code></td>
+                <td>string</td>
+                <td><code>schemeTableau10</code></td>
+                <td>D3 categorical palette name when a 4th grouping column is present.</td>
+            </tr>
+            <tr>
+                <td><code>defaultColor</code></td>
+                <td>string</td>
+                <td><code>#2563eb</code></td>
+                <td>Fallback fill color when no grouping column is provided.</td>
+            </tr>
             </tbody>
         </table>
+    </div>
 
-    <h3>
-        Example
-    </h3>
+    <h3 id="Examples">Examples</h3>
 
-        <h4>
-            BubbleChart :
-        </h4>
-        <div id="result" data-sgvizler-query="
-                    PREFIX bd: &lt;http://www.bigdata.com/rdf#&gt;
-                    PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-                    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
-                    PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
-                    select  DISTINCT ?paysLabel ?pib ?population ?continentLabel
-                    WHERE {
-                              ?pays wdt:P31 wd:Q6256.
-                              ?pays wdt:P2132 ?pib .
-                              ?pays wdt:P1082 ?population .
-                              ?pays wdt:P30 ?continent .
+    <h4>Countries by GDP, population, and continent (Wikidata)</h4>
+    <p>
+        Options: <code>title=Countries by GDP (Colored by Continent) | bubblePadding=5 | height=540px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_bubble_countries"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?paysLabel ?pib ?population ?continentLabel
+                WHERE {
+                    ?pays wdt:P31 wd:Q6256 ;
+                          wdt:P2132 ?pib ;
+                          wdt:P1082 ?population ;
+                          wdt:P30 ?continent .
                     SERVICE wikibase:label {
-                         bd:serviceParam wikibase:language 'en' .
+                        bd:serviceParam wikibase:language 'en' .
                     }
+                }
+                LIMIT 20"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.BubbleChart"
+             data-sgvizler-chart-options="title=Countries by GDP (Colored by Continent) | bubblePadding=5 | height=540px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
 
-                          }
-                    LIMIT 15"
-                data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                data-sgvizler-chart="d3.visualization.BubbleChart"
-                data-sgvizler-log="0"></div>
-
-        <!--SCRIPT-->
         <script>
-            sgvizler2.showTabHtmlAndScript("result");
-            $(function() {
+            sgvizler2.showTabHtmlAndScript("result_bubble_countries");
+            $(function () {
                 sgvizler2.containerDrawAll();
             });
+        </script>
+    </div>
+
+    <h4>Compact view without inner labels</h4>
+    <p>
+        Options: <code>title=Compact Bubble View | showLabels=false | colorScheme=schemeSet2 | height=380px</code>
+    </p>
+    <div class="example-box">
+        <div id="result_bubble_compact"
+             data-sgvizler-query="
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?paysLabel ?population ?continentLabel
+                WHERE {
+                    ?pays wdt:P31 wd:Q6256 ;
+                          wdt:P1082 ?population ;
+                          wdt:P30 ?continent .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en' .
+                    }
+                }
+                LIMIT 25"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-chart="d3.visualization.BubbleChart"
+             data-sgvizler-chart-options="title=Compact Bubble View | showLabels=false | colorScheme=schemeSet2 | height=380px"
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="1"></div>
+
+        <script>
+            sgvizler2.showTabHtmlAndScript("result_bubble_compact");
         </script>
     </div>
 </div>
