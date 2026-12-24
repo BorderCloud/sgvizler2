@@ -29,13 +29,30 @@ jobs:
       - name: Run unit tests (testyts)
         run: yarn test:testy
 
-      - name: Run Server Web
-        run: yarn dev:httpd
+      - name: Start dev httpd in background
+        run: |
+          nohup yarn dev:httpd > /tmp/httpd.log 2>&1 </dev/null &
+          echo "HTTPD_PID=$!" >> "$GITHUB_ENV"
+
+      - name: Wait for httpd
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/ > /dev/null; then
+              exit 0
+            fi
+            sleep 0.5
+          done
+          cat /tmp/httpd.log
+          exit 1
 
       - name: Run WebdriverIO E2E tests
-        run: yarn test:e2e
         env:
           CI: 'true'
+        run: yarn test:e2e
+
+      - name: Stop dev httpd
+        if: always()
+        run: kill "${HTTPD_PID:-0}" 2>/dev/null || true
 
       - name: Upload E2E artifacts on failure
         if: failure()
