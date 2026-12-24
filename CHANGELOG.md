@@ -1,3 +1,14 @@
+# Changelog
+
+#### 1.8.0 (2026-12-24)
+* **visualizations:**  modernize charts and docs (4f6a4c9e)
+
+  *  Upgrade the libs and clean the build of the internal libs
+  *  Replace Mapbox tiles in leaflet.visualization.Map with keyless OpenStreetMap tiles
+  *  Replace Bootstrap 4 with Bootstrap 5
+  *  Replace in the tests Selenium with WDIO
+  *  Refactoring all charts and their docs (with Gemini)
+
 #### 1.7.6 (2025-08-26)
 Enable control ordering in DataTables
 
@@ -24,8 +35,6 @@ Update all libs in package.json (not in /lib)
 ##### Other Changes
 
 * BorderCloud/sgvizler2 (a7983f03)
-
-# Changelog
 
 #### 1.7.3 (2022-12-11)
 Update all libs in package.json (not in /lib)
