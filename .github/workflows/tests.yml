@@ -26,8 +26,8 @@ jobs:
           mkdir -p build
           yarn docs:all
 
-      - name: Run unit tests (testyts)
-        run: yarn test:testy
+      - name: Run unit tests
+        run: yarn test:unit
 
       - name: Start dev httpd in background
         run: |
