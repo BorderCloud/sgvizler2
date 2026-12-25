@@ -226,7 +226,7 @@ export class BubbleChart extends Chart {
                     }
 
                     nodes
-                        .on('mouseenter', function (event: MouseEvent, d: any) {
+                        .on('mouseenter',  (event: MouseEvent, d: any): void => {
                             d3.select(this).select('circle')
                                 .attr('fill-opacity', 1)
                                 .attr('stroke', '#0f172a')
@@ -250,7 +250,7 @@ export class BubbleChart extends Chart {
                                 .style('top', `${Math.max(my - 42, 8)}px`)
                                 .html(lines.join('<br/>'))
                         })
-                        .on('mouseleave', function () {
+                        .on('mouseleave',  () => {
                             d3.select(this).select('circle')
                                 .attr('fill-opacity', 0.85)
                                 .attr('stroke', '#ffffff')

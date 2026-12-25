@@ -231,7 +231,7 @@ export class ColumnChart extends Chart {
                     }
 
                     columns
-                        .on('mouseenter', function (event: MouseEvent, d: ColumnDatum) {
+                        .on('mouseenter',  (event: MouseEvent, d: ColumnDatum) => {
                             d3.select(this).attr('fill', opt.hoverColor)
                             const [mx, my] = d3.pointer(event, containerNode)
                             const lines = [
@@ -248,7 +248,7 @@ export class ColumnChart extends Chart {
                                 .style('top', `${Math.max(my - 42, 8)}px`)
                                 .html(lines.join('<br/>'))
                         })
-                        .on('mouseleave', function (_event: MouseEvent, d: ColumnDatum) {
+                        .on('mouseleave',  (_event: MouseEvent, d: ColumnDatum) => {
                             d3.select(this).attr('fill', getFill(d))
                             tooltip.style('opacity', '0')
                         })

@@ -207,7 +207,7 @@ export class Pie extends Chart {
                         .style('cursor', 'pointer')
 
                     slices
-                        .on('mouseenter', function (event: MouseEvent, d: any) {
+                        .on('mouseenter', function (this: SVGPathElement, event: MouseEvent, d: any) {
                             d3.select(this)
                                 .transition()
                                 .duration(120)
@@ -224,7 +224,7 @@ export class Pie extends Chart {
                                     `${valueCol}: ${d.data.value.toLocaleString('en-US')} (${pct}%)`
                                 )
                         })
-                        .on('mouseleave', function () {
+                        .on('mouseleave', function (this: SVGPathElement) {
                             d3.select(this)
                                 .transition()
                                 .duration(120)

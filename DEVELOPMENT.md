@@ -39,13 +39,6 @@ To check namespace :
  yarn docs:all
  ```
 
-## Development zen
-
-Commands :
-```
-yarn docs:open
-```
-
 ## Docs
 
 * build only the docs
@@ -136,38 +129,3 @@ npm unpublish sgvizler@0.0.XXX
 
 npm deprecate my-thing@"< 0.2.3" "critical bug fixed in v0.2.3"
 
-
-## Prompt (draft)
-
-```
-Create a new visualization from scratch for **sgvizler2** following the modernized TypeScript, ESM, Rollup, and documentation standards used across the repository.
-
-### Target Chart Details
-- **Namespace & Class Name**: `<namespace>.visualization.<ChartName>` (e.g., `sgvizler.visualization.<Name>`, `google.visualization.<Name>`, or `leaflet.visualization.<Name>`)
-- **Library / Renderer**: `<e.g., D3 v7 | Leaflet + MarkerCluster | Google Charts loader | native HTML>`
-- **Purpose**: `<one-sentence summary of what the chart visualizes>`
-
-### Requirements
-1. **TypeScript Class (`<ChartName>.ts`)**:
-   - Extend `Chart` and export `<ChartName>` cleanly (avoid name collisions with global/built-in types such as `Map`; use a typed dictionary like `Record<number, any>` instead of shadowing).
-   - Implement `icon`, `label`, `subtext`, `classFullName`, `tutorialFilename`, and `constructor()` (registering required CSS/JS dependencies via `addCss` / `addScript` without proprietary API keys or paid tile services).
-   - Implement `draw(result: SparqlResultInterface): Promise<void>` with:
-     - Safe optional chaining and guards for missing containers, columns, or bindings.
-     - No mutation of the input `SparqlResultInterface` object.
-     - `fetch`-based async requests (no `XMLHttpRequest`) with proper `Error` rejection on non-OK HTTP responses.
-     - Clean lifecycle management (destroy/remove previous chart or map instances on redraw; disconnect any `ResizeObserver` and call resize/invalidate handlers on container resize).
-     - Explicit `resolve()` / `reject()` handling inside async callbacks (including Google Charts `setOnLoadCallback`).
-     - HTML escaping for any user- or SPARQL-supplied strings rendered into popups or tables.
-     - Default options merged with `currentChart.options`, with concise English comments on every option.
-2. **HTML Tutorial / Documentation (`<namespace>_visualization_<ChartName>.html`)**:
-   - Write all prose, tables, and comments in clear, idiomatic English.
-   - Document the expected SPARQL column format (types, optional columns, `UNDEF` handling) and chart options (`|` separator, MediaWiki `!` note).
-   - Include:
-     - A primary working example (using a real SPARQL endpoint or self-contained `VALUES` block).
-     - An options/customization example.
-     - Edge-case tests (empty result set, missing optional values, and—if applicable—popups or geometry shapes).
-   - Use unique container IDs, clean sizing styles, and a single `sgvizler2.containerDrawAll()` call.
-3. **Integration Notes**:
-   - List any exports, registrations, `sync:lib` / `check:lib` entries, or TypeDoc/JSDoc tags needed so the chart builds under `tsc`, `rollup`, and `typedoc`.
-   - Do not omit existing helper methods or edge-case behaviors when refactoring.
-```

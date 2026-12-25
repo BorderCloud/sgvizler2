@@ -227,7 +227,7 @@ export class ScatterChart extends Chart {
                         .style('cursor', 'pointer')
 
                     dots
-                        .on('mouseenter', function (event: MouseEvent, d: ScatterDatum) {
+                        .on('mouseenter', function (this: SVGCircleElement, event: MouseEvent, d: ScatterDatum) {
                             d3.select(this)
                                 .attr('r', radius + 2.5)
                                 .attr('fill-opacity', 1)
@@ -249,7 +249,7 @@ export class ScatterChart extends Chart {
                                 .style('top', `${Math.max(my - 48, 8)}px`)
                                 .html(lines.join('<br/>'))
                         })
-                        .on('mouseleave', function () {
+                        .on('mouseleave', function (this: SVGCircleElement) {
                             d3.select(this)
                                 .attr('r', radius)
                                 .attr('fill-opacity', 0.82)

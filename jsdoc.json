@@ -2,7 +2,7 @@
   "sourceType": "module",
   "tags": {
     "allowUnknownTags": true,
-    "dictionaries": ["jsdoc","closure"]
+    "dictionaries": ["jsdoc", "closure"]
   },
   "opts": {
     "template": "./jsdoc_template/template",
@@ -12,11 +12,10 @@
     "tutorials": "./tutorials"
   },
   "plugins": [
-    "plugins/markdown",
-    "node_modules/jsdoc-memberof-namespace"
+    "plugins/markdown"
   ],
   "templates": {
-    "theme":"readable",
+    "theme": "readable",
     "cleverLinks": false,
     "monospaceLinks": false,
     "default": {
@@ -24,17 +23,13 @@
       "includeDate": false,
       "useLongnameInNav": true
     },
-    "path": "ink-docstrap",
-    "navType": "vertical",
     "linenums": true,
     "dateFormat": "MMMM Do YYYY, h:mm:ss a",
-    "systemName":
-    "<div style='position: relative;top: -20px;font:bold;color: black;font-size: 31pt;font-weight: bolder;'><img style='vertical-align: sub;' src='img/mr.sgvizler.png' width='55px'/>Sgvizler 2</div>",
-    "systemTitle":  "Sgvizler 2"
+    "systemName": "<div style='position: relative;top: -20px;font:bold;color: black;font-size: 31pt;font-weight: bolder;'><img style='vertical-align: sub;' src='img/mr.sgvizler.png' width='55px'/>Sgvizler 2</div>",
+    "systemTitle": "Sgvizler 2"
   },
   "source": {
-    "include": "build/module",
-    "exclude":  "build/module/__test__",
+    "include": ["dist/sgvizler2.js"],
     "includePattern": ".+\\.js(doc|x)?$",
     "excludePattern": "(^|\\/|\\\\)_"
   }

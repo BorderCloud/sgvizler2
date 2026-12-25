@@ -151,13 +151,14 @@ export class Line extends Chart {
                 const seriesNames = Array.from(new Set(points.map(p => p.series)))
                 const isMultiSeries = Boolean(seriesCol) && seriesNames.length > 1
 
-                const grouped = Array.from(d3.group(points, (d: LinePoint) => d.series))
-                    .map(([name, vals]: [string, LinePoint[]]) => {
-                        const sorted = [...vals].sort((a, b) => useTimeScale
-                            ? (a.xValue as Date).getTime() - (b.xValue as Date).getTime()
-                            : Number(a.xValue) - Number(b.xValue))
-                        return { name, values: sorted }
-                    })
+                const grouped: Array<{ name: string; values: LinePoint[] }> = []
+                for (const entry of Array.from(d3.group(points, (d: LinePoint) => d.series))) {
+                    const [name, vals] = entry as [string, LinePoint[]]
+                    const sorted = [...vals].sort((a, b) => useTimeScale
+                        ? (a.xValue as Date).getTime() - (b.xValue as Date).getTime()
+                        : Number(a.xValue) - Number(b.xValue))
+                    grouped.push({ name, values: sorted })
+                }
 
                 container.style('position', 'relative')
                 container.style('width', opt.width)
@@ -313,7 +314,7 @@ export class Line extends Chart {
                             .attr('fill', '#ffffff')
                             .attr('stroke', (d: LinePoint) => getSeriesColor(d.series))
                             .attr('stroke-width', 2)
-                            .on('mouseenter', function (event: MouseEvent, d: LinePoint) {
+                            .on('mouseenter',  (event: MouseEvent, d: LinePoint) => {
                                 d3.select(this).attr('r', 5.5)
                                 const [mx, my] = d3.pointer(event, containerNode)
                                 const lines = [
@@ -329,7 +330,7 @@ export class Line extends Chart {
                                     .style('top', `${Math.max(my - 42, 8)}px`)
                                     .html(lines.join('<br/>'))
                             })
-                            .on('mouseleave', function () {
+                            .on('mouseleave',  () => {
                                 d3.select(this).attr('r', 3.5)
                                 tooltip.style('opacity', '0')
                             })

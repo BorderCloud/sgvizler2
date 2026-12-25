@@ -44,11 +44,11 @@ export abstract class Chart {
      */
     public options: any = {}
 
-    protected _resultSparql: SparqlResultInterface
+    protected _resultSparql!: SparqlResultInterface
     private _tabDependences: Array<Dependency> = []
     private _isDone: boolean
     private _patternOptions: CHART_PATTERN_OPTIONS = CHART_PATTERN_OPTIONS.EMPTY
-    private _container: Container
+    private _container!: Container
     private _width: string = ''
     private _height: string = ''
     private _optionsRaw: string = ''

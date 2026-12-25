@@ -72,14 +72,14 @@ export class Container {
     private static readonly LOG_LEVEL_ATTRIBUTE_NAME: string = Container.PREFIX + 'log'
 
     private _lang: string = 'en'
-    private _chart: Chart
+    private _chart!: Chart
     private _chartOptions: string = ''
     private _chartName: string = ''
     private _loglevel: number = 0
     private _id: string = ''
-    private _request: Request
+    private _request!: Request
     private _state: CONTAINER_STATE
-    private _loadingIcon:LoadingIcon
+    private _loadingIcon!:LoadingIcon
 
     /**
      * Collects values designated for sgvizler in the given.
@@ -459,7 +459,7 @@ export class Container {
             // console.log(queryResult)
         } catch (error) {
             console.log(error)
-            Logger.displayFeedback(this, MESSAGES.ERROR_REQUEST, [error])
+            Logger.displayFeedback(this, MESSAGES.ERROR_REQUEST, [String(error)])
             this._state = CONTAINER_STATE.FAILED
         }
 
@@ -478,7 +478,7 @@ export class Container {
             this._chart.loadDependenciesAndDraw(sparqlResultI)
         } catch (error) {
             console.log(error)
-            Logger.displayFeedback(this, MESSAGES.ERROR_CHART, [error])
+            Logger.displayFeedback(this, MESSAGES.ERROR_CHART, [String(error)])
             this._state = CONTAINER_STATE.FAILED
         }
     }
@@ -488,7 +488,7 @@ export class Container {
             await this._chart.loadDependencies()
         } catch (error) {
             console.log(error)
-            Logger.displayFeedback(this, MESSAGES.ERROR_DEPENDENCIES, [error])
+            Logger.displayFeedback(this, MESSAGES.ERROR_DEPENDENCIES, [String(error)])
             this._state = CONTAINER_STATE.FAILED
         }
     }

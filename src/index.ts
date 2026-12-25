@@ -244,30 +244,32 @@ export function create (
 /**
  * Todo
  */
-interface JQuery {
+declare global {
+    interface JQuery<TElement> {
 
-    /**
-     * Todo selectchart
-     * @param param
-     * @param option
-     * @returns {JQuery}
-     */
-    selectchart (param?: any,option?: any): JQuery
+        /**
+         * Todo selectchart
+         * @param param
+         * @param option
+         * @returns {JQuery}
+         */
+        selectchart (param?: any,option?: any): JQuery<TElement>
 
-    /**
-     * todo containerchart
-     * @param param
-     * @param option
-     * @returns {JQuery}
-     */
-    containerchart (param?: any,option?: any): JQuery
+        /**
+         * todo containerchart
+         * @param param
+         * @param option
+         * @returns {JQuery}
+         */
+        containerchart (param?: any,option?: any): JQuery<TElement>
 
+    }
 }
 
 // noinspection JSPotentiallyInvalidConstructorUsage
 jQuery.fn.extend(
     {
-        selectchart : function (param?: any,option?: any): JQuery {
+        selectchart : function (this: JQuery, param?: any,option?: any): JQuery {
             let $this = this
             let action = 'render'
             if (param) {
@@ -288,7 +290,7 @@ jQuery.fn.extend(
                 }
             })
         },
-        containerchart : function (param?: any,option?: any): JQuery {
+        containerchart : function (this: JQuery, param?: any,option?: any): JQuery {
             let $this = this
             let action = 'render'
             if (param) {

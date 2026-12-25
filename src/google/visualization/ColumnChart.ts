@@ -94,7 +94,7 @@ export class ColumnChart extends Chart {
                     columnChart.draw(data.getDataTable(), opt)
                     resolve()
                 } catch (error) {
-                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [error])
+                    Logger.displayFeedback(currentChart.container, MESSAGES.ERROR_CHART, [String(error)])
                     Logger.log(currentChart.container, 'Chart finished with error : ' + currentChart.container.id)
                     reject(error)
                 }

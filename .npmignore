@@ -1,5 +1,6 @@
-# ignore all
-*
-
-# include only browser version
-!build/browser/*
+src/
+tests/
+old/
+**/old
+libold/
+tsconfig.json

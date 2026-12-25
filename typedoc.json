@@ -1,0 +1,10 @@
+{
+  "entryPoints": ["./src"],
+  "entryPointStrategy": "expand",
+  "exclude": ["**/*.spec.ts", "**/*.d.ts"],
+  "logLevel": "Error",
+  "validation": {
+    "notExported": false,
+    "invalidLink": false
+  }
+}

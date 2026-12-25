@@ -27,6 +27,28 @@ const TUTORIAL_PAGES = [
     { name: 'lib_Trendline', path: '/tutorial-google_visualization_Trendline.html', waitMs: 5000, itonly: false },
 ];
 
+const isIcon404 = (url = '', status = 404) =>
+    status === 404 && /favicon|apple-touch-icon|\.ico(\?|$)/i.test(url);
+
+async function attachErrorMonitor() {
+    const errors = [];
+    const onLog = (e) => {
+        if (e.level === 'error' && !isIcon404(e.text)) errors.push(e.text ?? 'error');
+    };
+    const onNet = (p) => {
+        const { status = 0, url = '' } = p.response ?? {};
+        if (status >= 400 && !isIcon404(url, status)) errors.push(`HTTP ${status} ${url}`);
+    };
+    browser.on('log.entryAdded', onLog);
+    browser.cdp?.('Network', 'enable').catch(() => {});
+    browser.on('Network.responseReceived', onNet);
+    return () => {
+        browser.off('log.entryAdded', onLog);
+        browser.off('Network.responseReceived', onNet);
+        expect(errors).toEqual([]);
+    };
+}
+
 async function assertNoChartError() {
     const hasError = await browser.execute(() => {
         const html = document.documentElement.innerHTML;
@@ -36,12 +58,11 @@ async function assertNoChartError() {
 }
 
 describe('sgvizler2 Tests', () => {
-
-
     for (const page of TUTORIAL_PAGES) {
         const testFn = page.itonly ? it.only : it;
 
         testFn(page.name, async () => {
+            const checkErrors = await attachErrorMonitor();
             await browser.url(page.path);
 
             if (page.checks === 'datatable') {
@@ -57,6 +78,7 @@ describe('sgvizler2 Tests', () => {
             }
 
             await assertNoChartError();
+            checkErrors();
         });
     }
 });

@@ -46,7 +46,7 @@ export class Request {
     private _endpoint: string = ''
     private _endpointOutputFormat: SPARQL_RESULT = SPARQL_RESULT.json
     private _method = 'GET'
-    private _container: Container
+    private _container!: Container
     private _queryParameter: string = 'query'
     // private _endpointResultsUrlPart: string
     // // private _chartPathFunction: string
