@@ -16,4 +16,4 @@ coverage
 node_modules_old/
 package
 
-dist/
+/dist/
