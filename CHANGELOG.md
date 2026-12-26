@@ -1,6 +1,6 @@
 # Changelog
 
-#### 1.8.0 (2026-12-24)
+#### 1.8.0 (2026-12-26)
 * **visualizations:**  modernize charts and docs (4f6a4c9e)
 
   *  Upgrade the libs and clean the build of the internal libs
@@ -8,6 +8,8 @@
   *  Replace Bootstrap 4 with Bootstrap 5
   *  Replace in the tests Selenium with WDIO
   *  Refactoring all charts and their docs (with Gemini)
+  *  Migrate bundling to esbuild and modernize test suite
+  *  Refresh the tutorial
 
 #### 1.7.6 (2025-08-26)
 Enable control ordering in DataTables

@@ -32,7 +32,8 @@
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:e2e": "wdio run tests/e2e/wdio.conf.mjs",
-    "test:e2e:headed": "wdio run tests/e2e/wdio.conf.mjs --spec ./tests/e2e/specs/tutorials.spec.mjs"
+    "test:e2e:headed": "wdio run tests/e2e/wdio.conf.mjs --spec ./tests/e2e/specs/tutorials.spec.mjs",
+    "changelog": "changelogen --output CHANGELOG.md"
   },
   "scripts-info": {},
   "engines": {},
@@ -45,6 +46,7 @@
     "@wdio/mocha-framework": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
     "c3": "^0.7.20",
+    "changelogen": "^0.6.2",
     "d3": "^7.9.2",
     "datatables.net": "^3.1.8",
     "datatables.net-bs5": "^3.1.8",
