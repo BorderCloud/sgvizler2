@@ -1,53 +1,77 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
-    .sgv-doc .example-box {
-        padding: 16px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .option-table code {
+        white-space: nowrap;
+    }
+
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Map">leaflet.visualization.Map</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Map">leaflet.visualization.Map</h2> -->
+    <p class="text-body-secondary">
         Interactive map powered by Leaflet and MarkerCluster, supporting coordinate pairs,
         GeoSPARQL <code>wktLiteral</code> geometries, and GeoJSON / Wikimedia Commons data URIs.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <h4>Data formats</h4>
 
         <div>
             <h5>Geolocation with latitude and longitude</h5>
-            <table class="table table-bordered" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-                <thead>
-                <tr>
-                    <th class="text-center">0<br/>Number<br/>Latitude</th>
-                    <th class="text-center">1<br/>Number<br/>Longitude</th>
-                    <th class="text-center">2<br/>string (Optional)<br/>Title</th>
-                    <th class="text-center">3<br/>string (Optional)<br/>Description</th>
-                    <th class="text-center">4<br/>url (Optional)<br/>Link</th>
-                    <th class="text-center">5<br/>url (Optional)<br/>Image</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>49.1461</td>
-                    <td>0.23</td>
-                    <td>Jardin archeologique de l'hopital de Lisieux</td>
-                    <td>Garden in Lisieux (Calvados)</td>
-                    <td>https://example.org</td>
-                    <td>https://example.org/image.jpg?width=200</td>
-                </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle option-table">
+                    <thead>
+                    <tr>
+                        <th class="text-center">0<br/>Number<br/>Latitude</th>
+                        <th class="text-center">1<br/>Number<br/>Longitude</th>
+                        <th class="text-center">2<br/>string (Optional)<br/>Title</th>
+                        <th class="text-center">3<br/>string (Optional)<br/>Description</th>
+                        <th class="text-center">4<br/>url (Optional)<br/>Link</th>
+                        <th class="text-center">5<br/>url (Optional)<br/>Image</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>49.1461</td>
+                        <td>0.23</td>
+                        <td>Jardin archeologique de l'hopital de Lisieux</td>
+                        <td>Garden in Lisieux (Calvados)</td>
+                        <td>https://example.org</td>
+                        <td>https://example.org/image.jpg?width=200</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="mt-3">
@@ -68,334 +92,403 @@
 
         <h4>Chart options</h4>
         <p>Options passed via <code>data-sgvizler-chart-options</code> are separated by <code>|</code> (or <code>!</code> for MediaWiki).</p>
-        <table class="table table-bordered" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col" style="width: 240px;">Name</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>100%</td>
-                <td>Map width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>500px</td>
-                <td>Map height.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerTemplate</code></td>
-                <td>Mapbox tiles</td>
-                <td>Tile URL template (can be replaced with OSM, Mars, or Moon basemaps).</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerAttribution</code></td>
-                <td>Mapbox &amp; OSM</td>
-                <td>Attribution label displayed on the map.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerAttributionLink</code></td>
-                <td>-</td>
-                <td>Optional link wrapping the attribution text.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerId</code></td>
-                <td><code>mapbox/streets-v11</code></td>
-                <td>Tile style identifier.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerAccessToken</code></td>
-                <td><code>osmAccessToken</code></td>
-                <td>Per-chart access token override.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerTileSize</code></td>
-                <td><code>512</code></td>
-                <td>Tile size in pixels.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerZoomOffset</code></td>
-                <td><code>-1</code></td>
-                <td>Zoom offset passed to Leaflet tile layers.</td>
-            </tr>
-            <tr>
-                <td><code>tileLayerTms</code></td>
-                <td><code>false</code></td>
-                <td>Flips Y-axis numbering for TMS services.</td>
-            </tr>
-            </tbody>
-        </table>
-
-        <h3>Examples</h3>
-
-        <div class="example-box">
-            <h4>Example 1: Birthplaces (latitude, longitude, label)</h4>
-            <div id="result_map_1"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
-                    PREFIX p: <http://www.wikidata.org/prop/>
-                    PREFIX bd: <http://www.bigdata.com/rdf#>
-                    PREFIX wikibase: <http://wikiba.se/ontology#>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?lat ?long ?presidentLabel
-                    WHERE {
-                        ?president wdt:P39 wd:Q191954 ;
-                                   wdt:P19 ?villeNaissance ;
-                                   p:P39 ?s .
-                        ?villeNaissance p:P625 ?coord .
-                        ?coord psv:P625 ?coordValue .
-                        ?coordValue a wikibase:GlobecoordinateValue ;
-                                    wikibase:geoLatitude ?lat ;
-                                    wikibase:geoLongitude ?long .
-                        SERVICE wikibase:label {
-                            bd:serviceParam wikibase:language 'fr' .
-                        }
-                    }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-chart-options=""
-                 data-sgvizler-endpoint_output_format="json"
-                 data-sgvizler-loglevel="2"></div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col" style="width: 240px;">Name</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>100%</td>
+                    <td>Map width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>500px</td>
+                    <td>Map height.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerTemplate</code></td>
+                    <td>Mapbox tiles</td>
+                    <td>Tile URL template (can be replaced with OSM, Mars, or Moon basemaps).</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerAttribution</code></td>
+                    <td>Mapbox &amp; OSM</td>
+                    <td>Attribution label displayed on the map.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerAttributionLink</code></td>
+                    <td>-</td>
+                    <td>Optional link wrapping the attribution text.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerId</code></td>
+                    <td><code>mapbox/streets-v11</code></td>
+                    <td>Tile style identifier.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerAccessToken</code></td>
+                    <td><code>osmAccessToken</code></td>
+                    <td>Per-chart access token override.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerTileSize</code></td>
+                    <td><code>512</code></td>
+                    <td>Tile size in pixels.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerZoomOffset</code></td>
+                    <td><code>-1</code></td>
+                    <td>Zoom offset passed to Leaflet tile layers.</td>
+                </tr>
+                <tr>
+                    <td><code>tileLayerTms</code></td>
+                    <td><code>false</code></td>
+                    <td>Flips Y-axis numbering for TMS services.</td>
+                </tr>
+                </tbody>
+            </table>
         </div>
 
-        <div class="example-box">
-            <h4>Example 2: 6 columns with popup details and image</h4>
-            <div id="result_map_2"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
-                    PREFIX p: <http://www.wikidata.org/prop/>
-                    PREFIX bd: <http://www.bigdata.com/rdf#>
-                    PREFIX wikibase: <http://wikiba.se/ontology#>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?lat ?long ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
-                    WHERE {
-                        ?site wdt:P31/wdt:P279* wd:Q839954 ;
-                              wdt:P17 wd:Q142 ;
-                              wdt:P18 ?image ;
-                              p:P625 ?coord .
-                        ?coord psv:P625 ?coordValue .
-                        ?coordValue a wikibase:GlobecoordinateValue ;
-                                    wikibase:geoLatitude ?lat ;
-                                    wikibase:geoLongitude ?long .
-                        SERVICE wikibase:label {
-                            bd:serviceParam wikibase:language 'en,fr' .
-                        }
-                    }
-                    LIMIT 100"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-chart-options=""
-                 data-sgvizler-loglevel="2"></div>
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_map_1">Example 1: Birthplaces (latitude, longitude, label)</a></td>
+                    <td><code>500px</code></td>
+                    <td>(empty)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_2">Example 2: 6 columns with popup details and image</a></td>
+                    <td><code>500px</code></td>
+                    <td>(empty)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_3">Example 3: Geolocation with <code>wktLiteral</code></a></td>
+                    <td><code>500px</code></td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_mars">Example 4: Mars basemap</a></td>
+                    <td><code>500px</code></td>
+                    <td><code>tileLayerTemplate=...</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_moon">Example 5: Moon basemap</a></td>
+                    <td><code>500px</code></td>
+                    <td><code>tileLayerTemplate=...</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_geojson">Example 6: GeoJSON URI</a></td>
+                    <td><code>500px</code></td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_wd_geojson">Example 7: Wikidata GeoJSON (<code>P3896</code>)</a></td>
+                    <td><code>500px</code></td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_wkt_shapes">Test: WKT geometry shapes</a></td>
+                    <td><code>500px</code></td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_popups">Test: Leaflet popups</a></td>
+                    <td><code>500px</code></td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_empty">Test: Empty result set</a></td>
+                    <td><code>300px</code></td>
+                    <td>(none)</td>
+                </tr>
+                </tbody>
+            </table>
         </div>
-
-        <div class="example-box">
-            <h4>Example 3: Geolocation with <code>wktLiteral</code></h4>
-            <div id="result_map_3"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    PREFIX bd: <http://www.bigdata.com/rdf#>
-                    PREFIX wikibase: <http://wikiba.se/ontology#>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
-                    WHERE {
-                        ?site wdt:P31/wdt:P279* wd:Q839954 ;
-                              wdt:P17 wd:Q142 ;
-                              wdt:P18 ?image ;
-                              wdt:P625 ?coord .
-                        SERVICE wikibase:label {
-                            bd:serviceParam wikibase:language 'en,fr' .
-                        }
-                    }
-                    LIMIT 100"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-chart-options=""
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-        <div class="example-box">
-            <h4>Example 4: Mars basemap</h4>
-            <div id="result_map_mars"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    PREFIX bd: <http://www.bigdata.com/rdf#>
-                    PREFIX wikibase: <http://wikiba.se/ontology#>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
-                    WHERE {
-                        ?site wdt:P376 wd:Q111 ;
-                              wdt:P18 ?image ;
-                              wdt:P625 ?coord .
-                        SERVICE wikibase:label {
-                            bd:serviceParam wikibase:language 'en,fr' .
-                        }
-                    }
-                    LIMIT 100"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-chart-options="tileLayerTemplate=https://s3-eu-west-1.amazonaws.com/whereonmars.cartodb.net/viking_mdim21_global/{z}/{x}/{y}.png|tileLayerTms=true|tileLayerAttribution=OpenPlanetary|tileLayerAttributionLink=https://www.openplanetary.org/about"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-        <div class="example-box">
-            <h4>Example 5: Moon basemap</h4>
-            <div id="result_map_moon"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    PREFIX bd: <http://www.bigdata.com/rdf#>
-                    PREFIX wikibase: <http://wikiba.se/ontology#>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
-                    WHERE {
-                        ?site wdt:P376 wd:Q405 ;
-                              wdt:P18 ?image ;
-                              wdt:P625 ?coord .
-                        SERVICE wikibase:label {
-                            bd:serviceParam wikibase:language 'en,fr' .
-                        }
-                    }
-                    LIMIT 100"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-chart-options="tileLayerTemplate=https://s3.amazonaws.com/opmbuilder/301_moon/tiles/w/hillshaded-albedo/{z}/{x}/{y}.png|tileLayerTms=true|tileLayerAttribution=OpenPlanetary|tileLayerAttributionLink=https://www.openplanetary.org/about"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-        <div class="example-box">
-            <h4>Example 6: GeoJSON URI</h4>
-            <div id="result_map_geojson"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="SELECT ?geo WHERE { VALUES ?geo { <https://gist.githubusercontent.com/wavded/1200773/raw/e122cf709898c09758aecfef349964a8d73a83f3/sample.json> } }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-        <div class="example-box">
-            <h4>Example 7: Wikidata GeoJSON (<code>P3896</code>)</h4>
-            <div id="result_map_wd_geojson"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> SELECT ?geo WHERE { wd:Q90 wdt:P3896 ?geo }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-        <div class="example-box">
-            <h4>Test: WKT geometry shapes</h4>
-            <div id="result_map_wkt_shapes"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site ?newimage
-                    WHERE {
-                        VALUES (?coord ?siteLabel ?siteDescription ?site ?newimage) {
-                            ('Point(0 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test' <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200>)
-                            ('Polygon((-1 -1, 0 0, 1 -1, -1 -1))'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Roof' 'test' UNDEF UNDEF)
-                            ('Envelope(-1, 1, -2.5, -1)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'House' UNDEF UNDEF UNDEF)
-                            ('LineString(0 -2.5, 0 -1.5, 0.5 -1.5, 0.5 -2.5)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Gate' 'test' <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> UNDEF)
-                        }
-                    }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-
-<div class="example-box">
-            <h4>Test: Leaflet popups</h4>
-            <div id="result_map_popups"
-                 style="width:100%; height:500px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site ?newimage
-                    WHERE {
-                        VALUES (?coord ?siteLabel ?siteDescription ?site ?newimage) {
-                            # No popup
-                            ( 'Point(0 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> UNDEF UNDEF UNDEF UNDEF )
-                            # With img
-                            ( 'Point(0.1 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> UNDEF UNDEF UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
-                            ( 'Point(0.2 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
-                            ( 'Point(0.3 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test test test test test test test test test test test test test' UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
-                            ( 'Point(0.4 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test' <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
-                            ( 'Point(0.5 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
-                            # Without img
-                            ( 'Point(0.6 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF UNDEF UNDEF )
-                            ( 'Point(0.7 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test test test test test' UNDEF UNDEF )
-                            ( 'Point(0.8 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF <http://www.wikidata.org/entity/Q2982097> UNDEF )
-                            ( 'Point(0.9 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test' <http://www.wikidata.org/entity/Q2982097> UNDEF )
-                        }
-                    }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-loglevel="2"></div>
-        </div>
-        <div class="example-box">
-            <h4>Test: Empty result set</h4>
-            <div id="result_map_empty"
-                 style="width:100%; height:300px;"
-                 data-sgvizler-endpoint="https://query.wikidata.org/sparql"
-                 data-sgvizler-query="
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
-                    PREFIX p: <http://www.wikidata.org/prop/>
-                    PREFIX wd: <http://www.wikidata.org/entity/>
-                    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-                    SELECT DISTINCT ?lat ?long ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
-                    WHERE {
-                        ?site wdt:P31/wdt:P279* wd:Q1 ;
-                              wdt:P17 wd:Q142 ;
-                              wdt:P18 ?image ;
-                              p:P625 ?coord .
-                        ?coord psv:P625 ?coordValue .
-                        ?coordValue a wikibase:GlobecoordinateValue ;
-                                    wikibase:geoLatitude ?lat ;
-                                    wikibase:geoLongitude ?long .
-                    }"
-                 data-sgvizler-chart="leaflet.visualization.Map"
-                 data-sgvizler-loglevel="1"></div>
-        </div>
-
-        <script>
-            var sgvizlerMapOptions = {
-                osmAccessToken: window.SGVIZLER_OSM_ACCESS_TOKEN || ""
-            };
-            var mapIds = [
-                "result_map_1",
-                "result_map_2",
-                "result_map_3",
-                "result_map_mars",
-                "result_map_moon",
-                "result_map_geojson",
-                "result_map_wd_geojson",
-                "result_map_wkt_shapes",
-                "result_map_empty"
-            ];
-            mapIds.forEach(function (id) {
-                sgvizler2.showTabHtmlAndScript(id, sgvizlerMapOptions);
-            });
-
-            $(function () {
-                sgvizler2.containerDrawAll(sgvizlerMapOptions);
-            });
-        </script>
     </div>
+
+    <h3 id="Examples">Examples</h3>
+
+    <h4 id="ex-result_map_1">Example 1: Birthplaces (latitude, longitude, label)</h4>
+    <div class="mb-4">
+        <div id="result_map_1"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?lat ?long ?presidentLabel
+                WHERE {
+                    ?president wdt:P39 wd:Q191954 ;
+                               wdt:P19 ?villeNaissance ;
+                               p:P39 ?s .
+                    ?villeNaissance p:P625 ?coord .
+                    ?coord psv:P625 ?coordValue .
+                    ?coordValue a wikibase:GlobecoordinateValue ;
+                                wikibase:geoLatitude ?lat ;
+                                wikibase:geoLongitude ?long .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'fr' .
+                    }
+                }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-chart-options=""
+             data-sgvizler-endpoint_output_format="json"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_2">Example 2: 6 columns with popup details and image</h4>
+    <div class="mb-4">
+        <div id="result_map_2"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?lat ?long ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
+                WHERE {
+                    ?site wdt:P31/wdt:P279* wd:Q839954 ;
+                          wdt:P17 wd:Q142 ;
+                          wdt:P18 ?image ;
+                          p:P625 ?coord .
+                    ?coord psv:P625 ?coordValue .
+                    ?coordValue a wikibase:GlobecoordinateValue ;
+                                wikibase:geoLatitude ?lat ;
+                                wikibase:geoLongitude ?long .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                LIMIT 100"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-chart-options=""
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_3">Example 3: Geolocation with <code>wktLiteral</code></h4>
+    <div class="mb-4">
+        <div id="result_map_3"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
+                WHERE {
+                    ?site wdt:P31/wdt:P279* wd:Q839954 ;
+                          wdt:P17 wd:Q142 ;
+                          wdt:P18 ?image ;
+                          wdt:P625 ?coord .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                LIMIT 100"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-chart-options=""
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_mars">Example 4: Mars basemap</h4>
+    <div class="mb-4">
+        <div id="result_map_mars"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
+                WHERE {
+                    ?site wdt:P376 wd:Q111 ;
+                          wdt:P18 ?image ;
+                          wdt:P625 ?coord .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                LIMIT 100"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-chart-options="tileLayerTemplate=https://s3-eu-west-1.amazonaws.com/whereonmars.cartodb.net/viking_mdim21_global/{z}/{x}/{y}.png|tileLayerTms=true|tileLayerAttribution=OpenPlanetary|tileLayerAttributionLink=https://www.openplanetary.org/about"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_moon">Example 5: Moon basemap</h4>
+    <div class="mb-4">
+        <div id="result_map_moon"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                PREFIX bd: <http://www.bigdata.com/rdf#>
+                PREFIX wikibase: <http://wikiba.se/ontology#>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
+                WHERE {
+                    ?site wdt:P376 wd:Q405 ;
+                          wdt:P18 ?image ;
+                          wdt:P625 ?coord .
+                    SERVICE wikibase:label {
+                        bd:serviceParam wikibase:language 'en,fr' .
+                    }
+                }
+                LIMIT 100"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-chart-options="tileLayerTemplate=https://s3.amazonaws.com/opmbuilder/301_moon/tiles/w/hillshaded-albedo/{z}/{x}/{y}.png|tileLayerTms=true|tileLayerAttribution=OpenPlanetary|tileLayerAttributionLink=https://www.openplanetary.org/about"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_geojson">Example 6: GeoJSON URI</h4>
+    <div class="mb-4">
+        <div id="result_map_geojson"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="SELECT ?geo WHERE { VALUES ?geo { <https://gist.githubusercontent.com/wavded/1200773/raw/e122cf709898c09758aecfef349964a8d73a83f3/sample.json> } }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_wd_geojson">Example 7: Wikidata GeoJSON (<code>P3896</code>)</h4>
+    <div class="mb-4">
+        <div id="result_map_wd_geojson"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> SELECT ?geo WHERE { wd:Q90 wdt:P3896 ?geo }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_wkt_shapes">Test: WKT geometry shapes</h4>
+    <div class="mb-4">
+        <div id="result_map_wkt_shapes"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site ?newimage
+                WHERE {
+                    VALUES (?coord ?siteLabel ?siteDescription ?site ?newimage) {
+                        ('Point(0 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test' <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200>)
+                        ('Polygon((-1 -1, 0 0, 1 -1, -1 -1))'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Roof' 'test' UNDEF UNDEF)
+                        ('Envelope(-1, 1, -2.5, -1)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'House' UNDEF UNDEF UNDEF)
+                        ('LineString(0 -2.5, 0 -1.5, 0.5 -1.5, 0.5 -2.5)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Gate' 'test' <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> UNDEF)
+                    }
+                }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_popups">Test: Leaflet popups</h4>
+    <div class="mb-4">
+        <div id="result_map_popups"
+             style="width:100%; height:500px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                SELECT DISTINCT ?coord ?siteLabel ?siteDescription ?site ?newimage
+                WHERE {
+                    VALUES (?coord ?siteLabel ?siteDescription ?site ?newimage) {
+                        # No popup
+                        ( 'Point(0 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> UNDEF UNDEF UNDEF UNDEF )
+                        # With img
+                        ( 'Point(0.1 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> UNDEF UNDEF UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
+                        ( 'Point(0.2 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
+                        ( 'Point(0.3 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test test test test test test test test test test test test test' UNDEF <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
+                        ( 'Point(0.4 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test' <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
+                        ( 'Point(0.5 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF <http://www.wikidata.org/entity/Q2982097> <http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20Panissars.jpg?width=200> )
+                        # Without img
+                        ( 'Point(0.6 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF UNDEF UNDEF )
+                        ( 'Point(0.7 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test test test test test test test test test' UNDEF UNDEF )
+                        ( 'Point(0.8 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' UNDEF <http://www.wikidata.org/entity/Q2982097> UNDEF )
+                        ( 'Point(0.9 0)'^^<http://www.opengis.net/ont/geosparql#wktLiteral> 'Point' 'test test test test test test test' <http://www.wikidata.org/entity/Q2982097> UNDEF )
+                    }
+                }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-loglevel="2"></div>
+    </div>
+
+    <h4 id="ex-result_map_empty">Test: Empty result set</h4>
+    <div class="mb-4">
+        <div id="result_map_empty"
+             style="width:100%; height:300px;"
+             data-sgvizler-endpoint="https://query.wikidata.org/sparql"
+             data-sgvizler-query="
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+                PREFIX p: <http://www.wikidata.org/prop/>
+                PREFIX wd: <http://www.wikidata.org/entity/>
+                PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+                SELECT DISTINCT ?lat ?long ?siteLabel ?siteDescription ?site (CONCAT(xsd:string(?image), '?width=200') AS ?newimage)
+                WHERE {
+                    ?site wdt:P31/wdt:P279* wd:Q1 ;
+                          wdt:P17 wd:Q142 ;
+                          wdt:P18 ?image ;
+                          p:P625 ?coord .
+                    ?coord psv:P625 ?coordValue .
+                    ?coordValue a wikibase:GlobecoordinateValue ;
+                                wikibase:geoLatitude ?lat ;
+                                wikibase:geoLongitude ?long .
+                }"
+             data-sgvizler-chart="leaflet.visualization.Map"
+             data-sgvizler-loglevel="1"></div>
+    </div>
+
+    <script>
+        var sgvizlerMapOptions = {
+            osmAccessToken: window.SGVIZLER_OSM_ACCESS_TOKEN || ""
+        };
+        var mapIds = [
+            "result_map_1",
+            "result_map_2",
+            "result_map_3",
+            "result_map_mars",
+            "result_map_moon",
+            "result_map_geojson",
+            "result_map_wd_geojson",
+            "result_map_wkt_shapes",
+            "result_map_popups",
+            "result_map_empty"
+        ];
+        mapIds.forEach(function (id) {
+            sgvizler2.showTabHtmlAndScript(id, sgvizlerMapOptions);
+        });
+
+        $(function () {
+            sgvizler2.containerDrawAll(sgvizlerMapOptions);
+        });
+    </script>
 </div>

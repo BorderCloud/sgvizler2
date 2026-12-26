@@ -83,19 +83,13 @@ yarn dev:httpd
 # Build all
 yarn clean
 yarn docs:all
+yarn test:e2e
+yarn test:unit
 ```
 
 You can see the result here : http://localhost:8000
 
-## Tests 
-
-Command :
-```
-yarn test:e2e
-```
-
 The test suite is in the file : tests/e2e/specs/tutorials.spec.mjs
-
 
 ## Make a new release
 

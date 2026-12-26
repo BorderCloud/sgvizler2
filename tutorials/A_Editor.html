@@ -1,16 +1,17 @@
-<div class="container">
+<div class="container py-3">
     <form>
 
-        <div class="form-group row">
-            <label for="endpoint" class="col-2 col-form-label">Endpoint</label>
-            <div class="col-10">
+        <div class="mb-3 row align-items-center">
+            <label for="endpoint" class="col-sm-2 col-form-label">Endpoint</label>
+            <div class="col-sm-10">
                 <input class="form-control" type="url" value="https://query.wikidata.org/sparql" id="endpoint">
             </div>
         </div>
-        <div class="form-group row">
-            <label for="query" class="col-2 col-form-label">Example textarea</label>
-            <div class="col-10">
-        <textarea class="form-control" id="query"  rows="8"  lang="sparql">
+
+        <div class="mb-3 row">
+            <label for="query" class="col-sm-2 col-form-label">SPARQL Query</label>
+            <div class="col-sm-10">
+                <textarea class="form-control font-monospace" id="query" rows="8" lang="sparql">
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT  *
 WHERE {
@@ -20,75 +21,70 @@ LIMIT 10</textarea>
             </div>
         </div>
 
-        <div class="form-group row">
-            <label for="options" class="col-2 col-form-label">Options</label>
-            <div class="col-10">
-                <input class="form-control" type="input" id="options">
-            </div>
-            <button id="loadOption" type="button" class="btn btn-primary">Load options</button>
-        </div>
-        <div class="form-group row">
-            <label for="options" class="col-2 col-form-label">Format</label>
-            <div class="col-10">
-                <input class="form-control" type="input" id="format">
+        <div class="mb-3 row align-items-center">
+            <label for="options" class="col-sm-2 col-form-label">Options</label>
+            <div class="col-sm-10">
+                <div class="input-group">
+                    <input class="form-control" type="text" id="options" placeholder="JSON / chart options">
+                    <button id="loadOption" type="button" class="btn btn-outline-primary">Load options</button>
+                </div>
             </div>
         </div>
-        <div class="form-group row">
-            <label for="options" class="col-2 col-form-label">Parameter</label>
-            <div class="col-10">
-                <input class="form-control" type="input" id="parameter" value="query">
+
+        <div class="mb-3 row align-items-center">
+            <label for="format" class="col-sm-2 col-form-label">Format</label>
+            <div class="col-sm-4 mb-2 mb-sm-0">
+                <input class="form-control" type="text" id="format">
+            </div>
+            <label for="parameter" class="col-sm-2 col-form-label">Parameter</label>
+            <div class="col-sm-4">
+                <input class="form-control" type="text" id="parameter" value="query">
             </div>
         </div>
-        <div class="form-group row">
-            <label for="options" class="col-2 col-form-label">Method</label>
-            <div class="col-10">
-                <select class="custom-select" id="method">
+
+        <div class="mb-3 row align-items-center">
+            <label for="method" class="col-sm-2 col-form-label">Method</label>
+            <div class="col-sm-2 mb-2 mb-sm-0">
+                <select class="form-select" id="method">
                     <option value="" selected></option>
                     <option value="GET">GET</option>
                     <option value="POST">POST</option>
                 </select>
             </div>
-        </div>
-        <div class="form-group row">
-            <label for="logsLevel" class="col-2 col-form-label">Logs level</label>
-            <div class="col-10">
-                <select class="custom-select" id="logsLevel">
+            <label for="logsLevel" class="col-sm-2 col-form-label">Logs level</label>
+            <div class="col-sm-2 mb-2 mb-sm-0">
+                <select class="form-select" id="logsLevel">
                     <option value="0">0</option>
                     <option value="1">1</option>
                     <option value="2" selected>2</option>
                 </select>
             </div>
-        </div>
-
-        <div class="form-group row">
-            <label for="lang" class="col-2 col-form-label">Language</label>
-            <div class="col-10">
-                <select class="custom-select" id="lang">
+            <label for="lang" class="col-sm-2 col-form-label">Language</label>
+            <div class="col-sm-2">
+                <select class="form-select" id="lang">
                     <option value="en" selected>English</option>
                     <option value="fr">French</option>
                 </select>
             </div>
         </div>
 
-        <div style="height: 50px;">
-            <div class="float-right" >
-                <select class="selectpicker selectchart" id="chart"></select>
-                <button id="execQuery" type="button" class="btn btn-primary">Execute the query</button>
-                <button id="seeDoc" type="button" class="btn btn-secondary secondary">See the doc</button>
-            </div>
+        <div class="d-flex justify-content-end align-items-center flex-wrap gap-2 pt-2 border-top">
+            <select class="selectpicker selectchart" id="chart" style="min-width: 240px;"></select>
+            <button id="execQuery" type="button" class="btn btn-primary">Execute the query</button>
+            <button id="seeDoc" type="button" class="btn btn-secondary">See the doc</button>
         </div>
     </form>
 </div>
 
-<ul class="nav nav-tabs" role="tablist">
-    <li class="nav-item">
-        <a class="nav-link active" data-toggle="tab" href="#resultTab" role="tab">Result</a>
+<ul class="nav nav-tabs mt-3" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#resultTab" type="button" role="tab" aria-controls="resultTab" aria-selected="true">Result</button>
     </li>
-    <li class="nav-item">
-        <a class="nav-link" data-toggle="tab" href="#htmlTab" role="tab">HTML</a>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#htmlTab" type="button" role="tab" aria-controls="htmlTab" aria-selected="false">HTML</button>
     </li>
-    <li class="nav-item">
-        <a class="nav-link" data-toggle="tab" href="#scriptTab" role="tab">Javascript</a>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#scriptTab" type="button" role="tab" aria-controls="scriptTab" aria-selected="false">Javascript</button>
     </li>
 </ul>
 
@@ -98,10 +94,10 @@ LIMIT 10</textarea>
         <div id="example" style="padding: 25px;"><div id="result"></div></div>
     </div>
     <div class="tab-pane" id="htmlTab" role="tabpanel">
-        <div class="bg-faded" style="padding: 25px;"><pre lang="html" id="consoleHtml"></pre></div>
+        <div class="bg-light" style="padding: 25px;"><pre lang="html" id="consoleHtml"></pre></div>
     </div>
     <div class="tab-pane" id="scriptTab" role="tabpanel">
-        <div class="bg-faded" style="padding: 25px;"><pre lang="html" id="consoleScript"></pre></div>
+        <div class="bg-light" style="padding: 25px;"><pre lang="html" id="consoleScript"></pre></div>
     </div>
 </div>
 <script  type="text/javascript">
@@ -126,7 +122,22 @@ LIMIT 10</textarea>
             selected:"bordercloud.visualization.DataTable"
         });
 
-        $('.selectpicker').selectpicker('refresh');
+        ////////
+        // With TomSelect
+        function renderOption(data, escape) {
+            const el = data.$option;
+            const icon = el?.dataset.icon || '';
+            return `<div>${icon ? `<i class="${escape(icon)} me-2"></i>` : ''}<span>${escape(data.text)}</span></div>`;
+        }
+        const ts = new TomSelect($('.selectpicker')[0], {
+            allowEmptyOption: false,
+            // searchField: ['text', 'subtext'],
+            render: {
+                option: renderOption,
+                item: renderOption
+            }
+        });
+        //////////
 
         $("#execQuery").click(function(event) {
             $("#result").html("")
@@ -136,7 +147,7 @@ LIMIT 10</textarea>
                 'result',
                 $('#endpoint').val(),
                 $('#query').val(),
-                $('.selectpicker').selectpicker('val'),
+                $('.selectpicker').val(),
                 $('#options').val(),
                 $('#logsLevel').val(),
                 $('#format').val(),
@@ -152,9 +163,8 @@ LIMIT 10</textarea>
                 // Todo put the link of tutorial to create a new key
                 googleApiKey : "AIzaSyBro_IlWgOb5o4C80IWZhq0YHhemlRta3Q",
 
-                // OpenStreetMap Access Token
-                //  https://www.mapbox.com/api-documentation/#access-tokens
-                osmAccessToken: "pk.eyJ1Ijoia3JhZmVzIiwiYSI6ImNqNm02eDduaDF2aG0ycW5oZzhxbzUwZmEifQ.SE1YXz0mqTkafrwd_YXn1A",
+                // OpenStreetMap Access Token with mapbox
+                // osmAccessToken: "",
 
                 //path of lib
                 path: ""
@@ -167,10 +177,10 @@ LIMIT 10</textarea>
                         console.log("Success!");
                     }
                 ).fail(
-                    function() {
-                        console.log("There is a problem");
-                    }
-                );
+                function() {
+                    console.log("There is a problem");
+                }
+            );
             //or
             // $("#result").containerchart();
 
@@ -182,7 +192,7 @@ LIMIT 10</textarea>
             // var url = sgvizler2.getChartDoc($('.selectpicker').selectpicker('val'))
             //Option 2 : change the path
             var url = sgvizler2.getChartDoc(
-                $('.selectpicker').selectpicker('val'),
+                $('.selectpicker').val(),
                 "" //relative path of docs
             )
             window.open(url, '_blank');

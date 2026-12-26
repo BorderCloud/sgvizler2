@@ -109,7 +109,6 @@ export abstract class Chart {
     /**
      * Icon of chart.
      * http://fontawesome.io/icons/
-     * https://silviomoreto.github.io/bootstrap-select/examples/
      * @memberof sgvizler.Chart
      * @abstract
      * @public

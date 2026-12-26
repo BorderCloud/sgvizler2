@@ -1,32 +1,50 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Map">google.visualization.Map</h2>-->
-    <p>
-        <strong style="color: #b91c1c;">DEPRECATED</strong>: Prefer
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Map">google.visualization.Map</h2> -->
+    <div class="alert alert-warning" role="alert">
+        <strong>DEPRECATED</strong>: Prefer
         <a href="tutorial-leaflet_visualization_Map.html">leaflet.visualization.Map</a> for WKT
         (<code>wdt:P625</code>), GeoJSON (<code>wdt:P3896</code>), and unrestricted marker counts.
-    </p>
+    </div>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Google Maps visualization backed by Google Charts. It cannot authenticate using a visitor's
             personal Google account; configure a Maps API key in sgvizler2 options instead. Options
@@ -35,103 +53,137 @@
         </p>
 
         <h4>Expected columns</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>number</td>
-                <td>Latitude</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number</td>
-                <td>Longitude</td>
-            </tr>
-            <tr>
-                <td><code>2</code></td>
-                <td>string (optional)</td>
-                <td>Popup title, label, or HTML</td>
-            </tr>
-            <tr>
-                <td><code>3</code></td>
-                <td>string (optional)</td>
-                <td>Popup description</td>
-            </tr>
-            <tr>
-                <td><code>4</code></td>
-                <td>url (optional)</td>
-                <td>Link target for the popup title</td>
-            </tr>
-            <tr>
-                <td><code>5</code></td>
-                <td>url (optional)</td>
-                <td>Image URL rendered inside the popup</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>number</td>
+                    <td>Latitude</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number</td>
+                    <td>Longitude</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td>string (optional)</td>
+                    <td>Popup title, label, or HTML</td>
+                </tr>
+                <tr>
+                    <td><code>3</code></td>
+                    <td>string (optional)</td>
+                    <td>Popup description</td>
+                </tr>
+                <tr>
+                    <td><code>4</code></td>
+                    <td>url (optional)</td>
+                    <td>Link target for the popup title</td>
+                </tr>
+                <tr>
+                    <td><code>5</code></td>
+                    <td>url (optional)</td>
+                    <td>Image URL rendered inside the popup</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height.</td>
-            </tr>
-            <tr>
-                <td><code>showTooltip</code></td>
-                <td>boolean</td>
-                <td><code>false</code></td>
-                <td>Shows a hover tooltip on markers.</td>
-            </tr>
-            <tr>
-                <td><code>showInfoWindow</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Opens an info window when clicking a marker.</td>
-            </tr>
-            <tr>
-                <td><code>enableScrollWheel</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Enables zooming with the mouse scroll wheel.</td>
-            </tr>
-            <tr>
-                <td><code>Others...</code></td>
-                <td>various</td>
-                <td>-</td>
-                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/map#configuration-options">Google Charts Map options</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height.</td>
+                </tr>
+                <tr>
+                    <td><code>showTooltip</code></td>
+                    <td>boolean</td>
+                    <td><code>false</code></td>
+                    <td>Shows a hover tooltip on markers.</td>
+                </tr>
+                <tr>
+                    <td><code>showInfoWindow</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Opens an info window when clicking a marker.</td>
+                </tr>
+                <tr>
+                    <td><code>enableScrollWheel</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Enables zooming with the mouse scroll wheel.</td>
+                </tr>
+                <tr>
+                    <td><code>Others...</code></td>
+                    <td>various</td>
+                    <td>-</td>
+                    <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/map#configuration-options">Google Charts Map options</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_map_presidents">Birthplaces of French presidents (simple popups)</a></td>
+                    <td><code>500</code></td>
+                    <td><code>height=500</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_sites">Heritage sites in France (rich popups and map type control)</a></td>
+                    <td>default</td>
+                    <td><code>useMapTypeControl=true</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_map_empty">Empty result handling</a></td>
+                    <td><code>320px</code></td>
+                    <td>(none)</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Birthplaces of French presidents (simple popups)</h4>
-    <div class="example-box">
+    <h4 id="ex-result_map_presidents">Birthplaces of French presidents (simple popups)</h4>
+    <div class="mb-4">
         <div id="result_map_presidents"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
              data-sgvizler-query="
@@ -158,17 +210,10 @@
              data-sgvizler-chart="google.visualization.Map"
              data-sgvizler-chart-options="height=500"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_map_presidents");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Heritage sites in France (rich popups and map type control)</h4>
-    <div class="example-box">
+    <h4 id="ex-result_map_sites">Heritage sites in France (rich popups and map type control)</h4>
+    <div class="mb-4">
         <div id="result_map_sites"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
              data-sgvizler-query="
@@ -196,14 +241,10 @@
              data-sgvizler-chart="google.visualization.Map"
              data-sgvizler-chart-options="useMapTypeControl=true"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_map_sites");
-        </script>
     </div>
 
-    <h4>Empty result handling</h4>
-    <div class="example-box">
+    <h4 id="ex-result_map_empty">Empty result handling</h4>
+    <div class="mb-4">
         <div id="result_map_empty"
              style="width:100%; height:320px;"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
@@ -223,9 +264,15 @@
                 }"
              data-sgvizler-chart="google.visualization.Map"
              data-sgvizler-loglevel="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_map_empty");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_map_presidents");
+        sgvizler2.showTabHtmlAndScript("result_map_sites");
+        sgvizler2.showTabHtmlAndScript("result_map_empty");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

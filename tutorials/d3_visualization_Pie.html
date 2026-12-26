@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Pie">d3.visualization.Pie</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Pie">d3.visualization.Pie</h2> -->
+    <p class="text-body-secondary">
         Pie and donut chart built with D3 v7 featuring responsive layout, hover slice expansion,
         tooltips, percentage labels, and an adaptive legend.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Expects two SPARQL columns: a category label (first column) and a non-negative numeric
             value (second column). Options passed via <code>data-sgvizler-chart-options</code> are
@@ -33,81 +51,108 @@
         </p>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Container and chart width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>string</td>
-                <td><code>420px</code></td>
-                <td>SVG height (for example, <code>380px</code> or <code>420px</code>).</td>
-            </tr>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td><code>&lt;valueCol&gt; by &lt;labelCol&gt;</code></td>
-                <td>Chart title rendered above the chart.</td>
-            </tr>
-            <tr>
-                <td><code>donutRatio</code></td>
-                <td>number</td>
-                <td><code>0</code></td>
-                <td>Inner radius ratio (<code>0</code> for pie, <code>0.55</code> for donut).</td>
-            </tr>
-            <tr>
-                <td><code>padAngle</code></td>
-                <td>number</td>
-                <td><code>0.015</code></td>
-                <td>Spacing in radians between slices.</td>
-            </tr>
-            <tr>
-                <td><code>colorScheme</code></td>
-                <td>string</td>
-                <td><code>schemeTableau10</code></td>
-                <td>D3 categorical palette name.</td>
-            </tr>
-            <tr>
-                <td><code>showLegend</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Displays a responsive legend with percentages.</td>
-            </tr>
-            <tr>
-                <td><code>showPercentages</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Renders percentage labels inside sufficiently large slices.</td>
-            </tr>
-            <tr>
-                <td><code>minLabelAngle</code></td>
-                <td>number</td>
-                <td><code>0.35</code></td>
-                <td>Minimum slice angle in radians required for inner percentage text.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Container and chart width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>string</td>
+                    <td><code>420px</code></td>
+                    <td>SVG height (for example, <code>380px</code> or <code>420px</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>title</code></td>
+                    <td>string</td>
+                    <td><code>&lt;valueCol&gt; by &lt;labelCol&gt;</code></td>
+                    <td>Chart title rendered above the chart.</td>
+                </tr>
+                <tr>
+                    <td><code>donutRatio</code></td>
+                    <td>number</td>
+                    <td><code>0</code></td>
+                    <td>Inner radius ratio (<code>0</code> for pie, <code>0.55</code> for donut).</td>
+                </tr>
+                <tr>
+                    <td><code>padAngle</code></td>
+                    <td>number</td>
+                    <td><code>0.015</code></td>
+                    <td>Spacing in radians between slices.</td>
+                </tr>
+                <tr>
+                    <td><code>colorScheme</code></td>
+                    <td>string</td>
+                    <td><code>schemeTableau10</code></td>
+                    <td>D3 categorical palette name.</td>
+                </tr>
+                <tr>
+                    <td><code>showLegend</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Displays a responsive legend with percentages.</td>
+                </tr>
+                <tr>
+                    <td><code>showPercentages</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Renders percentage labels inside sufficiently large slices.</td>
+                </tr>
+                <tr>
+                    <td><code>minLabelAngle</code></td>
+                    <td>number</td>
+                    <td><code>0.35</code></td>
+                    <td>Minimum slice angle in radians required for inner percentage text.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">donutRatio / colorScheme</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_pie_asteroids">Asteroid discoverers by country (Wikidata, pie)</a></td>
+                    <td><code>420px</code></td>
+                    <td><code>0</code>, <code>schemeTableau10</code></td>
+                    <td><code>title=Asteroids by Discoverer Country | colorScheme=schemeTableau10 | height=420px</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_donut">Donut variant (Wikidata)</a></td>
+                    <td><code>380px</code></td>
+                    <td><code>0.58</code>, <code>schemeSet2</code></td>
+                    <td><code>title=Donut Breakdown | donutRatio=0.58 | colorScheme=schemeSet2 | height=380px</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Asteroid discoverers by country (Wikidata, pie)</h4>
-    <p>
-        Options: <code>title=Asteroids by Discoverer Country | colorScheme=schemeTableau10 | height=420px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_asteroids">Asteroid discoverers by country (Wikidata, pie)</h4>
+    <div class="mb-4">
         <div id="result_pie_asteroids"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -132,20 +177,10 @@
              data-sgvizler-chart-options="title=Asteroids by Discoverer Country | colorScheme=schemeTableau10 | height=420px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_asteroids");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Donut variant (Wikidata)</h4>
-    <p>
-        Options: <code>title=Donut Breakdown | donutRatio=0.58 | colorScheme=schemeSet2 | height=380px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_donut">Donut variant (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_pie_donut"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -170,9 +205,14 @@
              data-sgvizler-chart-options="title=Donut Breakdown | donutRatio=0.58 | colorScheme=schemeSet2 | height=380px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_donut");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_pie_asteroids");
+        sgvizler2.showTabHtmlAndScript("result_pie_donut");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

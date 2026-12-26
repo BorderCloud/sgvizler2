@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Line">d3.visualization.Line</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Line">d3.visualization.Line</h2> -->
+    <p class="text-body-secondary">
         Line chart built with D3 v7 supporting time/year and numeric x-axes, optional multi-series
         grouping, subtle gridlines, hover tooltips, and responsive resizing.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Expects an x-axis column (four-digit year <code>YYYY</code>, ISO date/datetime, or
             numeric value) and a numeric y-axis column. An optional third column splits the result
@@ -34,75 +52,102 @@
         </p>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Container and chart width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>string</td>
-                <td><code>440px</code></td>
-                <td>SVG height (for example, <code>420px</code> or <code>600px</code>).</td>
-            </tr>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td><code>&lt;yCol&gt; over &lt;xCol&gt;</code></td>
-                <td>Chart title rendered above the plot area.</td>
-            </tr>
-            <tr>
-                <td><code>strokeColor</code></td>
-                <td>string</td>
-                <td><code>#1d4ed8</code></td>
-                <td>Stroke color for single-series lines.</td>
-            </tr>
-            <tr>
-                <td><code>strokeWidth</code></td>
-                <td>number</td>
-                <td><code>2.25</code></td>
-                <td>Line thickness in pixels.</td>
-            </tr>
-            <tr>
-                <td><code>smooth</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Uses <code>curveMonotoneX</code> when <code>true</code>, or straight segments when <code>false</code>.</td>
-            </tr>
-            <tr>
-                <td><code>showMarkers</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Displays interactive point markers along each line.</td>
-            </tr>
-            <tr>
-                <td><code>colorScheme</code></td>
-                <td>string</td>
-                <td><code>schemeTableau10</code></td>
-                <td>D3 categorical palette name when a 3rd series column is provided.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Container and chart width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>string</td>
+                    <td><code>440px</code></td>
+                    <td>SVG height (for example, <code>420px</code> or <code>600px</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>title</code></td>
+                    <td>string</td>
+                    <td><code>&lt;yCol&gt; over &lt;xCol&gt;</code></td>
+                    <td>Chart title rendered above the plot area.</td>
+                </tr>
+                <tr>
+                    <td><code>strokeColor</code></td>
+                    <td>string</td>
+                    <td><code>#1d4ed8</code></td>
+                    <td>Stroke color for single-series lines.</td>
+                </tr>
+                <tr>
+                    <td><code>strokeWidth</code></td>
+                    <td>number</td>
+                    <td><code>2.25</code></td>
+                    <td>Line thickness in pixels.</td>
+                </tr>
+                <tr>
+                    <td><code>smooth</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Uses <code>curveMonotoneX</code> when <code>true</code>, or straight segments when <code>false</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>showMarkers</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Displays interactive point markers along each line.</td>
+                </tr>
+                <tr>
+                    <td><code>colorScheme</code></td>
+                    <td>string</td>
+                    <td><code>schemeTableau10</code></td>
+                    <td>D3 categorical palette name when a 3rd series column is provided.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">smooth / colorScheme</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_line_nancy">Population history of Nancy (Wikidata)</a></td>
+                    <td><code>480px</code></td>
+                    <td><code>smooth=true</code></td>
+                    <td><code>title=Population of Nancy | strokeColor=#1d4ed8 | smooth=true | height=480px</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_line_comparison">Multi-series comparison: Nancy vs. Metz (Wikidata)</a></td>
+                    <td><code>420px</code></td>
+                    <td><code>schemeSet2</code>, <code>smooth=false</code></td>
+                    <td><code>title=Nancy vs. Metz Population | colorScheme=schemeSet2 | smooth=false | height=420px</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Population history of Nancy (Wikidata)</h4>
-    <p>
-        Options: <code>title=Population of Nancy | strokeColor=#1d4ed8 | smooth=true | height=480px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_line_nancy">Population history of Nancy (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_line_nancy"
              data-sgvizler-query="
                 PREFIX p: <http://www.wikidata.org/prop/>
@@ -122,20 +167,10 @@
              data-sgvizler-chart-options="title=Population of Nancy | strokeColor=#1d4ed8 | smooth=true | height=480px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_line_nancy");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Multi-series comparison: Nancy vs. Metz (Wikidata)</h4>
-    <p>
-        Options: <code>title=Nancy vs. Metz Population | colorScheme=schemeSet2 | smooth=false | height=420px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_line_comparison">Multi-series comparison: Nancy vs. Metz (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_line_comparison"
              data-sgvizler-query="
                 PREFIX p: <http://www.wikidata.org/prop/>
@@ -159,9 +194,14 @@
              data-sgvizler-chart-options="title=Nancy vs. Metz Population | colorScheme=schemeSet2 | smooth=false | height=420px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_line_comparison");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_line_nancy");
+        sgvizler2.showTabHtmlAndScript("result_line_comparison");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

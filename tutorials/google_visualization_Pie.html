@@ -1,30 +1,48 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 20px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Pie">google.visualization.Pie</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Pie">google.visualization.Pie</h2> -->
+    <p class="text-body-secondary">
         Pie and donut chart powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/piechart">official reference</a>).
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Each row represents a slice of the pie. Options passed via
             <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
@@ -32,100 +50,154 @@
         </p>
 
         <h4>Data format</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string</td>
-                <td>Slice labels.</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number</td>
-                <td>Slice values.</td>
-            </tr>
-            <tr>
-                <td><code>N</code></td>
-                <td>various (optional)</td>
-                <td>Optional <a href="https://developers.google.com/chart/interactive/docs/roles">role columns</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string</td>
+                    <td>Slice labels.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number</td>
+                    <td>Slice values.</td>
+                </tr>
+                <tr>
+                    <td><code>N</code></td>
+                    <td>various (optional)</td>
+                    <td>Optional <a href="https://developers.google.com/chart/interactive/docs/roles">role columns</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Chart options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height.</td>
-            </tr>
-            <tr>
-                <td><code>is3D</code></td>
-                <td>boolean</td>
-                <td><code>false</code></td>
-                <td>Renders the chart in 3D when <code>true</code>.</td>
-            </tr>
-            <tr>
-                <td><code>pieHole</code></td>
-                <td>number</td>
-                <td><code>0</code></td>
-                <td>Cutout radius ratio (between <code>0</code> and <code>1</code>) for a donut chart.</td>
-            </tr>
-            <tr>
-                <td><code>pieStartAngle</code></td>
-                <td>number</td>
-                <td><code>0</code></td>
-                <td>Starting angle in degrees for the first slice.</td>
-            </tr>
-            <tr>
-                <td><code>sliceVisibilityThreshold</code></td>
-                <td>number</td>
-                <td>-</td>
-                <td>Minimum share before grouping small slices into <code>Other</code>.</td>
-            </tr>
-            <tr>
-                <td><code>pieSliceText</code></td>
-                <td>string</td>
-                <td><code>"percentage"</code></td>
-                <td>Text drawn on slices: <code>percentage</code>, <code>value</code>, <code>label</code>, or <code>none</code>.</td>
-            </tr>
-            <tr>
-                <td><code>Others...</code></td>
-                <td>various</td>
-                <td>-</td>
-                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/piechart#configuration-options">Google Charts PieChart options</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height.</td>
+                </tr>
+                <tr>
+                    <td><code>is3D</code></td>
+                    <td>boolean</td>
+                    <td><code>false</code></td>
+                    <td>Renders the chart in 3D when <code>true</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>pieHole</code></td>
+                    <td>number</td>
+                    <td><code>0</code></td>
+                    <td>Cutout radius ratio (between <code>0</code> and <code>1</code>) for a donut chart.</td>
+                </tr>
+                <tr>
+                    <td><code>pieStartAngle</code></td>
+                    <td>number</td>
+                    <td><code>0</code></td>
+                    <td>Starting angle in degrees for the first slice.</td>
+                </tr>
+                <tr>
+                    <td><code>sliceVisibilityThreshold</code></td>
+                    <td>number</td>
+                    <td>-</td>
+                    <td>Minimum share before grouping small slices into <code>Other</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>pieSliceText</code></td>
+                    <td>string</td>
+                    <td><code>"percentage"</code></td>
+                    <td>Text drawn on slices: <code>percentage</code>, <code>value</code>, <code>label</code>, or <code>none</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>Others...</code></td>
+                    <td>various</td>
+                    <td>-</td>
+                    <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/piechart#configuration-options">Google Charts PieChart options</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_pie_size">Custom width and height</a></td>
+                    <td><code>300</code></td>
+                    <td><code>width=400|height=300</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_3d">3D Pie chart</a></td>
+                    <td>default</td>
+                    <td><code>is3D=true</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_donut">Donut chart</a></td>
+                    <td>default</td>
+                    <td><code>pieHole=0.3</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_angle">Rotated start angle</a></td>
+                    <td>default</td>
+                    <td><code>pieStartAngle=100</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_threshold">Slice visibility threshold</a></td>
+                    <td>default</td>
+                    <td><code>sliceVisibilityThreshold=0.2</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_label">Slice labels</a></td>
+                    <td>default</td>
+                    <td><code>pieSliceText=label</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_pie_empty">Edge case: empty result set</a></td>
+                    <td><code>260</code></td>
+                    <td><code>height=260</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Custom width and height</h4>
-    <div class="example-box">
+    <h4 id="ex-result_pie_size">Custom width and height</h4>
+    <div class="mb-4">
         <div id="result_pie_size"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -149,18 +221,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="width=400|height=300"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_size");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>3D Pie chart</h4>
-    <p>Options: <code>is3D=true</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_3d">3D Pie chart</h4>
+    <div class="mb-4">
         <div id="result_pie_3d"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -184,15 +248,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="is3D=true"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_3d");
-        </script>
     </div>
 
-    <h4>Donut chart</h4>
-    <p>Options: <code>pieHole=0.3</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_donut">Donut chart</h4>
+    <div class="mb-4">
         <div id="result_pie_donut"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -216,15 +275,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="pieHole=0.3"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_donut");
-        </script>
     </div>
 
-    <h4>Rotated start angle</h4>
-    <p>Options: <code>pieStartAngle=100</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_angle">Rotated start angle</h4>
+    <div class="mb-4">
         <div id="result_pie_angle"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -248,15 +302,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="pieStartAngle=100"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_angle");
-        </script>
     </div>
 
-    <h4>Slice visibility threshold</h4>
-    <p>Options: <code>sliceVisibilityThreshold=0.2</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_threshold">Slice visibility threshold</h4>
+    <div class="mb-4">
         <div id="result_pie_threshold"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -280,15 +329,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="sliceVisibilityThreshold=0.2"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_threshold");
-        </script>
     </div>
 
-    <h4>Slice labels</h4>
-    <p>Options: <code>pieSliceText=label</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_pie_label">Slice labels</h4>
+    <div class="mb-4">
         <div id="result_pie_label"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -312,14 +356,10 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="pieSliceText=label"
              data-sgvizler-log="0"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_label");
-        </script>
     </div>
 
-    <h4>Edge case: empty result set</h4>
-    <div class="example-box">
+    <h4 id="ex-result_pie_empty">Edge case: empty result set</h4>
+    <div class="mb-4">
         <div id="result_pie_empty"
              data-sgvizler-query="
                 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -336,9 +376,19 @@
              data-sgvizler-chart="google.visualization.Pie"
              data-sgvizler-chart-options="height=260"
              data-sgvizler-log="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_pie_empty");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_pie_size");
+        sgvizler2.showTabHtmlAndScript("result_pie_3d");
+        sgvizler2.showTabHtmlAndScript("result_pie_donut");
+        sgvizler2.showTabHtmlAndScript("result_pie_angle");
+        sgvizler2.showTabHtmlAndScript("result_pie_threshold");
+        sgvizler2.showTabHtmlAndScript("result_pie_label");
+        sgvizler2.showTabHtmlAndScript("result_pie_empty");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

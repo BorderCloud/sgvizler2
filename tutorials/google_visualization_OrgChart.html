@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="OrgChart">google.visualization.OrgChart</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="OrgChart">google.visualization.OrgChart</h2> -->
+    <p class="text-body-secondary">
         Hierarchical organizational chart powered by Google Charts (<code>orgchart</code> package),
         supporting HTML node labels, parent/manager links, and hover tooltips.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Builds a tree from SPARQL bindings using Google Charts' <code>DataTable</code> format.
             See the <a href="https://developers.google.com/chart/interactive/docs/gallery/orgchart">Google Charts OrgChart documentation</a>
@@ -34,97 +52,118 @@
         </p>
 
         <h4>Expected columns</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string / IRI</td>
-                <td>Node identifier or display label (supports HTML when <code>allowHtml=true</code>).</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>string / IRI</td>
-                <td>Parent/manager identifier (empty string for root nodes).</td>
-            </tr>
-            <tr>
-                <td><code>2</code></td>
-                <td>string (optional)</td>
-                <td>Tooltip text displayed on hover.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string / IRI</td>
+                    <td>Node identifier or display label (supports HTML when <code>allowHtml=true</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>string / IRI</td>
+                    <td>Parent/manager identifier (empty string for root nodes).</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td>string (optional)</td>
+                    <td>Tooltip text displayed on hover.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height in pixels or CSS size.</td>
-            </tr>
-            <tr>
-                <td><code>allowHtml</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Allows HTML formatting inside node labels.</td>
-            </tr>
-            <tr>
-                <td><code>size</code></td>
-                <td>string</td>
-                <td><code>medium</code></td>
-                <td>Node box size: <code>small</code>, <code>medium</code>, or <code>large</code>.</td>
-            </tr>
-            <tr>
-                <td><code>nodeClass</code></td>
-                <td>string</td>
-                <td><code>""</code></td>
-                <td>Custom CSS class applied to node cells.</td>
-            </tr>
-            <tr>
-                <td><code>selectedNodeClass</code></td>
-                <td>string</td>
-                <td><code>""</code></td>
-                <td>Custom CSS class applied to selected node cells.</td>
-            </tr>
-            <tr>
-                <td><code>compactSymbol</code></td>
-                <td>string</td>
-                <td><code>▾</code></td>
-                <td>Indicator rendered on collapsed nodes.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height in pixels or CSS size.</td>
+                </tr>
+                <tr>
+                    <td><code>allowHtml</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Allows HTML formatting inside node labels.</td>
+                </tr>
+                <tr>
+                    <td><code>size</code></td>
+                    <td>string</td>
+                    <td><code>medium</code></td>
+                    <td>Node box size: <code>small</code>, <code>medium</code>, or <code>large</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>nodeClass</code></td>
+                    <td>string</td>
+                    <td><code>""</code></td>
+                    <td>Custom CSS class applied to node cells.</td>
+                </tr>
+                <tr>
+                    <td><code>selectedNodeClass</code></td>
+                    <td>string</td>
+                    <td><code>""</code></td>
+                    <td>Custom CSS class applied to selected node cells.</td>
+                </tr>
+                <tr>
+                    <td><code>compactSymbol</code></td>
+                    <td>string</td>
+                    <td><code>▾</code></td>
+                    <td>Indicator rendered on collapsed nodes.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">size</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_orgchart_team">Reporting hierarchy with tooltips</a></td>
+                    <td><code>medium</code></td>
+                    <td><code>allowHtml=true | size=medium</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Reporting hierarchy with tooltips</h4>
-    <p>
-        Options: <code>allowHtml=true | size=medium</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_orgchart_team">Reporting hierarchy with tooltips</h4>
+    <div class="mb-4">
         <div id="result_orgchart_team"
              data-sgvizler-query="
                 SELECT ?Name ?Manager ?ToolTip
@@ -141,12 +180,13 @@
              data-sgvizler-chart="google.visualization.OrgChart"
              data-sgvizler-chart-options="allowHtml=true | size=medium"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_orgchart_team");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_orgchart_team");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

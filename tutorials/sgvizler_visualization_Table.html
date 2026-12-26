@@ -1,30 +1,48 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Table">sgvizler.visualization.Table</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Table">sgvizler.visualization.Table</h2> -->
+    <p class="text-body-secondary">
         Lightweight HTML table renderer for SPARQL query results with optional header visibility.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Renders all bound SPARQL variables as plain text table cells. Options passed via
             <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
@@ -32,38 +50,70 @@
         </p>
 
         <h4>Table options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td><code>100%</code></td>
-                <td>Table width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>-</td>
-                <td>Table height.</td>
-            </tr>
-            <tr>
-                <td><code>headings</code></td>
-                <td><code>true</code></td>
-                <td>Displays (<code>true</code>) or hides (<code>false</code>) the header row.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td><code>100%</code></td>
+                    <td>Table width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>-</td>
+                    <td>Table height.</td>
+                </tr>
+                <tr>
+                    <td><code>headings</code></td>
+                    <td><code>true</code></td>
+                    <td>Displays (<code>true</code>) or hides (<code>false</code>) the header row.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">headings</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_table_dbpedia">Default table with headers (DBpedia)</a></td>
+                    <td>default</td>
+                    <td>(none)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_table_wikidata">Table without headers (Wikidata)</a></td>
+                    <td><code>false</code></td>
+                    <td><code>headings=false</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_table_empty">Edge case: empty result set</a></td>
+                    <td>default</td>
+                    <td>(none)</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Default table with headers (DBpedia)</h4>
-    <div class="example-box">
+    <h4 id="ex-result_table_dbpedia">Default table with headers (DBpedia)</h4>
+    <div class="mb-4">
         <div id="result_table_dbpedia"
              data-sgvizler-endpoint="https://dbpedia.org/sparql"
              data-sgvizler-chart="sgvizler.visualization.Table"
@@ -81,18 +131,10 @@
                 }
                 ORDER BY ?name
                 LIMIT 10"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_table_dbpedia");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Table without headers (Wikidata)</h4>
-    <p>Options: <code>headings=false</code></p>
-    <div class="example-box">
+    <h4 id="ex-result_table_wikidata">Table without headers (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_table_wikidata"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
              data-sgvizler-chart="sgvizler.visualization.Table"
@@ -111,14 +153,10 @@
                                pq:P585 ?date .
                 }
                 ORDER BY ?year"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_table_wikidata");
-        </script>
     </div>
 
-    <h4>Edge case: empty result set</h4>
-    <div class="example-box">
+    <h4 id="ex-result_table_empty">Edge case: empty result set</h4>
+    <div class="mb-4">
         <div id="result_table_empty"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
              data-sgvizler-chart="sgvizler.visualization.Table"
@@ -132,9 +170,15 @@
                     ?item wdt:P31 wd:Q1 ;
                           wdt:P31 wd:Q2 .
                 }"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_table_empty");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_table_dbpedia");
+        sgvizler2.showTabHtmlAndScript("result_table_wikidata");
+        sgvizler2.showTabHtmlAndScript("result_table_empty");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

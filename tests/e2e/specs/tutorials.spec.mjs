@@ -66,11 +66,12 @@ describe('sgvizler2 Tests', () => {
             await browser.url(page.path);
 
             if (page.checks === 'datatable') {
-                const th3 = await $("//table[@id='result-datatable']/thead/tr/th[3]");
+                const th3 = await $("//*[@id='result-datatable']/thead/tr/th[3]");
+
                 await th3.waitForExist({ timeout: 5000 });
                 expect(await th3.getText()).toContain('valueOrObject');
 
-                const th1 = await $("//table[@id='result_2-datatable']/thead/tr/th[1]");
+                const th1 = await $("//*[@id='result_2-datatable']/thead/tr/th[1]");
                 await th1.waitForExist({ timeout: 5000 });
                 expect(await th1.getText()).toContain('itemLabel');
             } else {

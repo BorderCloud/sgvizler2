@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="Histogram">google.visualization.Histogram</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="Histogram">google.visualization.Histogram</h2> -->
+    <p class="text-body-secondary">
         Histogram powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/histogram">official reference</a>)
         for visualizing numeric distributions across equal-width bins.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Groups numeric observations into equal-width buckets and renders bar heights proportional
             to item counts. Options passed via <code>data-sgvizler-chart-options</code> are
@@ -38,82 +56,111 @@
             For multiple series, provide numeric columns for each series (multi-series inputs are
             less commonly tested with SPARQL label bindings).
         </p>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string or number</td>
-                <td>Item name (single series) or numeric values (multi-series).</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number</td>
-                <td>Numeric values binned into histogram buckets.</td>
-            </tr>
-            <tr>
-                <td><code>N</code></td>
-                <td>number (optional)</td>
-                <td>Additional numeric series columns.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string or number</td>
+                    <td>Item name (single series) or numeric values (multi-series).</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number</td>
+                    <td>Numeric values binned into histogram buckets.</td>
+                </tr>
+                <tr>
+                    <td><code>N</code></td>
+                    <td>number (optional)</td>
+                    <td>Additional numeric series columns.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Chart options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height.</td>
-            </tr>
-            <tr>
-                <td><code>histogram</code></td>
-                <td>object</td>
-                <td><code>{}</code></td>
-                <td>Binning options such as <code>bucketSize</code>, <code>minValue</code>, or <code>maxValue</code>.</td>
-            </tr>
-            <tr>
-                <td><code>legend</code></td>
-                <td>object</td>
-                <td><code>{}</code></td>
-                <td>Legend position and styling.</td>
-            </tr>
-            <tr>
-                <td><code>Others...</code></td>
-                <td>various</td>
-                <td>-</td>
-                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/histogram#configuration-options">Google Charts Histogram options</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height.</td>
+                </tr>
+                <tr>
+                    <td><code>histogram</code></td>
+                    <td>object</td>
+                    <td><code>{}</code></td>
+                    <td>Binning options such as <code>bucketSize</code>, <code>minValue</code>, or <code>maxValue</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>legend</code></td>
+                    <td>object</td>
+                    <td><code>{}</code></td>
+                    <td>Legend position and styling.</td>
+                </tr>
+                <tr>
+                    <td><code>Others...</code></td>
+                    <td>various</td>
+                    <td>-</td>
+                    <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/histogram#configuration-options">Google Charts Histogram options</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_histogram_dinosaurs">Dinosaur length distribution (SPARQL VALUES)</a></td>
+                    <td><code>500</code></td>
+                    <td><code>height=500</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_histogram_empty">Edge case: empty result set</a></td>
+                    <td><code>260</code></td>
+                    <td><code>height=260</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Dinosaur length distribution (SPARQL VALUES)</h4>
-    <div class="example-box">
+    <h4 id="ex-result_histogram_dinosaurs">Dinosaur length distribution (SPARQL VALUES)</h4>
+    <div class="mb-4">
         <div id="result_histogram_dinosaurs"
              data-sgvizler-query="
                 SELECT ?Dinosaur ?Length
@@ -153,17 +200,10 @@
              data-sgvizler-chart="google.visualization.Histogram"
              data-sgvizler-chart-options="height=500"
              data-sgvizler-log="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_histogram_dinosaurs");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Edge case: empty result set</h4>
-    <div class="example-box">
+    <h4 id="ex-result_histogram_empty">Edge case: empty result set</h4>
+    <div class="mb-4">
         <div id="result_histogram_empty"
              data-sgvizler-query="
                 SELECT ?Dinosaur ?Length
@@ -174,9 +214,14 @@
              data-sgvizler-chart="google.visualization.Histogram"
              data-sgvizler-chart-options="height=260"
              data-sgvizler-log="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_histogram_empty");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_histogram_dinosaurs");
+        sgvizler2.showTabHtmlAndScript("result_histogram_empty");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

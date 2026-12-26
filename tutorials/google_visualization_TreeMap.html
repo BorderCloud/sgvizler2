@@ -1,32 +1,50 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="TreeMap">google.visualization.TreeMap</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="TreeMap">google.visualization.TreeMap</h2> -->
+    <p class="text-body-secondary">
         Hierarchical tree map powered by Google Charts
         (<a href="https://developers.google.com/chart/interactive/docs/gallery/treemap">official reference</a>)
         for visualizing nested node sizes and color-mapped metrics.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Each row defines a node in the hierarchy. Exactly one root node should have
             <code>UNDEF</code> as its parent identifier. Options passed via
@@ -35,96 +53,122 @@
         </p>
 
         <h4>Data format</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string</td>
-                <td>Unique node identifier, also shown as the node header.</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>string or <code>UNDEF</code></td>
-                <td>Parent node identifier (<code>UNDEF</code> for the single root node).</td>
-            </tr>
-            <tr>
-                <td><code>2</code></td>
-                <td>number</td>
-                <td>Positive size value (aggregated from children for non-leaf nodes).</td>
-            </tr>
-            <tr>
-                <td><code>3</code></td>
-                <td>number (optional)</td>
-                <td>Numeric value mapped across the color gradient scale.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string</td>
+                    <td>Unique node identifier, also shown as the node header.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>string or <code>UNDEF</code></td>
+                    <td>Parent node identifier (<code>UNDEF</code> for the single root node).</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td>number</td>
+                    <td>Positive size value (aggregated from children for non-leaf nodes).</td>
+                </tr>
+                <tr>
+                    <td><code>3</code></td>
+                    <td>number (optional)</td>
+                    <td>Numeric value mapped across the color gradient scale.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Chart options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height.</td>
-            </tr>
-            <tr>
-                <td><code>minColor</code> / <code>midColor</code> / <code>maxColor</code></td>
-                <td>string</td>
-                <td><code>#f00</code> / <code>#ddd</code> / <code>#0d0</code></td>
-                <td>Gradient colors for low, middle, and high color values.</td>
-            </tr>
-            <tr>
-                <td><code>headerHeight</code></td>
-                <td>number</td>
-                <td><code>15</code></td>
-                <td>Height of each node header bar in pixels.</td>
-            </tr>
-            <tr>
-                <td><code>showScale</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Displays the color gradient scale bar when <code>true</code>.</td>
-            </tr>
-            <tr>
-                <td><code>Others...</code></td>
-                <td>various</td>
-                <td>-</td>
-                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/treemap#configuration-options">Google Charts TreeMap options</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height.</td>
+                </tr>
+                <tr>
+                    <td><code>minColor</code> / <code>midColor</code> / <code>maxColor</code></td>
+                    <td>string</td>
+                    <td><code>#f00</code> / <code>#ddd</code> / <code>#0d0</code></td>
+                    <td>Gradient colors for low, middle, and high color values.</td>
+                </tr>
+                <tr>
+                    <td><code>headerHeight</code></td>
+                    <td>number</td>
+                    <td><code>15</code></td>
+                    <td>Height of each node header bar in pixels.</td>
+                </tr>
+                <tr>
+                    <td><code>showScale</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Displays the color gradient scale bar when <code>true</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>Others...</code></td>
+                    <td>various</td>
+                    <td>-</td>
+                    <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/treemap#configuration-options">Google Charts TreeMap options</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_treemap_markets">Regional trade volume and change (SPARQL VALUES)</a></td>
+                    <td><code>500px</code></td>
+                    <td><code>minColor=#f00|midColor=#ddd|maxColor=#0d0|headerHeight=15|fontColor=black|showScale=true</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_treemap_empty">Edge case: empty result set</a></td>
+                    <td><code>260px</code></td>
+                    <td><code>headerHeight=15|showScale=true</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Regional trade volume and change (SPARQL VALUES)</h4>
-    <p>
-        Options: <code>minColor=#f00|midColor=#ddd|maxColor=#0d0|headerHeight=15|fontColor=black|showScale=true</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_treemap_markets">Regional trade volume and change (SPARQL VALUES)</h4>
+    <div class="mb-4">
         <div id="result_treemap_markets"
              style="width: 100%; max-width: 900px; height: 500px;"
              data-sgvizler-query="
@@ -165,17 +209,10 @@
              data-sgvizler-chart="google.visualization.TreeMap"
              data-sgvizler-chart-options="minColor=#f00|midColor=#ddd|maxColor=#0d0|headerHeight=15|fontColor=black|showScale=true"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_treemap_markets");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Edge case: empty result set</h4>
-    <div class="example-box">
+    <h4 id="ex-result_treemap_empty">Edge case: empty result set</h4>
+    <div class="mb-4">
         <div id="result_treemap_empty"
              style="width: 100%; height: 260px;"
              data-sgvizler-query="
@@ -187,9 +224,14 @@
              data-sgvizler-chart="google.visualization.TreeMap"
              data-sgvizler-chart-options="headerHeight=15|showScale=true"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_treemap_empty");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_treemap_markets");
+        sgvizler2.showTabHtmlAndScript("result_treemap_empty");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

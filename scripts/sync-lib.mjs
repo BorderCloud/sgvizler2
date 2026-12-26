@@ -3,9 +3,9 @@ import path from "node:path";
 
 const mappings = [
     {
-        pkg: "bootstrap-select",
-        from: "node_modules/bootstrap-select",
-        to: "lib/bootstrap-select",
+        pkg: "tom-select",
+        from: "node_modules/tom-select",
+        to: "lib/tom-select",
     },
     {
         pkg: "c3",

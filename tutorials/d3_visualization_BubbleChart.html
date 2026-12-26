@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="BubbleChart">d3.visualization.BubbleChart</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="BubbleChart">d3.visualization.BubbleChart</h2> -->
+    <p class="text-body-secondary">
         Packed bubble chart built with D3 v7 (<code>d3.pack</code>) supporting optional group coloring,
         secondary metrics in tooltips, automatic labels, and responsive resizing.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Expects a label column (first) and a positive numeric column for bubble area (second).
             An optional third numeric column is shown in the hover tooltip, and an optional fourth
@@ -34,75 +52,102 @@
         </p>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Container and chart width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>string</td>
-                <td><code>520px</code></td>
-                <td>SVG height (for example, <code>460px</code> or <code>520px</code>).</td>
-            </tr>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td><code>&lt;col2&gt; by &lt;col1&gt;</code></td>
-                <td>Chart title rendered above the packed bubbles.</td>
-            </tr>
-            <tr>
-                <td><code>bubblePadding</code></td>
-                <td>number</td>
-                <td><code>4</code></td>
-                <td>Spacing in pixels between adjacent bubbles.</td>
-            </tr>
-            <tr>
-                <td><code>showLabels</code></td>
-                <td>boolean</td>
-                <td><code>true</code></td>
-                <td>Displays labels inside bubbles that meet <code>minLabelRadius</code>.</td>
-            </tr>
-            <tr>
-                <td><code>minLabelRadius</code></td>
-                <td>number</td>
-                <td><code>24</code></td>
-                <td>Minimum bubble radius in pixels required to draw a text label.</td>
-            </tr>
-            <tr>
-                <td><code>colorScheme</code></td>
-                <td>string</td>
-                <td><code>schemeTableau10</code></td>
-                <td>D3 categorical palette name when a 4th grouping column is present.</td>
-            </tr>
-            <tr>
-                <td><code>defaultColor</code></td>
-                <td>string</td>
-                <td><code>#2563eb</code></td>
-                <td>Fallback fill color when no grouping column is provided.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Container and chart width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>string</td>
+                    <td><code>520px</code></td>
+                    <td>SVG height (for example, <code>460px</code> or <code>520px</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>title</code></td>
+                    <td>string</td>
+                    <td><code>&lt;col2&gt; by &lt;col1&gt;</code></td>
+                    <td>Chart title rendered above the packed bubbles.</td>
+                </tr>
+                <tr>
+                    <td><code>bubblePadding</code></td>
+                    <td>number</td>
+                    <td><code>4</code></td>
+                    <td>Spacing in pixels between adjacent bubbles.</td>
+                </tr>
+                <tr>
+                    <td><code>showLabels</code></td>
+                    <td>boolean</td>
+                    <td><code>true</code></td>
+                    <td>Displays labels inside bubbles that meet <code>minLabelRadius</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>minLabelRadius</code></td>
+                    <td>number</td>
+                    <td><code>24</code></td>
+                    <td>Minimum bubble radius in pixels required to draw a text label.</td>
+                </tr>
+                <tr>
+                    <td><code>colorScheme</code></td>
+                    <td>string</td>
+                    <td><code>schemeTableau10</code></td>
+                    <td>D3 categorical palette name when a 4th grouping column is present.</td>
+                </tr>
+                <tr>
+                    <td><code>defaultColor</code></td>
+                    <td>string</td>
+                    <td><code>#2563eb</code></td>
+                    <td>Fallback fill color when no grouping column is provided.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">colorScheme</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_bubble_countries">Countries by GDP, population, and continent (Wikidata)</a></td>
+                    <td><code>540px</code></td>
+                    <td>default</td>
+                    <td><code>title=Countries by GDP (Colored by Continent) | bubblePadding=5 | height=540px</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_bubble_compact">Compact view without inner labels</a></td>
+                    <td><code>380px</code></td>
+                    <td><code>schemeSet2</code></td>
+                    <td><code>title=Compact Bubble View | showLabels=false | colorScheme=schemeSet2 | height=380px</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Countries by GDP, population, and continent (Wikidata)</h4>
-    <p>
-        Options: <code>title=Countries by GDP (Colored by Continent) | bubblePadding=5 | height=540px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_bubble_countries">Countries by GDP, population, and continent (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_bubble_countries"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -126,20 +171,10 @@
              data-sgvizler-chart-options="title=Countries by GDP (Colored by Continent) | bubblePadding=5 | height=540px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_bubble_countries");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Compact view without inner labels</h4>
-    <p>
-        Options: <code>title=Compact Bubble View | showLabels=false | colorScheme=schemeSet2 | height=380px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_bubble_compact">Compact view without inner labels</h4>
+    <div class="mb-4">
         <div id="result_bubble_compact"
              data-sgvizler-query="
                 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -162,9 +197,14 @@
              data-sgvizler-chart-options="title=Compact Bubble View | showLabels=false | colorScheme=schemeSet2 | height=380px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_bubble_compact");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_bubble_countries");
+        sgvizler2.showTabHtmlAndScript("result_bubble_compact");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

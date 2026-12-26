@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="AreaChart">d3.visualization.AreaChart</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="AreaChart">d3.visualization.AreaChart</h2> -->
+    <p class="text-body-secondary">
         Area chart built with D3 v7 featuring a vertical linear gradient, smooth spline
         (<code>curveMonotoneX</code>), horizontal gridlines, hover tooltip, and responsive resizing.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Expects at least two SPARQL columns: an x-axis value (four-digit year <code>YYYY</code>,
             ISO date/datetime, or numeric value) and a numeric y-axis value. Options passed via
@@ -33,63 +51,90 @@
         </p>
 
         <h4>Options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Container and chart width.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>string</td>
-                <td><code>420px</code></td>
-                <td>SVG height (for example, <code>360px</code> or <code>420px</code>).</td>
-            </tr>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td><code>&lt;yCol&gt; selon &lt;xCol&gt;</code></td>
-                <td>Chart title rendered above the plot area.</td>
-            </tr>
-            <tr>
-                <td><code>strokeColor</code></td>
-                <td>string</td>
-                <td><code>#0f766e</code></td>
-                <td>Stroke color of the top line and point markers.</td>
-            </tr>
-            <tr>
-                <td><code>gradientTop</code></td>
-                <td>string</td>
-                <td><code>#14b8a6</code></td>
-                <td>Top stop color of the vertical gradient beneath the area.</td>
-            </tr>
-            <tr>
-                <td><code>gradientBottom</code></td>
-                <td>string</td>
-                <td><code>#ccfbf1</code></td>
-                <td>Bottom stop color of the vertical gradient beneath the area.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Container and chart width.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>string</td>
+                    <td><code>420px</code></td>
+                    <td>SVG height (for example, <code>360px</code> or <code>420px</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>title</code></td>
+                    <td>string</td>
+                    <td><code>&lt;yCol&gt; selon &lt;xCol&gt;</code></td>
+                    <td>Chart title rendered above the plot area.</td>
+                </tr>
+                <tr>
+                    <td><code>strokeColor</code></td>
+                    <td>string</td>
+                    <td><code>#0f766e</code></td>
+                    <td>Stroke color of the top line and point markers.</td>
+                </tr>
+                <tr>
+                    <td><code>gradientTop</code></td>
+                    <td>string</td>
+                    <td><code>#14b8a6</code></td>
+                    <td>Top stop color of the vertical gradient beneath the area.</td>
+                </tr>
+                <tr>
+                    <td><code>gradientBottom</code></td>
+                    <td>string</td>
+                    <td><code>#ccfbf1</code></td>
+                    <td>Bottom stop color of the vertical gradient beneath the area.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">strokeColor</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_area_wikidata">Population history (Wikidata, custom options)</a></td>
+                    <td><code>400px</code></td>
+                    <td><code>#0f766e</code></td>
+                    <td><code>title=Population of Nancy | strokeColor=#0f766e | gradientTop=#14b8a6 | gradientBottom=#ccfbf1 | height=400px</code></td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_area_compact">Alternative theme (compact height)</a></td>
+                    <td><code>280px</code></td>
+                    <td><code>#1d4ed8</code></td>
+                    <td><code>title=Compact Series | strokeColor=#1d4ed8 | gradientTop=#3b82f6 | gradientBottom=#dbeafe | height=280px</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Population history (Wikidata, custom options)</h4>
-    <p>
-        Options: <code>title=Population of Nancy | strokeColor=#0f766e | gradientTop=#14b8a6 | gradientBottom=#ccfbf1 | height=400px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_area_wikidata">Population history (Wikidata, custom options)</h4>
+    <div class="mb-4">
         <div id="result_area_wikidata"
              data-sgvizler-query="
                 PREFIX p: <http://www.wikidata.org/prop/>
@@ -112,20 +157,10 @@
              data-sgvizler-chart-options="title=Population of Nancy | strokeColor=#0f766e | gradientTop=#14b8a6 | gradientBottom=#ccfbf1 | height=400px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_area_wikidata");
-            $(function () {
-                sgvizler2.containerDrawAll();
-            });
-        </script>
     </div>
 
-    <h4>Alternative theme (compact height)</h4>
-    <p>
-        Options: <code>title=Compact Series | strokeColor=#1d4ed8 | gradientTop=#3b82f6 | gradientBottom=#dbeafe | height=280px</code>
-    </p>
-    <div class="example-box">
+    <h4 id="ex-result_area_compact">Alternative theme (compact height)</h4>
+    <div class="mb-4">
         <div id="result_area_compact"
              data-sgvizler-query="
                 PREFIX p: <http://www.wikidata.org/prop/>
@@ -145,9 +180,14 @@
              data-sgvizler-chart-options="title=Compact Series | strokeColor=#1d4ed8 | gradientTop=#3b82f6 | gradientBottom=#dbeafe | height=280px"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_area_compact");
-        </script>
     </div>
+
+    <script>
+        sgvizler2.showTabHtmlAndScript("result_area_wikidata");
+        sgvizler2.showTabHtmlAndScript("result_area_compact");
+
+        $(function () {
+            sgvizler2.containerDrawAll();
+        });
+    </script>
 </div>

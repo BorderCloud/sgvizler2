@@ -1,31 +1,49 @@
 <style>
     .sgv-doc h3,
     .sgv-doc h4 {
-        margin-top: 25px !important;
+        margin-top: 1.5rem !important;
+        scroll-margin-top: 5rem;
     }
 
     .sgv-doc .option-table code {
         white-space: nowrap;
     }
 
-    .sgv-doc .example-box {
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
-        background: #fff;
-        margin-bottom: 24px;
+    .sgv-doc .nav-tabs {
+        width: 100%;
+    }
+
+    .sgv-doc .tab-content {
+        width: 100%;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-top: 0;
+        border-bottom-right-radius: var(--bs-border-radius);
+        border-bottom-left-radius: var(--bs-border-radius);
+        background-color: var(--bs-body-bg);
+    }
+
+    .sgv-doc .tab-pane > div[id$="example"],
+    .sgv-doc .tab-pane > div[id$="Meta"],
+    .sgv-doc .tab-pane > div.bg-light {
+        padding: 1.5rem !important;
+    }
+
+    .sgv-doc .tab-pane pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
     }
 </style>
 
-<div class="container sgv-doc">
-<!--    <h2 id="GeoChart">google.visualization.GeoChart</h2>-->
-    <p class="text-muted">
+<div class="container sgv-doc py-3">
+    <!-- <h2 id="GeoChart">google.visualization.GeoChart</h2> -->
+    <p class="text-body-secondary">
         Geographic map powered by Google Charts (<a href="https://developers.google.com/chart/interactive/docs/gallery/geochart">official reference</a>)
         with <code>regions</code>, <code>markers</code>, and <code>text</code> display modes.
     </p>
 
-    <h3 id="DefinitionList"><a id="sec-4-1-20" name="sec-4-1-20"></a>Definition</h3>
-    <div class="outline-text-4" id="text-DefinitionList">
+    <h3 id="DefinitionList"><a id="sec-4-1-20"></a>Definition</h3>
+    <div id="text-DefinitionList">
         <p>
             Displays country, regional, or point metrics on a GeoChart. Options passed via
             <code>data-sgvizler-chart-options</code> are separated by <code>|</code>
@@ -35,167 +53,202 @@
 
         <h4>Data format</h4>
         <h5>Regions mode</h5>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string (required)</td>
-                <td>Region name or ISO code.</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number (optional)</td>
-                <td>Numeric value mapped to <code>colorAxis</code> (no nulls when present).</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string (required)</td>
+                    <td>Region name or ISO code.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number (optional)</td>
+                    <td>Numeric value mapped to <code>colorAxis</code> (no nulls when present).</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h5>Markers mode (address)</h5>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string (required)</td>
-                <td>Address or place label (for example, <code>"1600 Pennsylvania Ave"</code>).</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number (optional)</td>
-                <td>Marker color value.</td>
-            </tr>
-            <tr>
-                <td><code>2</code></td>
-                <td>number (optional)</td>
-                <td>Marker size value.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string (required)</td>
+                    <td>Address or place label (for example, <code>"1600 Pennsylvania Ave"</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number (optional)</td>
+                    <td>Marker color value.</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td>number (optional)</td>
+                    <td>Marker size value.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h5>Markers mode (latitude &amp; longitude)</h5>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>number (required)</td>
-                <td>Latitude.</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number (required)</td>
-                <td>Longitude.</td>
-            </tr>
-            <tr>
-                <td><code>2</code></td>
-                <td>number (optional)</td>
-                <td>Marker color value.</td>
-            </tr>
-            <tr>
-                <td><code>3</code></td>
-                <td>number (optional)</td>
-                <td>Marker size value.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>number (required)</td>
+                    <td>Latitude.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number (required)</td>
+                    <td>Longitude.</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td>number (optional)</td>
+                    <td>Marker color value.</td>
+                </tr>
+                <tr>
+                    <td><code>3</code></td>
+                    <td>number (optional)</td>
+                    <td>Marker size value.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h5>Text mode</h5>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Column</th>
-                <th scope="col">Type</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>0</code></td>
-                <td>string (required)</td>
-                <td>Text label.</td>
-            </tr>
-            <tr>
-                <td><code>1</code></td>
-                <td>number (optional)</td>
-                <td>Text size value.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Column</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td>string (required)</td>
+                    <td>Text label.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td>number (optional)</td>
+                    <td>Text size value.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <h4>Chart options</h4>
-        <table class="table table-bordered table-striped option-table" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-            <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Type</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><code>width</code></td>
-                <td>string</td>
-                <td><code>100%</code></td>
-                <td>Chart width decoded by sgvizler2.</td>
-            </tr>
-            <tr>
-                <td><code>height</code></td>
-                <td>number / string</td>
-                <td><code>500</code></td>
-                <td>Chart height.</td>
-            </tr>
-            <tr>
-                <td><code>displayMode</code></td>
-                <td>string</td>
-                <td><code>"regions"</code></td>
-                <td>Rendering mode: <code>regions</code>, <code>markers</code>, or <code>text</code>.</td>
-            </tr>
-            <tr>
-                <td><code>region</code></td>
-                <td>string</td>
-                <td><code>"world"</code></td>
-                <td>Map region or continent code.</td>
-            </tr>
-            <tr>
-                <td><code>datalessRegionColor</code></td>
-                <td>string</td>
-                <td><code>"#e2e8f0"</code></td>
-                <td>Fill color for regions with no matching rows.</td>
-            </tr>
-            <tr>
-                <td><code>Others...</code></td>
-                <td>various</td>
-                <td>-</td>
-                <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#configuration-options">Google Charts GeoChart options</a>.</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>width</code></td>
+                    <td>string</td>
+                    <td><code>100%</code></td>
+                    <td>Chart width decoded by sgvizler2.</td>
+                </tr>
+                <tr>
+                    <td><code>height</code></td>
+                    <td>number / string</td>
+                    <td><code>500</code></td>
+                    <td>Chart height.</td>
+                </tr>
+                <tr>
+                    <td><code>displayMode</code></td>
+                    <td>string</td>
+                    <td><code>"regions"</code></td>
+                    <td>Rendering mode: <code>regions</code>, <code>markers</code>, or <code>text</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>region</code></td>
+                    <td>string</td>
+                    <td><code>"world"</code></td>
+                    <td>Map region or continent code.</td>
+                </tr>
+                <tr>
+                    <td><code>datalessRegionColor</code></td>
+                    <td>string</td>
+                    <td><code>"#e2e8f0"</code></td>
+                    <td>Fill color for regions with no matching rows.</td>
+                </tr>
+                <tr>
+                    <td><code>Others...</code></td>
+                    <td>various</td>
+                    <td>-</td>
+                    <td>Additional <a href="https://developers.google.com/chart/interactive/docs/gallery/geochart#configuration-options">Google Charts GeoChart options</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Examples index</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle option-table">
+                <thead>
+                <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">height</th>
+                    <th scope="col">data-sgvizler-chart-options</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="#ex-result_geo_mayors">Countries ordered by number of cities with a current female mayor (Wikidata)</a></td>
+                    <td><code>400px</code></td>
+                    <td>(empty)</td>
+                </tr>
+                <tr>
+                    <td><a href="#ex-result_geo_empty">Edge case: empty result set</a></td>
+                    <td><code>260px</code></td>
+                    <td>(none)</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <h3 id="Examples">Examples</h3>
 
-    <h4>Countries ordered by number of cities with a current female mayor (Wikidata)</h4>
-    <div class="example-box">
+    <h4 id="ex-result_geo_mayors">Countries ordered by number of cities with a current female mayor (Wikidata)</h4>
+    <div class="mb-4">
         <div id="result_geo_mayors"
              style="width:100%; height:400px;"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
@@ -227,21 +280,10 @@
              data-sgvizler-chart-options=""
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="2"></div>
-
-        <script>
-            var sgvizlerOptions = {
-                googleApiKey: window.SGVIZLER_GOOGLE_API_KEY || ""
-            };
-            sgvizler2.showTabHtmlAndScript("result_geo_mayors", sgvizlerOptions);
-
-            $(function () {
-                sgvizler2.containerDrawAll(sgvizlerOptions);
-            });
-        </script>
     </div>
 
-    <h4>Edge case: empty result set</h4>
-    <div class="example-box">
+    <h4 id="ex-result_geo_empty">Edge case: empty result set</h4>
+    <div class="mb-4">
         <div id="result_geo_empty"
              style="width:100%; height:260px;"
              data-sgvizler-endpoint="https://query.wikidata.org/sparql"
@@ -258,9 +300,17 @@
              data-sgvizler-chart="google.visualization.GeoChart"
              data-sgvizler-endpoint_output_format="json"
              data-sgvizler-loglevel="1"></div>
-
-        <script>
-            sgvizler2.showTabHtmlAndScript("result_geo_empty", sgvizlerOptions);
-        </script>
     </div>
+
+    <script>
+        var sgvizlerOptions = {
+            googleApiKey: window.SGVIZLER_GOOGLE_API_KEY || ""
+        };
+        sgvizler2.showTabHtmlAndScript("result_geo_mayors", sgvizlerOptions);
+        sgvizler2.showTabHtmlAndScript("result_geo_empty", sgvizlerOptions);
+
+        $(function () {
+            sgvizler2.containerDrawAll(sgvizlerOptions);
+        });
+    </script>
 </div>

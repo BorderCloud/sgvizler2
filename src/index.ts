@@ -174,36 +174,192 @@ export function giveHTMLAndScript(idDivOfSgvizler: string,idHtmlOfSgvizler: stri
         }
     }
 }
+//////
+function escapeHtml(text: string): string {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
 
-export function showTabHtmlAndScript(idDivOfSgvizler: string, options?: any){
-    $("#"+idDivOfSgvizler).before(
-        '<ul class="nav nav-tabs" role="tablist" idDivOfSgvizler="'+idDivOfSgvizler+'tab">\n' +
-        '    <li class="nav-item">\n' +
-        '         <a class="nav-link active" data-toggle="tab" href="#'+idDivOfSgvizler+'Tab" role="tab" aria-expanded="true">Result</a>\n' +
-        '         </li>\n' +
-        '         <li class="nav-item">\n' +
-        '         <a class="nav-link" data-toggle="tab" href="#'+idDivOfSgvizler+'htmlTab" role="tab" aria-expanded="false">HTML</a>\n' +
-        '         </li>\n' +
-        '         <li class="nav-item">\n' +
-        '         <a class="nav-link" data-toggle="tab" href="#'+idDivOfSgvizler+'scriptTab" role="tab" aria-expanded="false">Javascript</a>\n' +
-        '         </li>\n' +
+function copyTextToClipboard(text: string): Promise<void> {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            const ok = document.execCommand("copy");
+            document.body.removeChild(textarea);
+            ok ? resolve() : reject(new Error("execCommand copy failed"));
+        } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+        }
+    });
+}
+
+function renderCopyButton(id: string, value: string, label: string): string {
+    const encoded = encodeURIComponent(value);
+    return (
+        '<button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 ms-2 sgv-copy-btn" ' +
+        'data-copy-target="' + escapeHtml(id) + '" ' +
+        'data-copy-value="' + encoded + '" ' +
+        'title="Copier ' + escapeHtml(label) + '" ' +
+        'aria-label="Copier ' + escapeHtml(label) + '">' +
+        '<i class="far fa-copy"></i>' +
+        '</button>'
+    );
+}
+
+function bindCopyButtons(container: HTMLElement) {
+    container.querySelectorAll<HTMLButtonElement>(".sgv-copy-btn").forEach((btn) => {
+        if (btn.dataset.bound === "1") return;
+        btn.dataset.bound = "1";
+
+        btn.addEventListener("click", async () => {
+            const value = decodeURIComponent(btn.dataset.copyValue || "");
+            const icon = btn.querySelector("i");
+            try {
+                await copyTextToClipboard(value);
+                if (icon) {
+                    icon.classList.remove("fa-copy");
+                    icon.classList.add("fa-check", "text-success");
+                }
+                setTimeout(() => {
+                    if (icon) {
+                        icon.classList.remove("fa-check", "text-success");
+                        icon.classList.add("fa-copy");
+                    }
+                }, 1500);
+            } catch {
+                if (icon) {
+                    icon.classList.remove("fa-copy");
+                    icon.classList.add("fa-times", "text-danger");
+                }
+                setTimeout(() => {
+                    if (icon) {
+                        icon.classList.remove("fa-times", "text-danger");
+                        icon.classList.add("fa-copy");
+                    }
+                }, 1500);
+            }
+        });
+    });
+}
+
+export function showTabHtmlAndScript(idDivOfSgvizler: string, options?: any) {
+    const $target = $("#" + idDivOfSgvizler);
+    const rawEl = $target[0];
+
+    const query = rawEl?.getAttribute("data-sgvizler-query")?.trim() || "";
+    const endpoint = rawEl?.getAttribute("data-sgvizler-endpoint") || "";
+    const chart = rawEl?.getAttribute("data-sgvizler-chart") || "";
+    const format =
+        rawEl?.getAttribute("data-sgvizler-output-format") ||
+        rawEl?.getAttribute("data-sgvizler-format") ||
+        options?.format ||
+        "";
+    const chartOptions = rawEl?.getAttribute("data-sgvizler-chart-options") ?? null;
+    const logLevel = rawEl?.getAttribute("data-sgvizler-log") || "";
+    const lang = rawEl?.getAttribute("lang") || "";
+
+    $target.before(
+        '<ul class="nav nav-tabs" role="tablist" idDivOfSgvizler="' + idDivOfSgvizler + 'tab">\n' +
+        '    <li class="nav-item" role="presentation">\n' +
+        '        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#' + idDivOfSgvizler + 'Tab" type="button" role="tab" aria-controls="' + idDivOfSgvizler + 'Tab" aria-selected="true">Result</button>\n' +
+        '    </li>\n' +
+        '    <li class="nav-item" role="presentation">\n' +
+        '        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#' + idDivOfSgvizler + 'metaTab" type="button" role="tab" aria-controls="' + idDivOfSgvizler + 'metaTab" aria-selected="false">SPARQL &amp; Options</button>\n' +
+        '    </li>\n' +
+        '    <li class="nav-item" role="presentation">\n' +
+        '        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#' + idDivOfSgvizler + 'htmlTab" type="button" role="tab" aria-controls="' + idDivOfSgvizler + 'htmlTab" aria-selected="false">HTML</button>\n' +
+        '    </li>\n' +
+        '    <li class="nav-item" role="presentation">\n' +
+        '        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#' + idDivOfSgvizler + 'scriptTab" type="button" role="tab" aria-controls="' + idDivOfSgvizler + 'scriptTab" aria-selected="false">Javascript</button>\n' +
+        '    </li>\n' +
         '</ul>\n' +
         '<div class="tab-content">\n' +
-        '         <div class="tab-pane active" id="'+idDivOfSgvizler+'Tab" role="tabpanel" aria-expanded="true">' +
-        '              <div id="'+idDivOfSgvizler+'example" style="padding: 25px;"></div>' +
-        '         </div>\n' +
-        '         <div class="tab-pane" id="'+idDivOfSgvizler+'htmlTab" role="tabpanel" aria-expanded="false">\n' +
-        '            <div class="bg-faded" style="padding: 25px;"><pre lang="html" id="'+idDivOfSgvizler+'Html"></pre></div>\n' +
-        '         </div>\n' +
-        '         <div class="tab-pane" id="'+idDivOfSgvizler+'scriptTab" role="tabpanel" aria-expanded="false">\n' +
-        '            <div class="bg-faded" style="padding: 25px;"><pre lang="html" id="'+idDivOfSgvizler+'Script"></pre></div>\n' +
-        '         </div>\n' +
-        '</div>');
+        '    <div class="tab-pane fade show active" id="' + idDivOfSgvizler + 'Tab" role="tabpanel" aria-labelledby="' + idDivOfSgvizler + 'Tab-tab">\n' +
+        '        <div id="' + idDivOfSgvizler + 'example" style="padding: 25px;"></div>\n' +
+        '    </div>\n' +
+        '    <div class="tab-pane fade" id="' + idDivOfSgvizler + 'metaTab" role="tabpanel" aria-labelledby="' + idDivOfSgvizler + 'metaTab-tab">\n' +
+        '        <div class="bg-light" style="padding: 25px;" id="' + idDivOfSgvizler + 'Meta"></div>\n' +
+        '    </div>\n' +
+        '    <div class="tab-pane fade" id="' + idDivOfSgvizler + 'htmlTab" role="tabpanel" aria-labelledby="' + idDivOfSgvizler + 'htmlTab-tab">\n' +
+        '        <div class="bg-light" style="padding: 25px;"><pre lang="html" id="' + idDivOfSgvizler + 'Html"></pre></div>\n' +
+        '    </div>\n' +
+        '    <div class="tab-pane fade" id="' + idDivOfSgvizler + 'scriptTab" role="tabpanel" aria-labelledby="' + idDivOfSgvizler + 'scriptTab-tab">\n' +
+        '        <div class="bg-light" style="padding: 25px;"><pre lang="html" id="' + idDivOfSgvizler + 'Script"></pre></div>\n' +
+        '    </div>\n' +
+        '</div>'
+    );
 
-    var element = $("#"+idDivOfSgvizler).detach();
-    $('#'+idDivOfSgvizler+'example').append(element);
-    giveHTMLAndScript(idDivOfSgvizler,idDivOfSgvizler+"Html",idDivOfSgvizler+"Script",options);
+    const element = $target.detach();
+    $("#" + idDivOfSgvizler + "example").append(element);
+
+    const hasChartOptions = chartOptions !== null && chartOptions !== "";
+    const metaHtml =
+        '<div class="mb-3">' +
+        '  <div class="d-flex align-items-center small text-body-secondary mb-2">' +
+        '    <span><strong>Endpoint</strong> : <code>' + escapeHtml(endpoint) + '</code></span>' +
+        (endpoint ? renderCopyButton(idDivOfSgvizler + "-endpoint", endpoint, "Endpoint") : "") +
+        '  </div>' +
+        '  <div class="d-flex align-items-center small text-body-secondary mb-2">' +
+        '    <span><strong>Chart</strong> : <code>' + escapeHtml(chart) + '</code></span>' +
+        (chart ? renderCopyButton(idDivOfSgvizler + "-chart", chart, "Chart") : "") +
+        '  </div>' +
+        (format
+            ? '  <div class="d-flex align-items-center small text-body-secondary mb-2">' +
+            '    <span><strong>Format</strong> : <code>' + escapeHtml(format) + '</code></span>' +
+            renderCopyButton(idDivOfSgvizler + "-format", format, "Format") +
+            '  </div>'
+            : "") +
+        (logLevel
+            ? '  <div class="d-flex align-items-center small text-body-secondary mb-2">' +
+            '    <span><strong>Log</strong> : <code>' + escapeHtml(logLevel) + '</code></span>' +
+            renderCopyButton(idDivOfSgvizler + "-log", logLevel, "Log") +
+            '  </div>'
+            : "") +
+        (lang
+            ? '  <div class="d-flex align-items-center small text-body-secondary mb-2">' +
+            '    <span><strong>Lang</strong> : <code>' + escapeHtml(lang) + '</code></span>' +
+            renderCopyButton(idDivOfSgvizler + "-lang", lang, "Lang") +
+            '  </div>'
+            : "") +
+        '  <div class="small text-body-secondary">' +
+        '    <div class="d-flex align-items-center">' +
+        '      <strong>Chart options</strong>' +
+        (hasChartOptions ? renderCopyButton(idDivOfSgvizler + "-options", chartOptions, "Chart options") : "") +
+        '    </div>' +
+        (hasChartOptions
+            ? '<pre class="bg-white border rounded p-2 mt-1 mb-0"><code>' + escapeHtml(chartOptions) + '</code></pre>'
+            : '<div><em>(none)</em></div>') +
+        '  </div>' +
+        '</div>' +
+        '<div>' +
+        '  <div class="d-flex align-items-center small fw-semibold mb-1">' +
+        '    <span>SPARQL Query</span>' +
+        (query ? renderCopyButton(idDivOfSgvizler + "-query", query, "SPARQL Query") : "") +
+        '  </div>' +
+        '  <pre class="bg-white border rounded p-2 mb-0" style="white-space: pre-wrap;"><code>' + escapeHtml(query) + '</code></pre>' +
+        '</div>';
+
+    const metaContainer = document.getElementById(idDivOfSgvizler + "Meta");
+    if (metaContainer) {
+        metaContainer.innerHTML = metaHtml;
+        bindCopyButtons(metaContainer);
+    }
+
+    giveHTMLAndScript(idDivOfSgvizler, idDivOfSgvizler + "Html", idDivOfSgvizler + "Script", options);
 }
+/////
 
 /**
  * Todo
