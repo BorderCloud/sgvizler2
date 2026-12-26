@@ -68,8 +68,8 @@
           text += r.join("\t") + "\n";
         }
         return $("<textarea>").text(text).css({
-          width: (opts.width) ? opts.width + "px" : ($(window).width() / 2) + "px",
-          height: (opts.height) ? opts.height + "px" : ($(window).height() / 2) + "px"
+          width: ($(window).width() / 2) + "px",
+          height: ($(window).height() / 2) + "px"
         });
       }
     };

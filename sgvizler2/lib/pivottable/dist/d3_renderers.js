@@ -19,10 +19,10 @@
           localeStrings: {},
           d3: {
             width: function() {
-              return  (opts.width) ? opts.width : $(window).width() / 1.4;
+              return $(window).width() / 1.4;
             },
             height: function() {
-              return (opts.height) ? opts.height : $(window).height() / 1.4;
+              return $(window).height() / 1.4;
             }
           }
         };
