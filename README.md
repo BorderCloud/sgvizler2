@@ -11,21 +11,31 @@ Skjæveland.
 
 Add visualisations directly into your webpages like this:
 ```html
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
 <div id="result"
      data-sgvizler-endpoint="https://query.wikidata.org/sparql"
      data-sgvizler-chart="bordercloud.visualization.DataTable"
      data-sgvizler-query="
-     PREFIX rdfs: &amp;lt;http://www.w3.org/2000/01/rdf-schema#&amp;gt;
-     SELECT  *
-     WHERE {
-             ?object ?property ?valueOrObject .
-     }
-     LIMIT 4
+     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT  *
+WHERE {
+        ?object ?property ?valueOrObject .
+}
+LIMIT 10
      "
-     ></div>
- <script src="sgvizler2/sgvizler2.js"></script>
- <!--script src="node_modules/sgvizler2/build/browser/sgvizler2.js"></script-->
- <script>
+></div>
+<script src="node_modules/sgvizler2/dist/sgvizler2.js"></script>
+<script>
     //Draw a chart
     //sgvizler2.containerDraw('result');
     //or
@@ -33,7 +43,9 @@ Add visualisations directly into your webpages like this:
 
     //Draw all Chart
     sgvizler2.containerDrawAll();
- </script>
+</script>
+</body>
+</html>
 ```
 
 Generate your chart with [our SPARQL editor](https://bordercloud.github.io/sgvizler2/tutorial-A_Editor.html) and to
@@ -61,24 +73,28 @@ sgvizler2.containerDraw('result',options)
 
 The path of Sgvizler2 will be :
 ```html
-<script src="sgvizler2/sgvizler2.js"></script>
+yarn add sgvizler2
+```
+
+The path of Sgvizler2 will be :
+```html
+<script src="sgvizler2/dist/sgvizler2.js"></script>
 ```
 
 Dependencies:
 ```
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" ></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="node_modules/sgvizler2/dist/sgvizler2.js"></script>
 ```
 
 Other dependencies, if you use the select control:
 ```
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
-<link rel="stylesheet" href="sgvizler2//lib/bootstrap-select/css/bootstrap-select.min.css">
-<script src="sgvizler2/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
-<script src="sgvizler2/lib/bootstrap-select/js/i18n/defaults-fr_FR.min.js"></script>
-<script src="sgvizler2/lib/bootstrap-select/js/i18n/defaults-en_US.min.js"></script>
+<link rel="stylesheet" href="node_modules/sgvizler2/dist/lib/tom-select/dist/css/tom-select.bootstrap5.min.css">
+<script src="node_modules/sgvizler2/dist/lib/tom-select/dist/js/tom-select.complete.min.js"></script>
 ```
 
 ## Install the package via yarn or npm
